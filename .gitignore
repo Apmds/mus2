@@ -9,4 +9,13 @@ __pycache__
 *.class
 *.jar
 
+*.class
+*.tokens
+*.interp
+*.idea
+*gen/
+*cmake-build-debug/
+*.cache/
+*compile_commands.json
+
 
