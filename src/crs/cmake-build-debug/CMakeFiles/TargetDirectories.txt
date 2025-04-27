@@ -1,3 +1,0 @@
-/home/vcnt/Documents/university/C/projeto/src/crs/cmake-build-debug/CMakeFiles/crsGrammar.dir
-/home/vcnt/Documents/university/C/projeto/src/crs/cmake-build-debug/CMakeFiles/edit_cache.dir
-/home/vcnt/Documents/university/C/projeto/src/crs/cmake-build-debug/CMakeFiles/rebuild_cache.dir
