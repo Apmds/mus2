@@ -1,0 +1,10 @@
+//
+// Created by vcnt on 4/24/25.
+//
+
+#include "../head/beacon.h"
+
+float beacon::getHeight() {
+    return this->height;
+}
+point beacon::getPoint(){ return this->p; }
