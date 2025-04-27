@@ -27,6 +27,10 @@ private:
         throw std::runtime_error("Invalid operator: " + op);
     }
 
+    types variableExists(std::string varName);
+    void putValue(types t, std::string varName, std::any v);
+    void throwError(std::string mssg);
+
 
 public:
 

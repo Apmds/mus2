@@ -12,6 +12,7 @@ private:
     std::pair<float,float> position;
 public:
     // constructor
+    point() = default;
     point(std::pair<float,float>& p)
         : position(p){}
 

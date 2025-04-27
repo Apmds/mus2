@@ -1,46 +1,30 @@
 #include "interpreter.h"
-#include "head/point.h"
-#include "head/types.h"
-#include <algorithm>
 #include <any>
-#include <cstdlib>
 #include <iostream>
 #include <iterator>
-#include <mutex>
 #include <ostream>
 #include <string>
-#include <typeinfo>
-#include <unordered_map>
 #include <utility>
 
 std::any interpreter::visitProgram(crsParser::ProgramContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+
+    // init
+    for ( int i = 0; i < static_cast<int>(types::TYPES_COUNT); ++i){
+        valueMap[static_cast<types>(i)];
+    }
+
+    visitChildren(ctx);
+    return std::any(sb.build());
 }
 
 std::any interpreter::visitLine(crsParser::LineContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
+  lineCount++;
   return visitChildren(ctx);
-  // return res;
 }
 
 std::any interpreter::visitCommand(crsParser::CommandContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
+
   return visitChildren(ctx);
-  // return res;
 }
 
 std::any interpreter::visitUnaryOpsExpr(crsParser::UnaryOpsExprContext *ctx) {
@@ -91,14 +75,7 @@ std::any interpreter::visitUnaryOpsExpr(crsParser::UnaryOpsExprContext *ctx) {
 std::any interpreter::visitVariableExpr(crsParser::VariableExprContext *ctx) {
 
     std::string varName = ctx->ID()->getText();
-
-    // Obtém o tipo da variável
-    types type;
-    try {
-        type = typeMap.at(varName);
-    } catch (const std::out_of_range&) {
-        throw std::runtime_error("Variable '" + varName + "' not declared");
-    }
+    types type = this->variableExists(varName);
 
     // Obtém o valor da variável
     try {
@@ -116,8 +93,8 @@ std::any interpreter::visitIntExpr(crsParser::IntExprContext *ctx) {
     if (ctx->sig && ctx->sig->getText() == "-") {
         nmr = -nmr;
     }
-
-    return std::any(nmr);
+    // std::cout <<std::to_string(nmr)<<std::endl;
+    return std::any(static_cast<float>(nmr)); // ints are converted in real numbers
 }
 
 std::any interpreter::visitParenExpr(crsParser::ParenExprContext *ctx) {
@@ -157,13 +134,18 @@ std::any interpreter::visitAddSubExpr(crsParser::AddSubExprContext *ctx) {
         throw std::runtime_error("Add/Sub operations require matching datatypes");
     }
 
-    // perform operation
-    if (expr1.type() == typeid(int)) {
-        return perform_operation<int>(expr1, expr2, op);
-    } else if (expr1.type() == typeid(float)) {
-        return perform_operation<float>(expr1, expr2, op);
-    } else if (expr1.type() == typeid(point)) {
-        return perform_operation<point>(expr1, expr2, op);
+    try {
+        // perform operation
+        if (expr1.type() == typeid(int)) {
+            return perform_operation<int>(expr1, expr2, op);
+        } else if (expr1.type() == typeid(float)) {
+            return perform_operation<float>(expr1, expr2, op);
+        } else if (expr1.type() == typeid(point)) {
+            return perform_operation<point>(expr1, expr2, op);
+        }
+    }
+    catch (const std::bad_any_cast&){
+        std::cerr << "bad_any_cast on visitAddSub"<<std::endl;
     }
 
     throw std::runtime_error("Unsupported datatype for Add/Sub operation");
@@ -185,164 +167,223 @@ std::any interpreter::visitCornerExpr(crsParser::CornerExprContext *ctx) {
 }
 
 std::any interpreter::visitCornerArgs(crsParser::CornerArgsContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+  std::vector<point> res;
+
+  for ( auto a : ctx->cornerExpr() ){
+      auto temp = visit(a);
+      if (temp.has_value()){
+          try {
+              res.push_back(std::any_cast<point>(temp));
+          }
+          catch (const std::bad_any_cast&){
+              std::cerr << "bad_any_cast on visitCornersArgs"<<std::endl;
+          }
+      }
+  }
+
+  return std::any(res);
 }
 
+// TODO: remove this
 std::any interpreter::visitArgumentOfInstance(crsParser::ArgumentOfInstanceContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+    return std::any();
 }
 
 std::any interpreter::visitInstance(crsParser::InstanceContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+    return visitChildren(ctx);
 }
 
 std::any interpreter::visitArgumentOfBeacon(crsParser::ArgumentOfBeaconContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+    float height = 0.0f;
+    point position;
+    int posI = 0, heightI = 1;
+
+    // POSITION EQUALS expr COMMA HEIGHT EQUALS expr
+    if ( ctx->children.at(0)->getText() != "position"){
+        posI = 1;
+        heightI = 0;
+    }
+
+    auto posAny = visit(ctx->expr()[posI]);
+    auto heightAny = visit(ctx->expr()[heightI]);
+    position = std::any_cast<point>(posAny);
+    height = std::any_cast<float>(heightAny);
+
+    // prepare and return
+    std::pair<float,point> res = {height,position};
+    return std::any(res);
 }
 
 std::any interpreter::visitInstanceBeacon(crsParser::InstanceBeaconContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+
+// process beacon args
+  auto argsAny =  visitArgumentOfBeacon(ctx->argumentOfBeacon());
+  auto args = std::any_cast<std::pair<float,point>>(argsAny);
+
+  // create and add beacon
+  beacon b(args.second,args.first);
+  this->sb.addBeacon(b);
+
+  return std::any(true); //no need to return nothing concrete
 }
 
 std::any interpreter::visitArgumentOfSpot(crsParser::ArgumentOfSpotContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+    float heading = 0.0f;
+    point position;
+    int posI = 0, headingI = 1;
+
+    // POSITION EQUALS expr COMMA HEIGHT EQUALS expr
+    if ( ctx->children.at(0)->getText() != "position"){
+        posI = 1;
+        headingI = 0;
+    }
+
+    auto posAny = visit(ctx->expr()[posI]);
+    auto headingAny = visit(ctx->expr()[headingI]);
+    position = std::any_cast<point>(posAny);
+    heading = std::any_cast<float>(headingAny);
+
+    // prepare and return
+    std::pair<float,point> res = {heading,position};
+    return std::any(res);
 }
 
 std::any interpreter::visitInstanceSpot(crsParser::InstanceSpotContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+
+    // process beacon args
+    auto argsAny =  visitArgumentOfSpot(ctx->argumentOfSpot());
+    auto args = std::any_cast<std::pair<float,point>>(argsAny);
+
+    // create and add spot
+    spot b(args.second,args.first);
+    this->sb.setSpot(b);
+
+    return std::any(true); //no need to return nothing concrete
 }
 
 std::any interpreter::visitArgumentOfTarget(crsParser::ArgumentOfTargetContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+    float radius = 0.0f;
+    point position;
+    int posI = 0, radiusI = 1;
+
+    // POSITION EQUALS expr COMMA HEIGHT EQUALS expr
+    if ( ctx->children.at(0)->getText() != "position"){
+        posI = 1;
+        radiusI = 0;
+    }
+
+    auto posAny = visit(ctx->expr()[posI]);
+    auto headingAny = visit(ctx->expr()[radiusI]);
+    position = std::any_cast<point>(posAny);
+    radius = std::any_cast<float>(headingAny);
+
+    // prepare and return
+    std::pair<float,point> res = {radius,position};
+    return std::any(res);
 }
 
 std::any interpreter::visitInstanceTarget(crsParser::InstanceTargetContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+
+    // process beacon args
+    auto argsAny =  visitArgumentOfTarget(ctx->argumentOfTarget());
+    auto args = std::any_cast<std::pair<float,point>>(argsAny);
+
+    // create and add target
+    target b(args.second,args.first);
+    this->sb.addTarget(b);
+
+    return std::any(true); //no need to return nothing concrete
 }
 
 std::any interpreter::visitArgumentOfWall(crsParser::ArgumentOfWallContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+    float height = 0.0f;
+    std::vector<point> corners;
+
+    auto cornersAny = visit(ctx->cornerArgs());
+    auto heightAny = visit(ctx->expr());
+
+    // cast
+    corners = std::any_cast<std::vector<point>>(cornersAny);
+    height = std::any_cast<float>(heightAny);
+
+    // prepare and return
+    std::pair<float,std::vector<point>> res = {height,corners};
+    return std::any(res);
 }
 
 std::any interpreter::visitInstanceWall(crsParser::InstanceWallContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+    // process beacon args
+    auto argsAny =  visitArgumentOfWall(ctx->argumentOfWall());
+    auto args = std::any_cast<std::pair<float,std::vector<point> >>(argsAny);
+
+    // create and add target
+    wall w(args.second,args.first);
+    this->sb.addWall(w);
+
+    return std::any(true); //no need to return nothing concrete
 }
 
 std::any interpreter::visitAssignment(crsParser::AssignmentContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+
+    for (int i = 0; i < ctx->ID().size(); ++i){
+        std::string varName = ctx->ID()[i]->getText();
+        types type = variableExists(varName);
+
+        auto val = visit(ctx->expr()[i]);
+
+        putValue(type,varName,val);
+
+    }
+
+    return std::any(true); // no need to return nothing in concrete
 }
 
 std::any interpreter::visitIntDeclaration(crsParser::IntDeclarationContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  
-  return visitChildren(ctx);
-  // return res;
+    for ( auto id : ctx->ID() ){
+
+        std::string varName = id->getText();
+        putValue(types::INT,varName,std::any(0));
+
+    }
+
+    return std::any(true);
 }
 
 std::any interpreter::visitRealDeclaration(crsParser::RealDeclarationContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+    for ( auto id : ctx->ID() ){
+
+        std::string varName = id->getText();
+        putValue(types::REAL,varName,std::any(.0f));
+
+    }
+
+    return std::any(true);
 }
 
 std::any interpreter::visitRealDeclareAssign(crsParser::RealDeclareAssignContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+  for ( int i = 0; i < ctx->ID().size(); ++i ){
+
+      std::string varName = ctx->ID().at(i)->getText();
+      auto val = visit( ctx->expr().at(i));
+
+      putValue(types::REAL, varName, val);
+
+  }
+
+  return std::any(true);
 }
 
 std::any interpreter::visitIntDeclareAssign(crsParser::IntDeclareAssignContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
-  return visitChildren(ctx);
-  // return res;
+    for ( int i = 0; i < ctx->ID().size(); ++i ){
+
+        std::string varName = ctx->ID().at(i)->getText();
+        auto val = visit( ctx->expr().at(i));
+
+        putValue(types::INT, varName, val);
+
+    }
+
+    return std::any(true);
 }
 
 float interpreter::to_float(const std::any& value){
@@ -356,4 +397,31 @@ float interpreter::to_float(const std::any& value){
         // invalid cast
     }
     throw std::runtime_error("Expected int or float in expression");
+}
+
+types interpreter::variableExists(std::string varName) {
+    /*
+     * asserts that the variable was declared
+     * */
+
+    types type;
+    try {
+        type = typeMap.at(varName);
+    } catch (const std::out_of_range&) {
+        throwError("Variable \"" + varName +"\" was not declared.");
+    }
+
+    return type;
+}
+
+void interpreter::throwError(std::string mssg) {
+    std::string l = "Error on line " + std::to_string(lineCount) + ": ";
+    throw std::runtime_error(l + mssg);
+}
+
+void interpreter::putValue(types t, std::string varName, std::any v) {
+    auto& v_map = this->valueMap.at(t);
+    v_map[varName] = v;
+    typeMap[varName] = t;
+    //std::cout << varName << std::endl;
 }

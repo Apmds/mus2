@@ -6,8 +6,11 @@
 #define CRS_TYPES_H
 
 enum class types{
-    REAL
+    REAL = 0,
+    INT,
+    TYPES_COUNT
 };
+
 
 
 #endif //CRS_TYPES_H
