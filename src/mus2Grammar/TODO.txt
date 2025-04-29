@@ -1,0 +1,34 @@
+gramática:
+ação de twist
+
+analisador semantico:
+ - classe Symbol (tipo calcSemCheck)
+ - classe Type (tipo calcSemCheck)
+ - classe SymbolTable
+    métodos:
+      - ver se um id está na tabela atual
+      - var se um id está numa tabela abaixo
+      - definir a tabela atual como uma nova
+      - 'descer' na pilha de tabelas
+
+regras:
+  variáveis/comportamentos/inputs não podem ser definidos 2 vezes no mesmo contexto
+  connect só pode ser chamado 1 vez
+  funções só podem ser usadas depois de criadas
+  assignements/expressões/operadores têm que ter tipos corretos/em conformidade
+  constantes não podem receber novos assignments depois do primeiro
+
+  angles têm que respeitar o intervalo ]-180; 180]
+
+  o tipo scene é isolado do resto
+  conformidade entre tipos:
+    integer pode ser usado quando se espera um real ou um angle (desde que dentro do intervalo)
+    real pode ser usado quando se espera um angle (desde que dentro do intervalo)
+    angle pode ser usado quando se espera um real
+
+  connversões têm que ser possíveis
+    qualquer tipo pode ser convertido noutro
+    conversões para angle têm que estar dentro do intervalo (maybe meter para passar a um valor válido dentro do intervalo)
+    na conversão de string para outro tipo, a string tem que ter um valor válido
+
+  um behavior tem o seu próprio contexto
