@@ -1,4 +1,5 @@
 import java.io.IOException;
+import org.stringtemplate.v4.*;
 import org.antlr.v4.runtime.*;
 import org.antlr.v4.runtime.tree.*;
 
@@ -25,6 +26,10 @@ public class mus2Main {
             if (visitor0.visit(tree)) {
                System.out.println("Não houve erros!");
             }
+            Compiler compiler = new Compiler();
+            ST code = compiler.visit(tree);
+            // code.add("name","test");
+            System.out.println(code.render());
          }
       }
       catch(IOException e) {

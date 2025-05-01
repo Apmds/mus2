@@ -663,13 +663,15 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       }
 
       // Caso contrário, é uma valGet (variável, read, load, expr, etc.)
-      if (!visit(ctx.valGet())) {
-         return false;
-      }
+      for (mus2Parser.ValGetContext vg : ctx.valGet()) {
+         if (!visit(vg)) {
+            return false;
+         }
 
-      // Tipo da expressão que está a ser impressa
-      Type valueType = type.get(ctx.valGet());
-      type.put(ctx, valueType); // Penso que isto é opcional por agora
+         // Tipo da expressão que está a ser impressa
+         Type valueType = type.get(vg);
+         type.put(ctx, valueType); // Penso que isto é opcional por agora
+      }
 
       // #####################| AQUI: Limitar tipos válidos caso necessário no Futuro |##############################
       

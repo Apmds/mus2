@@ -1,0 +1,46 @@
+module(command) ::= <<
+/*
+ * Generated agent from mus2
+ */
+
+#include "mus2.h"
+#include "RobSock.h"
+
+#include \<stdio.h>
+#include \<stdint.h>
+#include \<stdlib.h>
+#include \<unistd.h>
+#include \<math.h>
+
+
+
+int main(int argc, char *argv[])
+{
+
+    <commands(command)>
+
+    /* signal end of run */
+    Finish();
+    wait(1);
+}
+>>
+
+commands(command) ::= <<
+<if(command)><command; separator="\n"><endif>
+>>
+
+abody(command) ::= <<
+
+>>
+
+connect(name, host) ::= <<
+/* connect to simulator */
+const char * name = <name>;
+const char * host = <host>;
+if (InitRobot(name, 0, host) == -1)
+{
+   fprintf(stderr, "Robot \"%s\" fail connecting to simulator @address \"%s\"\n", name, host);
+   exit(1);
+}
+wait(1);
+>>

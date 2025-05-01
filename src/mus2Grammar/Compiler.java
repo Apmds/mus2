@@ -3,47 +3,47 @@ import org.stringtemplate.v4.*;
 @SuppressWarnings("CheckReturnValue")
 public class Compiler extends mus2ParserBaseVisitor<ST> {
 
-   @Override public ST visitMain(mus2Parser.MainContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+  @Override public ST visitMain(mus2Parser.MainContext ctx) {
+      stg = new STGroupFile("../templates/agent.stg");
+      ST res = stg.getInstanceOf("module");
+      for (mus2Parser.CommandContext c : ctx.command()) {
+          res.add("command", visit(c));
+      }
+      return res;
    }
 
-   @Override public ST visitCommand(mus2Parser.CommandContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
-   }
+      @Override public ST visitCommand(mus2Parser.CommandContext ctx) {
+         return visitChildren(ctx);
+      }
 
-   @Override public ST visitCommandType(mus2Parser.CommandTypeContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
-   }
+      @Override public ST visitCommandType(mus2Parser.CommandTypeContext ctx) {
+          return visitChildren(ctx);
+      }
 
    @Override public ST visitAgentBlock(mus2Parser.AgentBlockContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+       return visit(ctx.agentBody());
    }
-
+/*
    @Override public ST visitBehaviorBlock(mus2Parser.BehaviorBlockContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+      // return visit(ctx.behaviorBody());
    }
+*/
 
    @Override public ST visitAgentBody(mus2Parser.AgentBodyContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+      ST res = stg.getInstanceOf("commands");
+      for (mus2Parser.BodyLineContext b : ctx.bodyLine()) {
+          res.add("command", visit(b));
+      }
+       return res;
    }
 
+   /*
    @Override public ST visitBehaviorBody(mus2Parser.BehaviorBodyContext ctx) {
       ST res = null;
       return visitChildren(ctx);
       //return res;
    }
+   */
 
    @Override public ST visitBodyLine(mus2Parser.BodyLineContext ctx) {
       ST res = null;
@@ -52,9 +52,10 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitConnectCall(mus2Parser.ConnectCallContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+      ST res = stg.getInstanceOf("commands");
+      withCallContext = "connect";
+      res.add("command", visit(ctx.withCall()));
+      return res;
    }
 
    @Override public ST visitVarDec(mus2Parser.VarDecContext ctx) {
@@ -88,6 +89,25 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitWithCall(mus2Parser.WithCallContext ctx) {
+      ST res = null;
+      if (withCallContext != null)
+          switch (withCallContext) {
+              case "connect":
+                  res = stg.getInstanceOf("connect");
+                  for (mus2Parser.ArgumentContext c : ctx.argument()) {
+                      if (c.NAME().getText().equals("name")) {
+                          res.add("name", visit(c.valGet()));
+                      }
+                      if (c.NAME().getText().equals("host")) {
+                          res.add("host", visit(c.valGet()));
+                      }
+                  }
+                  break;
+          }
+      return res;
+   }
+
+   @Override public ST visitTwistCall(mus2Parser.TwistCallContext ctx) {
       ST res = null;
       return visitChildren(ctx);
       //return res;
@@ -165,7 +185,31 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
       //return res;
    }
 
-   @Override public ST visitDataType(mus2Parser.DataTypeContext ctx) {
+   @Override public ST visitAngleType(mus2Parser.AngleTypeContext ctx) {
+      ST res = null;
+      return visitChildren(ctx);
+      //return res;
+   }
+
+   @Override public ST visitRealType(mus2Parser.RealTypeContext ctx) {
+      ST res = null;
+      return visitChildren(ctx);
+      //return res;
+   }
+
+   @Override public ST visitIntegerType(mus2Parser.IntegerTypeContext ctx) {
+      ST res = null;
+      return visitChildren(ctx);
+      //return res;
+   }
+
+   @Override public ST visitStringType(mus2Parser.StringTypeContext ctx) {
+      ST res = null;
+      return visitChildren(ctx);
+      //return res;
+   }
+
+   @Override public ST visitSceneType(mus2Parser.SceneTypeContext ctx) {
       ST res = null;
       return visitChildren(ctx);
       //return res;
@@ -208,9 +252,9 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitValGetText(mus2Parser.ValGetTextContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+      ST res = new ST("<content>");
+      res.add("content", ctx.TEXT().getText());
+      return res;
    }
 
    @Override public ST visitValueCall(mus2Parser.ValueCallContext ctx) {
@@ -249,15 +293,12 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
       //return res;
    }
 
-   @Override public ST visitVarDef(mus2Parser.VarDefContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
-   }
-
    @Override public ST visitCast(mus2Parser.CastContext ctx) {
       ST res = null;
       return visitChildren(ctx);
       //return res;
    }
+
+   protected STGroup stg = null;
+   protected String withCallContext = null;
 }

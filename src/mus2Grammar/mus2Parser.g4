@@ -24,10 +24,10 @@ behaviorBlock:
 
 // block body
 agentBody:
-	(bodyLine SEMICOLON )*
+	( bodyLine? SEMICOLON )*
 ;
 behaviorBody:
-    ( (bodyLine | inputDef) SEMICOLON )*
+    ( bodyLine? SEMICOLON )*
     ;
 bodyLine:
 	   connectCall
@@ -40,7 +40,8 @@ bodyLine:
     |  varDec
     |  varAgn
     |  stopCall
-    | runCall
+    |  runCall
+    |  inputDef
     ;
 
 // min1
@@ -138,8 +139,9 @@ runCall:
 argument:
 	NAME EQUALS valGet
     ;
+
 printCall:
-	PRINT (TEXT | valGet)
+	PRINT (TEXT | valGet) (COMMA (TEXT | valGet))*
 	;
 cast:
     dataType LP valGet RP
