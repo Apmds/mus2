@@ -428,7 +428,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       if (!symbol.valueDefined() && !(symbol instanceof InputSymbol)) {
          ErrorHandling.printError(ctx, id + " was declared, but does not have a value!");
          return false;
-     }
+      }
 
       // Tipo da expressão é o mesmo da variável
       type.put(ctx, symbol.type());
@@ -448,6 +448,12 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       }
       if (type2.equals(sceneType) || type2.equals(stringType)) {
          ErrorHandling.printError(ctx, type2.name() + "can't be used in a \"" + operation + "\" operation.");
+         return false;
+      }
+      
+      // Não dá para multiplicar/dividir ângulos
+      if (type1.equals(angleType) && type2.equals(angleType)) {
+         ErrorHandling.printError(ctx, "\"" + type1.name() + "\" and \"" + type2.name() + "\" are not suitable for a \"" + operation + "\" operation.");
          return false;
       }
 
