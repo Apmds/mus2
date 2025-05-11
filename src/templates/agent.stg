@@ -1,3 +1,11 @@
+typeValue ::= [
+   "integer":"int",
+   "angle":"angle",
+   "real":"double",
+   "boolean":"boolean",
+   default:"null"
+]
+
 module(command) ::= <<
 /*
  * Generated agent from mus2
@@ -31,6 +39,40 @@ commands(command) ::= <<
 
 abody(command) ::= <<
 
+>>
+
+varDec(type, dtype, name, content) ::= <<
+<if(content)><type> <typeValue.(dtype)> <name> = <content>;
+<else><type> <typeValue.(dtype)> <name>;
+<endif>
+>>
+
+varAgn(name, content) ::= <<
+<if(content)><name> = <content>;
+<endif>
+>>
+
+compassSense() ::= <<
+GetCompassSensor()
+>>
+
+text(elem) ::= <<
+<elem>
+>>
+
+printCall(content) ::= <<
+cout \<\< <printFrag(content)>;
+>>
+printFrag(elem) ::= <<
+<elem; separator=" \<\< ">
+>>
+
+expression(op1, op, op2) ::= <<
+<op1> <op> <op2>
+>>
+
+wait(duration) ::= <<
+wait(<duration>);
 >>
 
 connect(name, host) ::= <<
