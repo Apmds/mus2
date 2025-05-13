@@ -28,46 +28,27 @@ std::any interpreter::visitCommand(crsParser::CommandContext *ctx) {
 }
 
 std::any interpreter::visitUnaryOpsExpr(crsParser::UnaryOpsExprContext *ctx) {
-  std::any res;
-  std::any r;
-  // if (res.has_value()) {
-  // r = std::any_cast<std::any>(res);
-  // }
+      std::any res;
+      std::any r;
+
+    std::cout << "here"<< std::endl;
 
   std::any express = visit(ctx->expr());
   std::string op = ctx->op->getText();
 
   if (int *exprInt = std::any_cast<int>(&express)) {
     if (op == "--") {
-      return --(*exprInt); // podes por so *exprInt - 1 i guess mas assim mostro
-                           // que sabo muito de c++
+      return --(*exprInt);
     } else {
       return ++(*exprInt);
     }
-  } else if (float *exprFloat = std::any_cast<float>(&express)) {
+  } else {
+    float *exprFloat = std::any_cast<float>(&express);
     if (op == "--") {
-      return --(*exprFloat); // podes por so *exprInt - 1 i guess mas assim
-                             // mostro que sabo muito de c++
+      return --(*exprFloat);
     } else {
       return ++(*exprFloat);
     }
-  } else if (point *exprPoint = std::any_cast<point>(&express)) {
-    if (op == "--") {
-      std::pair<float, float> coords = exprPoint->getPosition();
-      float x = coords.first;
-      float y = coords.second;
-      std::pair<float, float> coordsNovas = {--x, --y};
-      point ponto(coordsNovas);
-      return ponto;
-
-    } else {
-      std::pair<float, float> coords = exprPoint->getPosition();
-      float x = coords.first;
-      float y = coords.second;
-      std::pair<float, float> coordsNovas = {++x, ++y};
-      point ponto(coordsNovas);
-      return ponto;
-    } 
   }
    return res;
 }
@@ -80,7 +61,6 @@ std::any interpreter::visitVariableExpr(crsParser::VariableExprContext *ctx) {
     // Obtém o valor da variável
     try {
         const auto& mapNameToValue = valueMap.at(type);
-        std::cout << "VarVisit " << varName << " value: " << "nao consigo prointar o valor (c++)" << std::endl;
         return mapNameToValue.at(varName);
     } catch (const std::out_of_range&) {
         throw std::runtime_error("Variable '" + varName + "' declared but not initialized");
@@ -95,7 +75,6 @@ std::any interpreter::visitIntExpr(crsParser::IntExprContext *ctx) {
         nmr = -nmr;
     }
     // std::cout <<std::to_string(nmr)<<std::endl;
-    std::cout << "Ints " << nmr << std::endl;
     return std::any(static_cast<float>(nmr)); // ints are converted in real numbers
 }
 
@@ -109,7 +88,6 @@ std::any interpreter::visitParenExpr(crsParser::ParenExprContext *ctx) {
 
     std::pair<float,float> cords = {nmr1,nmr2};
     point ponto(cords);
-    std::cout << "Ponto expr " << "( "<< nmr1 << ", " << nmr2 << " )"<< std::endl;
     return std::any(ponto);
 }
 
@@ -120,7 +98,7 @@ std::any interpreter::visitRealExpr(crsParser::RealExprContext *ctx) {
     if (ctx->sig && ctx->sig->getText() == "-") {
         nmr = -nmr;
     }
-    std::cout << "Real " << nmr << std::endl;
+
   return nmr;
 }
 
@@ -155,18 +133,32 @@ std::any interpreter::visitAddSubExpr(crsParser::AddSubExprContext *ctx) {
 }
 
 std::any interpreter::visitCornerExpr(crsParser::CornerExprContext *ctx) {
+
     // visit expr
-    std::any expr1 = visit(ctx->expr(0));
-    std::any expr2 = visit(ctx->expr(1));
+    const std::any expr1 = visit(ctx->expr(0));
+    const std::any expr2 = visit(ctx->expr(1));
 
     // to_float
     float nmr1 = to_float(expr1);
     float nmr2 = to_float(expr2);
 
+    if ( ctx->op != nullptr ) {
+
+        auto const op = ctx->op->getText();
+
+        if (op == "++") {
+            nmr1++;
+            nmr2++;
+        }
+        if (op == "--") {
+            nmr1--;
+            nmr2--;
+        }
+    }
+
     // create dot
     std::pair<float,float> c = {nmr1, nmr2};
     point ponto(c);
-    std::cout << "Corner expr " << "( "<< nmr1 << ", " << nmr2 << " )"<< std::endl;
     return std::any(ponto);
 }
 
@@ -184,6 +176,7 @@ std::any interpreter::visitCornerArgs(crsParser::CornerArgsContext *ctx) {
           }
       }
   }
+
   return std::any(res);
 }
 
@@ -226,7 +219,7 @@ std::any interpreter::visitInstanceBeacon(crsParser::InstanceBeaconContext *ctx)
   // create and add beacon
   beacon b(args.second,args.first);
   this->sb.addBeacon(b);
-   std::cout << "Beacon created " << "first arg : " << args.first << " second arg: " << "Ponto aqui" << std::endl;
+
   return std::any(true); //no need to return nothing concrete
 }
 
@@ -245,22 +238,24 @@ std::any interpreter::visitArgumentOfSpot(crsParser::ArgumentOfSpotContext *ctx)
     auto headingAny = visit(ctx->expr()[headingI]);
     position = std::any_cast<point>(posAny);
     heading = std::any_cast<float>(headingAny);
+    heading = angle::normalize(heading);
+    angle a(heading);
 
     // prepare and return
-    std::pair<float,point> res = {heading,position};
-    return std::any(res);
+    std::pair<angle,point> res = {a,position};
+    return res;
 }
 
 std::any interpreter::visitInstanceSpot(crsParser::InstanceSpotContext *ctx) {
 
     // process beacon args
-    auto argsAny =  visitArgumentOfSpot(ctx->argumentOfSpot());
-    auto args = std::any_cast<std::pair<float,point>>(argsAny);
+    const auto argsAny =  visitArgumentOfSpot(ctx->argumentOfSpot());
+    auto [fst, snd] = std::any_cast<std::pair<angle,point>>(argsAny);
 
     // create and add spot
-    spot b(args.second,args.first);
-    this->sb.setSpot(b);
-    std::cout << "Spot created " << "first arg : " << args.first << " second arg: " << "Ponto aqui" << std::endl;
+    spot b(snd,fst);
+    this->sb.addSpot(b);
+
     return std::any(true); //no need to return nothing concrete
 }
 
@@ -294,7 +289,7 @@ std::any interpreter::visitInstanceTarget(crsParser::InstanceTargetContext *ctx)
     // create and add target
     target b(args.second,args.first);
     this->sb.addTarget(b);
-    std::cout << "Target created " << "first arg : " << args.first << " second arg: " << "Ponto aqui" << std::endl;
+
     return std::any(true); //no need to return nothing concrete
 }
 
@@ -323,13 +318,6 @@ std::any interpreter::visitInstanceWall(crsParser::InstanceWallContext *ctx) {
     wall w(args.second,args.first);
     this->sb.addWall(w);
 
-    //just print , delete after
-    std::cout << "Wall created " << "first arg : " << args.first << " second args: ";
-    for(auto arg : args.second){
-        std::cout << "Aqui é um ponto, " ;
-    }
-    std::cout << std::endl;
-
     return std::any(true); //no need to return nothing concrete
 }
 
@@ -354,8 +342,8 @@ std::any interpreter::visitIntDeclaration(crsParser::IntDeclarationContext *ctx)
         std::string varName = id->getText();
         putValue(types::INT,varName,std::any(0));
 
-        std::cout << "Int" << varName << " declared" << std::endl;
     }
+
     return std::any(true);
 }
 
@@ -365,8 +353,8 @@ std::any interpreter::visitRealDeclaration(crsParser::RealDeclarationContext *ct
         std::string varName = id->getText();
         putValue(types::REAL,varName,std::any(.0f));
 
-    std::cout << "Real" << varName << " declared" << std::endl;
     }
+
     return std::any(true);
 }
 
@@ -377,9 +365,9 @@ std::any interpreter::visitRealDeclareAssign(crsParser::RealDeclareAssignContext
       auto val = visit( ctx->expr().at(i));
 
       putValue(types::REAL, varName, val);
-        
-      std::cout << "Real" << varName << " declared with value " << to_float(val) << std::endl;
+
   }
+
   return std::any(true);
 }
 
@@ -391,8 +379,8 @@ std::any interpreter::visitIntDeclareAssign(crsParser::IntDeclareAssignContext *
 
         putValue(types::INT, varName, val);
 
-        std::cout << "Int" << varName << " declared with value " << to_float(val) << std::endl;
     }
+
     return std::any(true);
 }
 
