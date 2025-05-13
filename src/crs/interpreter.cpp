@@ -238,7 +238,6 @@ std::any interpreter::visitArgumentOfSpot(crsParser::ArgumentOfSpotContext *ctx)
     auto headingAny = visit(ctx->expr()[headingI]);
     position = std::any_cast<point>(posAny);
     heading = std::any_cast<float>(headingAny);
-    heading = angle::normalize(heading);
     angle a(heading);
 
     // prepare and return

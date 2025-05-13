@@ -16,8 +16,12 @@ class angle {
         angle operator - ( const angle& other) const;
         angle operator * ( const angle& other) const;
         angle operator / ( const angle& other) const;
-        float getValue() const;
+        [[nodiscard]] float getDegrees() const;
+        [[nodiscard]] float getRadians() const;
         virtual ~angle() = default;
+
+        [[nodiscard]] static float deg2rad(float degress) ;
+        [[nodiscard]] static float rad2deg(float radians) ;
 
         [[nodiscard]] std::string toString() const;
 };

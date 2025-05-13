@@ -4,6 +4,7 @@
 
 #include "../head/angle.h"
 #include <stdexcept>
+#include <math.h>
 
 angle angle::operator+(const angle &other) const {
     const float v = this->val + other.val;
@@ -28,12 +29,24 @@ angle angle::operator/(const angle &other) const {
     return angle(normalize(v));
 }
 
-float angle::getValue() const {
+float angle::getDegrees() const {
     return this->val;
 }
 
+float angle::getRadians() const {
+    return deg2rad(this->val);
+}
+
+float angle::deg2rad(float degress) {
+    return static_cast<float>( degress * M_PI / 180 );
+}
+
+float angle::rad2deg(float radians) {
+    return static_cast<float>( radians * 180 / M_PI );
+}
+
 std::string angle::toString() const {
-    return std::to_string(this->val);
+    return "degrees:" + std::to_string(this->val);
 }
 
 float angle::normalize(const float angle) {
