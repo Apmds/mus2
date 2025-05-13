@@ -102,6 +102,7 @@ musVar:
 expr:
       NAME                              #ExprName
     | opType                            #ExprArgumentValue
+    | op=('+'|'-') opType               #ExprArgumentValue
     | op1=expr op=('/'|'*') op2=expr    #ExprMultDiv
     | op1=expr op=('+'|'-') op2=expr    #ExprAddSub
     ;
@@ -141,7 +142,7 @@ argument:
     ;
 
 printCall:
-	PRINT (TEXT | valGet) (COMMA (TEXT | valGet))*
+	PRINT valGet (COMMA valGet)*
 	;
 cast:
     dataType LP valGet RP

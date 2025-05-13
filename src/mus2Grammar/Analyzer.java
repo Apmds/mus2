@@ -662,11 +662,13 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
    @Override public Boolean visitPrintCall(mus2Parser.PrintCallContext ctx) {
+      /*
       // Caso seja texto direto
       if (ctx.TEXT() != null) {
          type.put(ctx, stringType); 
          return true;
       }
+      */
 
       // Caso contrário, é uma valGet (variável, read, load, expr, etc.)
       for (mus2Parser.ValGetContext vg : ctx.valGet()) {
