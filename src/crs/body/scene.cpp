@@ -4,13 +4,14 @@
 
 #include "../head/scene.h"
 #include <stdexcept>
+#include <iostream>
 
 // Builder Class Implementation
 /*
  * add spot
  */
-void scene::builder::setSpot(spot& s) {
-    sp = &s;
+void scene::builder::addSpot(spot &s) {
+    spots_.push_back(s);
 }
 
 /*
@@ -21,24 +22,10 @@ void scene::builder::addTarget(target& t) {
 }
 
 /*
- * add multiple targets
- */
-void scene::builder::addTarget(std::vector<target>& t) {
-    targets_.insert(targets_.end(), t.begin(), t.end());
-}
-
-/*
  * add a single beacon
  */
 void scene::builder::addBeacon(beacon& t) {
     beacons_.push_back(t);
-}
-
-/*
- * add multiple beacons
- */
-void scene::builder::addBeacon(std::vector<beacon>& t) {
-    beacons_.insert(beacons_.end(), t.begin(), t.end());
 }
 
 /*
@@ -49,48 +36,70 @@ void scene::builder::addWall(wall w) {
 }
 
 /*
- * add multiple walls
- */
-void scene::builder::addWall(std::vector<wall> w) {
-    walls_.insert(walls_.end(), w.begin(), w.end());
-}
-
-
-/*
  * build a valid scene object
  */
 scene scene::builder::build() {
-    if (sp == nullptr) {
-        throw std::runtime_error("Spawn point not set in builder.");
-    }
-    return scene(*sp, targets_, beacons_,walls_);
+
+    return {spots_, targets_, beacons_,walls_};
 }
 
-
-
 // Scene class implementation
-beacon scene::getBeaconNum(int i) {
+beacon scene::getBeacon(const int i) const {
     if (i < 0 || i >= bs.size()) {
         throw std::out_of_range("Index out of range");
     }
     return bs[i];
 }
 
-std::vector<beacon> scene::getBeacons() {
+std::vector<beacon> scene::getBeacons() const {
     return bs;
 }
 
-std::vector<target> scene::getTargets() {
+std::vector<target> scene::getTargets() const {
     return ts;
 }
 
-target scene::getTargetNum(int i) {
+target scene::getTarget(const int i) const {
     if (i < 0 || i >= ts.size()) {
         throw std::out_of_range("Index out of range");
     }
     return ts[i];
 }
 
-spot scene::getSpot() {
-    return sp;
+std::vector<spot> scene::getSpots() const {
+    return ss;
 }
+
+spot scene::getSpot(const int i) const {
+    if (i < 0 || i >= ss.size()) {
+        throw std::out_of_range("Index out of range");
+    }
+    return ss[i];
+}
+
+std::string scene::toString() const {
+
+    std::string result = "Scene:\n";
+
+    result += "spots:\n";
+    for (auto& s : this->ss) {
+        result += s.toString() + "\n";
+    }
+    result += "\ntargets:\n";
+    for (auto& t : this->ts) {
+        result += t.toString() + "\n";
+    }
+    result += "\nbeacons:\n";
+    for (auto& b : this->bs) {
+        result += b.toString() + "\n";
+    }
+    result += "\nwalls:\n";
+    for (auto& w : this->ws) {
+        result += w.toString() + "\n";
+    }
+
+
+    return result;
+}
+
+

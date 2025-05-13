@@ -19,6 +19,7 @@ public:
 
     [[nodiscard]] float getHeight() const;
     std::vector<point> getCorners();
+    [[nodiscard]] std::string toString() const;
 
     // destructor
     virtual ~wall() = default;

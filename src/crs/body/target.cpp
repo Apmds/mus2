@@ -10,3 +10,7 @@ point target::getPoint(){
 float target::getRadius(){
     return this->radius;
 }
+
+std::string target::toString() const {
+    return this->p.toString() + " radius: " + std::to_string(this->radius);
+}

@@ -23,8 +23,8 @@ command:
 
 expr:
         LP expr COMMA expr RP                 #ParenExpr
-    |   op=(DECREMENT | INCREMENT) expr       #UnaryOpsExpr  // e.g., ++x or --x
-    |   expr op=(PLUS | MINUS) expr           #AddSubExpr    // e.g., x + y or x - y
+    |   op=(DECREMENT | INCREMENT) expr       #UnaryOpsExpr
+    |   expr op=(PLUS | MINUS) expr           #AddSubExpr
     |   sig=('+'|'-')? INT_NUM                #IntExpr
     |   sig=('+'|'-')? REAL_NUM               #RealExpr
     |   ID                                    #VariableExpr

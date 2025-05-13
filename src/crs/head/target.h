@@ -19,6 +19,7 @@ public:
     // getters
     point getPoint();
     [[nodiscard]] float getRadius();
+    [[nodiscard]] std::string toString() const;
 
     // destructor
     virtual ~target() = default;

@@ -12,5 +12,6 @@
 #include "target.h"
 #include "wall.h"
 #include "types.h"
+#include "angle.h"
 
 #endif //CRS_ALL_H

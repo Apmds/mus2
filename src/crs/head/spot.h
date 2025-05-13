@@ -6,19 +6,22 @@
 #define CRS_SPOT_H
 
 #include "point.h"
+#include "angle.h"
 
 class spot {
 private:
-    float facing;
+    angle facing;
     point p;
 public:
     //constructor
-    spot(point& p_, float f_)
+    spot(point& p_, angle f_)
     : p(p_), facing(f_){}
 
     // getters
-    point getPoint();
-    [[nodiscard]] float getFacing();
+    [[nodiscard]] point getPoint();
+    [[nodiscard]] angle getFacing();
+
+    [[nodiscard]] std::string toString() const;
 
     // destructor
     virtual ~spot() = default;

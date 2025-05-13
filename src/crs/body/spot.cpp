@@ -6,4 +6,9 @@
 
 // getters
 point spot::getPoint(){ return this->p;}
-float spot::getFacing(){ return this->facing;}
+angle spot::getFacing(){ return this->facing;}
+
+std::string spot::toString() const {
+    return this->p.toString() + " facing:" + this->facing.toString();
+}
+

@@ -5,6 +5,7 @@
 #ifndef CRS_POINT_H
 #define CRS_POINT_H
 
+#include "string"
 #include <utility>
 
 class point {
@@ -20,7 +21,8 @@ public:
     point operator-(const point& other) const;
 
     // getters
-   [[nodiscard]] std::pair<float,float> getPosition() const;
+    [[nodiscard]] std::pair<float,float> getPosition() const;
+    [[nodiscard]] std::string toString() const;
 
     // destructor
     virtual ~point() = default;

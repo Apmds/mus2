@@ -11,35 +11,32 @@
 #include "wall.h"
 #include "vector"
 
-class scene {
+class scene final {
 private:
-    spot& sp;
+    std::vector<spot>& ss;
     std::vector<target>& ts;
     std::vector<beacon>& bs;
     std::vector<wall>& ws;
-    scene(spot& s, std::vector<target>& t, std::vector<beacon>& b, std::vector<wall>& w)
-        : sp(s), ts(t), bs(b), ws(w){}
+    scene(std::vector<spot>& s, std::vector<target>& t, std::vector<beacon>& b, std::vector<wall>& w)
+        : ss(s), ts(t), bs(b), ws(w){}
 
 public:
-    class builder{
+    class builder final {
         /*
          * inner builder for scene
          */
         private:
-            spot* sp = nullptr; // each robot has only one spawn point
+            std::vector<spot> spots_;
             std::vector<target> targets_;
             std::vector<beacon> beacons_;
             std::vector<wall> walls_;
         public:
             builder()= default;
 
-            void setSpot(spot& s);
+            void addSpot(spot& s);
             void addTarget(target& t);
-            void addTarget(std::vector<target>& t);
             void addBeacon(beacon& t);
-            void addBeacon(std::vector<beacon>& t);
             void addWall(wall w);
-            void addWall(std::vector<wall> w);
 
             scene build();
 
@@ -48,11 +45,14 @@ public:
     };
 
     // getters
-    [[nodiscard]] beacon getBeaconNum(int i);
-    [[nodiscard]] std::vector<beacon> getBeacons();
-    [[nodiscard]] std::vector<target> getTargets();
-    [[nodiscard]] target getTargetNum(int i);
-    [[nodiscard]] spot getSpot();
+    [[nodiscard]] beacon getBeacon(int i) const;
+    [[nodiscard]] std::vector<beacon> getBeacons() const;
+    [[nodiscard]] std::vector<target> getTargets() const;
+    [[nodiscard]] target getTarget(int i) const;
+    [[nodiscard]] std::vector<spot> getSpots() const;
+    [[nodiscard]] spot getSpot(int i) const;
+
+    [[nodiscard]] std::string toString() const;
 
     // destructor
     virtual ~scene() = default;

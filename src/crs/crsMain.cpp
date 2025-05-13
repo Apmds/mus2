@@ -37,7 +37,14 @@ int main(int argc, const char* argv[]) {
    if (parser->getNumberOfSyntaxErrors() == 0) {
       // print LISP-style tree:
       // cout << tree->toStringTree(parser) << endl;
-      interpreter* pInterpreter = new interpreter();
-      pInterpreter->visit(tree);
+      auto* pInterpreter = new interpreter();
+      std::any res = pInterpreter->visit(tree);
+       if ( !res.has_value() ) {
+           std::cerr << "Failed to interpret" << std::endl;
+       }
+
+       auto s= std::any_cast<scene>(res);
+       std::cout << s.toString();
+
    }
 }

@@ -21,10 +21,11 @@ public:
     // getters
     float getHeight();
     point getPoint();
-
+    [[nodiscard]] std::string toString() const;
     // destructor
     virtual ~beacon() = default;
 
+    
 };
 
 

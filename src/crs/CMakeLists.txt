@@ -19,6 +19,7 @@ set(SOURCES
         body/target.cpp
         body/scene.cpp
         body/wall.cpp
+        body/angle.cpp
 )
 
 # Adicionar os arquivos de cabeçalho gerados pelo ANTLR4
@@ -33,6 +34,7 @@ set(HEADERS
         head/all.h
         head/wall.h
         head/types.h
+        head/angle.h
 )
 
 # Criar o executável

@@ -8,3 +8,7 @@ float beacon::getHeight() {
     return this->height;
 }
 point beacon::getPoint(){ return this->p; }
+
+std::string beacon::toString() const {
+    return this->p.toString() + " height: " + std::to_string(this->height);
+}
