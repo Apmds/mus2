@@ -2,7 +2,7 @@
  * C++ CiberRato agent doing the same as min-01.mus
  */
 
-#include "mus2.h"
+#include "Mus2.h"
 #include "RobSock.h"
 
 #include <stdio.h>
