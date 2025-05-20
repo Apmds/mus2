@@ -6,6 +6,7 @@ typeValue ::= [
    default:"null"
 ]
 
+//OVERALL AGENT + BEHAVIOUR STRUCTURE------------------------
 module(command) ::= <<
 /*
  * Generated agent from mus2
@@ -41,6 +42,23 @@ abody(command) ::= <<
 
 >>
 
+behbody(name,command,varArg) ::= <<
+void <name>(<if (varArg)><varArg; separator=", "><endif>)
+{
+   <commands(command)>
+}
+>>
+
+behRun(behaviour) ::= <<
+<if (behaviour)><behaviour><endif>();
+>>
+
+//VAR RELATED ST----------------------------------------------
+
+varArg(dtype,name) ::=<<
+<typeValue.(dtype)> <name>
+>>
+
 varDec(type, dtype, name, content) ::= <<
 <if(content)><type> <typeValue.(dtype)> <name> = <content>;
 <else><type> <typeValue.(dtype)> <name>;
@@ -52,13 +70,19 @@ varAgn(name, content) ::= <<
 <endif>
 >>
 
-compassSense() ::= <<
-GetCompassSensor()
+expression(op1, op, op2) ::= <<
+<op1> <op> <op2>
 >>
 
-text(elem) ::= <<
-<elem>
+readVar(name, type, text) ::= <<
+<if (text)>
+<type><name>;
+printCall(text)
+cin \>\> <name>;
+<endif>
 >>
+
+//PRINT STATEMENTS---------------------------------------------
 
 printCall(content) ::= <<
 cout \<\< <printFrag(content)>;
@@ -67,12 +91,41 @@ printFrag(elem) ::= <<
 <elem; separator=" \<\< ">
 >>
 
-expression(op1, op, op2) ::= <<
-<op1> <op> <op2>
+printScene(name) ::= <<
+<if (name)>// print the scene
+<name>.toString();<endif>
+>>
+
+text(elem) ::= <<
+<elem>
+>>
+
+//MISCELLANEOUS FUNCTIONS---------------------------------------
+compassSense() ::= <<
+GetCompassSensor()
 >>
 
 wait(duration) ::= <<
 wait(<duration>);
+>>
+
+rotate(speed,side) ::= <<
+rotate(<speed>,<side>);
+wait(1);
+>>
+
+stop() ::= <<
+stop();
+wait(1);
+>>
+
+load(name) ::=<<
+
+>>
+
+speed(speed) ::=<<
+speed(<speed>);
+wait(1);
 >>
 
 connect(name, host) ::= <<

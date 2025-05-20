@@ -16,7 +16,9 @@ class Mus1 {
      */
     void wait(unsigned int n);
 
-    void speed();
+    void speed(double speed);
 
-    void rotate(int speed, unsigned int side);
+    void rotate(double speed, unsigned int side);
+
+    void stop();
 };

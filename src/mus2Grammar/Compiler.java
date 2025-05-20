@@ -128,15 +128,26 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitRotateCall(mus2Parser.RotateCallContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+      ST res = stg.getInstanceOf("rotate");
+      double speed = visit(ctx.expr());
+        res.add("speed",speed)
+      if(ctx.LEFT!=null){
+        res.add("side",1)
+      }
+      else if (ctx.RIGHT!=null){
+          res.add("side",2)
+      }else{
+          if (speed >0) res.add("side",1)
+          else res.add("side",2)
+      }
+      return res;
    }
 
    @Override public ST visitSpeedCall(mus2Parser.SpeedCallContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+       ST res = stg.getInstanceOf("speed");
+       double speed = visit(ctx.expr());
+       res.add("speed",speed);
+       return res;
    }
 
    @Override public ST visitCompassCall(mus2Parser.CompassCallContext ctx) {
@@ -145,9 +156,8 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitStopCall(mus2Parser.StopCallContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+      ST res = stg.getInstanceOf("stop");
+      return res;
    }
 
    @Override public ST visitInputDef(mus2Parser.InputDefContext ctx) {
