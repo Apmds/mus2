@@ -7,7 +7,7 @@ typeValue ::= [
 ]
 
 //OVERALL AGENT + BEHAVIOUR STRUCTURE------------------------
-module(command) ::= <<
+module(behbody,abody) ::= <<
 /*
  * Generated agent from mus2
  */
@@ -22,11 +22,23 @@ module(command) ::= <<
 #include \<math.h>
 
 
+<behSet(behbody)>
 
+<abody>
+>>
+
+commands(command) ::= <<
+<if(command)><command; separator="\n"><endif>
+>>
+
+behSet(behbody) ::=<<
+<if(behbody)><behbody; separator="\n"><endif>
+>>
+abody(commands) ::= <<
 int main(int argc, char *argv[])
 {
 
-    <commands(command)>
+    <commands>
 
     /* signal end of run */
     Finish();
@@ -34,24 +46,22 @@ int main(int argc, char *argv[])
 }
 >>
 
-commands(command) ::= <<
-<if(command)><command; separator="\n"><endif>
+
+behavior(name,behbody) ::= <<
+void <name><behbody>
 >>
-
-abody(command) ::= <<
-
->>
-
-behbody(name,command,varArg) ::= <<
-void <name>(<if (varArg)><varArg; separator=", "><endif>)
+behbody(command, varArg) ::= <<
+(<if (varArg)><varArg; separator=", "><endif>)
 {
    <commands(command)>
 }
 >>
 
-behRun(behaviour) ::= <<
-<if (behaviour)><behaviour><endif>();
+behRun(behavior) ::= <<
+<if (behavior)><behavior><endif>();
 >>
+
+
 
 //VAR RELATED ST----------------------------------------------
 

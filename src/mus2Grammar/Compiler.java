@@ -1,6 +1,8 @@
 import org.antlr.v4.runtime.tree.ParseTreeProperty;
 import org.antlr.v4.runtime.tree.TerminalNode;
 import org.stringtemplate.v4.*;
+import java.util.List;
+import java.util.ArrayList;
 
 @SuppressWarnings("CheckReturnValue")
 public class Compiler extends mus2ParserBaseVisitor<ST> {
@@ -8,9 +10,22 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
   @Override public ST visitMain(mus2Parser.MainContext ctx) {
       stg = new STGroupFile("../templates/agent.stg");
       ST res = stg.getInstanceOf("module");
+
+      List<ST> behaviors = new ArrayList<>();
+
       for (mus2Parser.CommandContext c : ctx.command()) {
-          res.add("command", visit(c));
+          mus2Parser.CommandTypeContext typeCtx = c.commandType();
+
+          if (typeCtx.agentBlock() != null) {
+              ST agentBlock = visit(typeCtx.agentBlock());
+              res.add("abody", agentBlock);
+          } else if (typeCtx.behaviorBlock() != null) {
+              ST b = visit(typeCtx.behaviorBlock());
+              behaviors.add(b);
+          }
       }
+
+      res.add("behbody", behaviors);
       return res;
    }
 
@@ -25,27 +40,44 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitAgentBlock(mus2Parser.AgentBlockContext ctx) {
        return visit(ctx.agentBody());
    }
-/*
+
    @Override public ST visitBehaviorBlock(mus2Parser.BehaviorBlockContext ctx) {
-      // return visit(ctx.behaviorBody());
+      String name = ctx.NAME().getText();
+      ST res = stg.getInstanceOf("behavior");
+      res.add("name", name);
+
+      res.add("behbody",visit(ctx.behaviorBody()));
+
+
+      return res;
    }
-*/
+
 
    @Override public ST visitAgentBody(mus2Parser.AgentBodyContext ctx) {
-      ST res = stg.getInstanceOf("commands");
+      ST res = stg.getInstanceOf("abody");
+
+      ST commands = stg.getInstanceOf("commands");
       for (mus2Parser.BodyLineContext b : ctx.bodyLine()) {
-          res.add("command", visit(b));
+          commands.add("command", visit(b));
       }
+      res.add("commands",commands);
        return res;
    }
 
-   /*
+
    @Override public ST visitBehaviorBody(mus2Parser.BehaviorBodyContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+
+       ST res = stg.getInstanceOf("behbody");
+       for (mus2Parser.BodyLineContext b : ctx.bodyLine()) {
+           if (b.inputDef() != null) {
+               res.add("varArg",visit(b.inputDef()));
+           } else {
+               res.add("command",visit(b));
+           }
+       }
+       return res;
    }
-   */
+
 
    @Override public ST visitBodyLine(mus2Parser.BodyLineContext ctx) {
       ST res = null;
@@ -129,24 +161,19 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitRotateCall(mus2Parser.RotateCallContext ctx) {
       ST res = stg.getInstanceOf("rotate");
-      double speed = visit(ctx.expr());
-        res.add("speed",speed)
-      if(ctx.LEFT!=null){
-        res.add("side",1)
+      res.add("speed",visit(ctx.expr()));
+      if(ctx.LEFT()!=null){
+        res.add("side",1);
       }
-      else if (ctx.RIGHT!=null){
-          res.add("side",2)
-      }else{
-          if (speed >0) res.add("side",1)
-          else res.add("side",2)
+      else{
+         res.add("side",2);
       }
       return res;
    }
 
    @Override public ST visitSpeedCall(mus2Parser.SpeedCallContext ctx) {
        ST res = stg.getInstanceOf("speed");
-       double speed = visit(ctx.expr());
-       res.add("speed",speed);
+       res.add("speed",visit(ctx.expr()));
        return res;
    }
 
@@ -161,9 +188,10 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitInputDef(mus2Parser.InputDefContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+       ST res = stg.getInstanceOf("varArg");
+       res.add("dtype", visit(ctx.dataType()));
+       res.add("name", ctx.NAME().getText());
+       return res;
    }
 
    @Override public ST visitBeaconCall(mus2Parser.BeaconCallContext ctx) {
