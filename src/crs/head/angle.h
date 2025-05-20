@@ -16,6 +16,18 @@ class angle {
         angle operator - ( const angle& other) const;
         angle operator * ( const angle& other) const;
         angle operator / ( const angle& other) const;
+
+        angle operator - ( const float& other) const;
+        angle operator * ( const float& other) const;
+        angle operator / ( const float& other) const;
+        angle operator + ( const float& other) const;
+
+        angle operator - ( const int& other) const;
+        angle operator * ( const int& other) const;
+        angle operator / ( const int& other) const;
+        angle operator + ( const int& other) const;
+
+
         [[nodiscard]] float getDegrees() const;
         [[nodiscard]] float getRadians() const;
         virtual ~angle() = default;
