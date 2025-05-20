@@ -9,7 +9,8 @@
 #include "target.h"
 #include "beacon.h"
 #include "wall.h"
-#include "vector"
+#include <vector>
+#include <string>
 
 class scene final {
 private:

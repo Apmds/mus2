@@ -6,6 +6,7 @@
 #define CRS_BEACON_H
 
 #include "point.h"
+#include <string>
 
 
 class beacon{

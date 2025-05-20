@@ -8,6 +8,7 @@
 #include "point.h"
 #include <utility>
 #include <vector>
+#include <string>
 
 class wall {
 private:
