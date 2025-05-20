@@ -9,17 +9,19 @@ double Motors::angularSpeedFromRad(double angle_rad)
     return (angle_rad * 0.5) / 16;
 }
 
-void Motors::rotateFromRad(double angle_rad)
+void Motors::rotateFromRad(double angle_rad, unsigned int side)
 {
     double speed = angularSpeedFromRad(angle_rad);
-    Motors::rotateFromRadPerSec(speed);
+    Motors::rotateFromRadPerSec(speed, side);
 }
 
-void Motors::rotateFromRadPerSec(double angular_speed)
+void Motors::rotateFromRadPerSec(double angular_speed, unsigned int side)
 {
     // just twist with 0 linear speed
-    this->twist(0.0,angular_speed);
-
+    if (side == 1)
+        this->twistLeft(angular_speed);
+    else
+        this->twistRight(angular_speed);
 }
 
 void Motors::setLeftSpeed(double speed)
@@ -36,6 +38,14 @@ void Motors::driveMotors()
 {
     DriveMotors(current_left_speed, current_right_speed);
 }
+
+void Motors::driveMotors(double left, double right)
+{
+    current_left_speed = left;
+    current_right_speed = right;
+    DriveMotors(current_left_speed, current_right_speed);
+}
+
 void Motors::stop()
 {
     current_left_speed = 0;

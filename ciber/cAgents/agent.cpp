@@ -3,6 +3,7 @@
  */
 
 #include "RobSock.h"
+#include "Motors.h"
 
 #include <stdio.h>
 #include <stdint.h>
@@ -19,17 +20,10 @@ void readSensors()
     do { ReadSensors(); } while (GetStartButton() == false);
 }
 
-/*
- * This allows synchronize during n cycles,
- * keeping the motors orders sent before.
- */
-void wait(unsigned int n)
-{
-    while (n > 0) { readSensors(); n--; }
-}
-
 int main(int argc, char *argv[])
 {
+
+    Motors motors;
     /* connect to simulator */
     const char * name = "Topo Gigio";
     const char * host = "127.0.0.1";
