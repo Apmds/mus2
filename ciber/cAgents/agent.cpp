@@ -2,7 +2,6 @@
  * C++ CiberRato agent doing the same as min-01.mus
  */
 
-#include "Mus2.h"
 #include "RobSock.h"
 #include "Motors.h"
 
@@ -12,6 +11,14 @@
 #include <unistd.h>
 #include <math.h>
 
+/*
+ * The simulator has a button that allows to stop the simulation,
+ * in which case it not applies orders coming from the agent.
+ */
+void readSensors()
+{
+    do { ReadSensors(); } while (GetStartButton() == false);
+}
 
 int main(int argc, char *argv[])
 {
