@@ -4,6 +4,7 @@
 
 #include "Mus2.h"
 #include "RobSock.h"
+#include "Motors.h"
 
 #include <stdio.h>
 #include <stdint.h>
@@ -12,9 +13,10 @@
 #include <math.h>
 
 
-
 int main(int argc, char *argv[])
 {
+
+    Motors motors;
     /* connect to simulator */
     const char * name = "Topo Gigio";
     const char * host = "127.0.0.1";

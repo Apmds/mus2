@@ -14,6 +14,8 @@ module(command) ::= <<
 
 #include "mus2.h"
 #include "RobSock.h"
+#include "Motors.h"
+#include "SceneLoader.h"
 
 #include \<stdio.h>
 #include \<stdint.h>
@@ -25,6 +27,7 @@ module(command) ::= <<
 
 int main(int argc, char *argv[])
 {
+    Motors motors;
 
     <commands(command)>
 
@@ -120,11 +123,11 @@ wait(1);
 >>
 
 load(name) ::=<<
-
+SceneLoader.load(<name>);
 >>
 
 speed(speed) ::=<<
-speed(<speed>);
+motors.driveMotors(<speed>)
 wait(1);
 >>
 

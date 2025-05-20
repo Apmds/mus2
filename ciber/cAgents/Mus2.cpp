@@ -1,6 +1,7 @@
 #include "Mus2.h"
 #include "RobSock.h"
 #include "../src/crs/head/all.h"
+#include "Motors.h"
 
 class Mus2 {
     void readSensors()
@@ -22,10 +23,6 @@ class Mus2 {
         }
     }
 
-    void speed(double speed){
-        DriveMotors(speed,speed);
-    }
-    
     void stop(){
         DriveMotors(0,0);
     }
