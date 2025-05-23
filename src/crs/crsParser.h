@@ -12,19 +12,23 @@
 class  crsParser : public antlr4::Parser {
 public:
   enum {
-    BEACON = 1, SPOT = 2, WALL = 3, TARGET = 4, POSITION = 5, HEIGHT = 6, 
-    RADIUS = 7, HEADING = 8, DEGREES = 9, CORNERS = 10, REAL = 11, INT = 12, 
-    ID = 13, PLUS = 14, MINUS = 15, INCREMENT = 16, DECREMENT = 17, COLON = 18, 
-    EQUALS = 19, LP = 20, RP = 21, COMMA = 22, SEMI_COLON = 23, INT_NUM = 24, 
-    REAL_NUM = 25, LINE_COMMENT = 26, NW = 27, WS = 28, ERROR = 29
+    BEACON = 1, SPOT = 2, WALL = 3, TARGET = 4, MODEL = 5, END = 6, VERTICAL = 7, 
+    HORIZONTAL = 8, FLIP = 9, POSITION = 10, HEIGHT = 11, RADIUS = 12, HEADING = 13, 
+    DEGREES = 14, CORNERS = 15, REAL = 16, INT = 17, POINT = 18, ID = 19, 
+    PLUS = 20, MINUS = 21, INCREMENT = 22, DECREMENT = 23, COLON = 24, EQUALS = 25, 
+    LP = 26, RP = 27, COMMA = 28, SEMI_COLON = 29, RIGHT_SQB = 30, LEFT_SQB = 31, 
+    DOT = 32, INT_NUM = 33, REAL_NUM = 34, LINE_COMMENT = 35, NW = 36, WS = 37, 
+    ERROR = 38
   };
 
   enum {
-    RuleProgram = 0, RuleLine = 1, RuleCommand = 2, RuleExpr = 3, RuleCornerExpr = 4, 
-    RuleCornerArgs = 5, RuleArgumentOfInstance = 6, RuleInstance = 7, RuleArgumentOfBeacon = 8, 
+    RuleProgram = 0, RuleLine = 1, RuleCommand = 2, RulePoint = 3, RuleExpr = 4, 
+    RulePointExpr = 5, RuleCornerArgs = 6, RuleInstance = 7, RuleArgumentOfBeacon = 8, 
     RuleInstanceBeacon = 9, RuleArgumentOfSpot = 10, RuleInstanceSpot = 11, 
     RuleArgumentOfTarget = 12, RuleInstanceTarget = 13, RuleArgumentOfWall = 14, 
-    RuleInstanceWall = 15, RuleAssignment = 16, RuleDeclaration = 17, RuleDeclare_assign = 18
+    RuleInstanceWall = 15, RuleAssignment = 16, RuleDeclaration = 17, RuleDeclare_assign = 18, 
+    RuleModel_declare = 19, RuleModel_body = 20, RuleModel_modifier = 21, 
+    RuleVal = 22, RuleModel_assign_values = 23
   };
 
   explicit crsParser(antlr4::TokenStream *input);
@@ -47,10 +51,10 @@ public:
   class ProgramContext;
   class LineContext;
   class CommandContext;
+  class PointContext;
   class ExprContext;
-  class CornerExprContext;
+  class PointExprContext;
   class CornerArgsContext;
-  class ArgumentOfInstanceContext;
   class InstanceContext;
   class ArgumentOfBeaconContext;
   class InstanceBeaconContext;
@@ -62,7 +66,12 @@ public:
   class InstanceWallContext;
   class AssignmentContext;
   class DeclarationContext;
-  class Declare_assignContext; 
+  class Declare_assignContext;
+  class Model_declareContext;
+  class Model_bodyContext;
+  class Model_modifierContext;
+  class ValContext;
+  class Model_assign_valuesContext; 
 
   class  ProgramContext : public antlr4::ParserRuleContext {
   public:
@@ -85,8 +94,11 @@ public:
   public:
     LineContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *SEMI_COLON();
     std::vector<CommandContext *> command();
     CommandContext* command(size_t i);
+    std::vector<Model_declareContext *> model_declare();
+    Model_declareContext* model_declare(size_t i);
     antlr4::tree::TerminalNode *NW();
 
     virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
@@ -102,12 +114,11 @@ public:
   public:
     CommandContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *SEMI_COLON();
-    ExprContext *expr();
     InstanceContext *instance();
     AssignmentContext *assignment();
     DeclarationContext *declaration();
     Declare_assignContext *declare_assign();
+    Model_assign_valuesContext *model_assign_values();
 
     virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
     virtual void exitRule(antlr4::tree::ParseTreeListener *listener) override;
@@ -117,6 +128,28 @@ public:
   };
 
   CommandContext* command();
+
+  class  PointContext : public antlr4::ParserRuleContext {
+  public:
+    antlr4::Token *op = nullptr;
+    PointContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *LP();
+    std::vector<ExprContext *> expr();
+    ExprContext* expr(size_t i);
+    antlr4::tree::TerminalNode *COMMA();
+    antlr4::tree::TerminalNode *RP();
+    antlr4::tree::TerminalNode *INCREMENT();
+    antlr4::tree::TerminalNode *DECREMENT();
+
+    virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
+    virtual void exitRule(antlr4::tree::ParseTreeListener *listener) override;
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  PointContext* point();
 
   class  ExprContext : public antlr4::ParserRuleContext {
   public:
@@ -145,6 +178,19 @@ public:
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
   };
 
+  class  OBJ_ATRIBUTEContext : public ExprContext {
+  public:
+    OBJ_ATRIBUTEContext(ExprContext *ctx);
+
+    std::vector<antlr4::tree::TerminalNode *> ID();
+    antlr4::tree::TerminalNode* ID(size_t i);
+    antlr4::tree::TerminalNode *DOT();
+    virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
+    virtual void exitRule(antlr4::tree::ParseTreeListener *listener) override;
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+  };
+
   class  VariableExprContext : public ExprContext {
   public:
     VariableExprContext(ExprContext *ctx);
@@ -164,21 +210,6 @@ public:
     antlr4::tree::TerminalNode *INT_NUM();
     antlr4::tree::TerminalNode *PLUS();
     antlr4::tree::TerminalNode *MINUS();
-    virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
-    virtual void exitRule(antlr4::tree::ParseTreeListener *listener) override;
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-  };
-
-  class  ParenExprContext : public ExprContext {
-  public:
-    ParenExprContext(ExprContext *ctx);
-
-    antlr4::tree::TerminalNode *LP();
-    std::vector<ExprContext *> expr();
-    ExprContext* expr(size_t i);
-    antlr4::tree::TerminalNode *COMMA();
-    antlr4::tree::TerminalNode *RP();
     virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
     virtual void exitRule(antlr4::tree::ParseTreeListener *listener) override;
 
@@ -216,34 +247,49 @@ public:
 
   ExprContext* expr();
   ExprContext* expr(int precedence);
-  class  CornerExprContext : public antlr4::ParserRuleContext {
+  class  PointExprContext : public antlr4::ParserRuleContext {
   public:
-    antlr4::Token *op = nullptr;
-    CornerExprContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *LP();
-    std::vector<ExprContext *> expr();
-    ExprContext* expr(size_t i);
-    antlr4::tree::TerminalNode *COMMA();
-    antlr4::tree::TerminalNode *RP();
-    antlr4::tree::TerminalNode *INCREMENT();
-    antlr4::tree::TerminalNode *DECREMENT();
+    PointExprContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+   
+    PointExprContext() = default;
+    void copyFrom(PointExprContext *context);
+    using antlr4::ParserRuleContext::copyFrom;
 
+    virtual size_t getRuleIndex() const override;
+
+   
+  };
+
+  class  PointExprIdContext : public PointExprContext {
+  public:
+    PointExprIdContext(PointExprContext *ctx);
+
+    antlr4::tree::TerminalNode *ID();
     virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
     virtual void exitRule(antlr4::tree::ParseTreeListener *listener) override;
 
     virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
   };
 
-  CornerExprContext* cornerExpr();
+  class  PointExprPointContext : public PointExprContext {
+  public:
+    PointExprPointContext(PointExprContext *ctx);
+
+    PointContext *point();
+    virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
+    virtual void exitRule(antlr4::tree::ParseTreeListener *listener) override;
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+  };
+
+  PointExprContext* pointExpr();
 
   class  CornerArgsContext : public antlr4::ParserRuleContext {
   public:
     CornerArgsContext(antlr4::ParserRuleContext *parent, size_t invokingState);
     virtual size_t getRuleIndex() const override;
-    std::vector<CornerExprContext *> cornerExpr();
-    CornerExprContext* cornerExpr(size_t i);
+    std::vector<PointExprContext *> pointExpr();
+    PointExprContext* pointExpr(size_t i);
     std::vector<antlr4::tree::TerminalNode *> MINUS();
     antlr4::tree::TerminalNode* MINUS(size_t i);
 
@@ -255,26 +301,6 @@ public:
   };
 
   CornerArgsContext* cornerArgs();
-
-  class  ArgumentOfInstanceContext : public antlr4::ParserRuleContext {
-  public:
-    ArgumentOfInstanceContext(antlr4::ParserRuleContext *parent, size_t invokingState);
-    virtual size_t getRuleIndex() const override;
-    antlr4::tree::TerminalNode *POSITION();
-    antlr4::tree::TerminalNode *HEIGHT();
-    antlr4::tree::TerminalNode *RADIUS();
-    antlr4::tree::TerminalNode *HEADING();
-    antlr4::tree::TerminalNode *DEGREES();
-    antlr4::tree::TerminalNode *CORNERS();
-
-    virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
-    virtual void exitRule(antlr4::tree::ParseTreeListener *listener) override;
-
-    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
-   
-  };
-
-  ArgumentOfInstanceContext* argumentOfInstance();
 
   class  InstanceContext : public antlr4::ParserRuleContext {
   public:
@@ -301,10 +327,10 @@ public:
     antlr4::tree::TerminalNode *POSITION();
     std::vector<antlr4::tree::TerminalNode *> EQUALS();
     antlr4::tree::TerminalNode* EQUALS(size_t i);
-    std::vector<ExprContext *> expr();
-    ExprContext* expr(size_t i);
+    PointExprContext *pointExpr();
     antlr4::tree::TerminalNode *COMMA();
     antlr4::tree::TerminalNode *HEIGHT();
+    ExprContext *expr();
 
     virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
     virtual void exitRule(antlr4::tree::ParseTreeListener *listener) override;
@@ -339,10 +365,10 @@ public:
     antlr4::tree::TerminalNode *POSITION();
     std::vector<antlr4::tree::TerminalNode *> EQUALS();
     antlr4::tree::TerminalNode* EQUALS(size_t i);
-    std::vector<ExprContext *> expr();
-    ExprContext* expr(size_t i);
+    PointExprContext *pointExpr();
     antlr4::tree::TerminalNode *COMMA();
     antlr4::tree::TerminalNode *HEADING();
+    ExprContext *expr();
     antlr4::tree::TerminalNode *DEGREES();
 
     virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
@@ -378,10 +404,10 @@ public:
     antlr4::tree::TerminalNode *POSITION();
     std::vector<antlr4::tree::TerminalNode *> EQUALS();
     antlr4::tree::TerminalNode* EQUALS(size_t i);
-    std::vector<ExprContext *> expr();
-    ExprContext* expr(size_t i);
+    PointExprContext *pointExpr();
     antlr4::tree::TerminalNode *COMMA();
     antlr4::tree::TerminalNode *RADIUS();
+    ExprContext *expr();
     antlr4::tree::TerminalNode *DEGREES();
 
     virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
@@ -569,6 +595,117 @@ public:
   };
 
   Declare_assignContext* declare_assign();
+
+  class  Model_declareContext : public antlr4::ParserRuleContext {
+  public:
+    antlr4::Token *dataType = nullptr;
+    Model_declareContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    antlr4::tree::TerminalNode *MODEL();
+    std::vector<antlr4::tree::TerminalNode *> ID();
+    antlr4::tree::TerminalNode* ID(size_t i);
+    antlr4::tree::TerminalNode *RIGHT_SQB();
+    std::vector<antlr4::tree::TerminalNode *> COLON();
+    antlr4::tree::TerminalNode* COLON(size_t i);
+    antlr4::tree::TerminalNode *LEFT_SQB();
+    Model_bodyContext *model_body();
+    antlr4::tree::TerminalNode *END();
+    std::vector<antlr4::tree::TerminalNode *> INT();
+    antlr4::tree::TerminalNode* INT(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> REAL();
+    antlr4::tree::TerminalNode* REAL(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> POINT();
+    antlr4::tree::TerminalNode* POINT(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> COMMA();
+    antlr4::tree::TerminalNode* COMMA(size_t i);
+
+    virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
+    virtual void exitRule(antlr4::tree::ParseTreeListener *listener) override;
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  Model_declareContext* model_declare();
+
+  class  Model_bodyContext : public antlr4::ParserRuleContext {
+  public:
+    Model_bodyContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    std::vector<InstanceContext *> instance();
+    InstanceContext* instance(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> SEMI_COLON();
+    antlr4::tree::TerminalNode* SEMI_COLON(size_t i);
+
+    virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
+    virtual void exitRule(antlr4::tree::ParseTreeListener *listener) override;
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  Model_bodyContext* model_body();
+
+  class  Model_modifierContext : public antlr4::ParserRuleContext {
+  public:
+    Model_modifierContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    std::vector<antlr4::tree::TerminalNode *> FLIP();
+    antlr4::tree::TerminalNode* FLIP(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> VERTICAL();
+    antlr4::tree::TerminalNode* VERTICAL(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> HORIZONTAL();
+    antlr4::tree::TerminalNode* HORIZONTAL(size_t i);
+    std::vector<antlr4::tree::TerminalNode *> COMMA();
+    antlr4::tree::TerminalNode* COMMA(size_t i);
+
+    virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
+    virtual void exitRule(antlr4::tree::ParseTreeListener *listener) override;
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  Model_modifierContext* model_modifier();
+
+  class  ValContext : public antlr4::ParserRuleContext {
+  public:
+    ValContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    ExprContext *expr();
+    PointExprContext *pointExpr();
+
+    virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
+    virtual void exitRule(antlr4::tree::ParseTreeListener *listener) override;
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  ValContext* val();
+
+  class  Model_assign_valuesContext : public antlr4::ParserRuleContext {
+  public:
+    Model_assign_valuesContext(antlr4::ParserRuleContext *parent, size_t invokingState);
+    virtual size_t getRuleIndex() const override;
+    std::vector<antlr4::tree::TerminalNode *> ID();
+    antlr4::tree::TerminalNode* ID(size_t i);
+    antlr4::tree::TerminalNode *COLON();
+    std::vector<antlr4::tree::TerminalNode *> EQUALS();
+    antlr4::tree::TerminalNode* EQUALS(size_t i);
+    std::vector<ValContext *> val();
+    ValContext* val(size_t i);
+    antlr4::tree::TerminalNode *COMMA();
+    Model_modifierContext *model_modifier();
+
+    virtual void enterRule(antlr4::tree::ParseTreeListener *listener) override;
+    virtual void exitRule(antlr4::tree::ParseTreeListener *listener) override;
+
+    virtual std::any accept(antlr4::tree::ParseTreeVisitor *visitor) override;
+   
+  };
+
+  Model_assign_valuesContext* model_assign_values();
 
 
   bool sempred(antlr4::RuleContext *_localctx, size_t ruleIndex, size_t predicateIndex) override;

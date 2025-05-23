@@ -1,7 +1,7 @@
 #ifndef CRS_ANGLE_H
 #define CRS_ANGLE_H
 
-#include <string>
+#include "string"
 
 class angle {
 
@@ -16,24 +16,8 @@ class angle {
         angle operator - ( const angle& other) const;
         angle operator * ( const angle& other) const;
         angle operator / ( const angle& other) const;
-
-        angle operator - ( const float& other) const;
-        angle operator * ( const float& other) const;
-        angle operator / ( const float& other) const;
-        angle operator + ( const float& other) const;
-
-        angle operator - ( const int& other) const;
-        angle operator * ( const int& other) const;
-        angle operator / ( const int& other) const;
-        angle operator + ( const int& other) const;
-
-
-        [[nodiscard]] float getDegrees() const;
-        [[nodiscard]] float getRadians() const;
+        float getValue() const;
         virtual ~angle() = default;
-
-        [[nodiscard]] static float deg2rad(float degress) ;
-        [[nodiscard]] static float rad2deg(float radians) ;
 
         [[nodiscard]] std::string toString() const;
 };

@@ -53,112 +53,138 @@ void crsparserParserInitialize() {
 #endif
   auto staticData = std::make_unique<CrsParserStaticData>(
     std::vector<std::string>{
-      "program", "line", "command", "expr", "cornerExpr", "cornerArgs", 
-      "argumentOfInstance", "instance", "argumentOfBeacon", "instanceBeacon", 
-      "argumentOfSpot", "instanceSpot", "argumentOfTarget", "instanceTarget", 
-      "argumentOfWall", "instanceWall", "assignment", "declaration", "declare_assign"
+      "program", "line", "command", "point", "expr", "pointExpr", "cornerArgs", 
+      "instance", "argumentOfBeacon", "instanceBeacon", "argumentOfSpot", 
+      "instanceSpot", "argumentOfTarget", "instanceTarget", "argumentOfWall", 
+      "instanceWall", "assignment", "declaration", "declare_assign", "model_declare", 
+      "model_body", "model_modifier", "val", "model_assign_values"
     },
     std::vector<std::string>{
-      "", "'beacon'", "'spot'", "'wall'", "'target'", "'position'", "'height'", 
+      "", "'beacon'", "'spot'", "'wall'", "'target'", "'model'", "'end'", 
+      "'vertical'", "'horizontal'", "'flip'", "'position'", "'height'", 
       "'radius'", "'heading'", "'degrees'", "'corners'", "'real'", "'int'", 
-      "", "'+'", "'-'", "'++'", "'--'", "':'", "'='", "'('", "')'", "','", 
-      "';'"
+      "'point'", "", "'+'", "'-'", "'++'", "'--'", "':'", "'='", "'('", 
+      "')'", "','", "';'", "'['", "']'", "'.'"
     },
     std::vector<std::string>{
-      "", "BEACON", "SPOT", "WALL", "TARGET", "POSITION", "HEIGHT", "RADIUS", 
-      "HEADING", "DEGREES", "CORNERS", "REAL", "INT", "ID", "PLUS", "MINUS", 
-      "INCREMENT", "DECREMENT", "COLON", "EQUALS", "LP", "RP", "COMMA", 
-      "SEMI_COLON", "INT_NUM", "REAL_NUM", "LINE_COMMENT", "NW", "WS", "ERROR"
+      "", "BEACON", "SPOT", "WALL", "TARGET", "MODEL", "END", "VERTICAL", 
+      "HORIZONTAL", "FLIP", "POSITION", "HEIGHT", "RADIUS", "HEADING", "DEGREES", 
+      "CORNERS", "REAL", "INT", "POINT", "ID", "PLUS", "MINUS", "INCREMENT", 
+      "DECREMENT", "COLON", "EQUALS", "LP", "RP", "COMMA", "SEMI_COLON", 
+      "RIGHT_SQB", "LEFT_SQB", "DOT", "INT_NUM", "REAL_NUM", "LINE_COMMENT", 
+      "NW", "WS", "ERROR"
     }
   );
   static const int32_t serializedATNSegment[] = {
-  	4,1,29,274,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,6,2,
+  	4,1,38,339,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,6,2,
   	7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,13,2,14,7,
-  	14,2,15,7,15,2,16,7,16,2,17,7,17,2,18,7,18,1,0,5,0,40,8,0,10,0,12,0,43,
-  	9,0,1,0,1,0,1,1,4,1,48,8,1,11,1,12,1,49,1,1,3,1,53,8,1,1,1,3,1,56,8,1,
-  	1,2,1,2,1,2,1,2,1,2,1,2,3,2,64,8,2,1,2,1,2,1,3,1,3,1,3,1,3,1,3,1,3,1,
-  	3,1,3,1,3,1,3,3,3,78,8,3,1,3,1,3,3,3,82,8,3,1,3,1,3,3,3,86,8,3,1,3,1,
-  	3,1,3,5,3,91,8,3,10,3,12,3,94,9,3,1,4,3,4,97,8,4,1,4,1,4,1,4,1,4,1,4,
-  	1,4,1,5,1,5,1,5,5,5,108,8,5,10,5,12,5,111,9,5,1,6,1,6,1,7,1,7,1,7,1,7,
-  	3,7,119,8,7,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,
-  	8,1,8,3,8,137,8,8,1,9,1,9,1,9,1,9,1,10,1,10,1,10,1,10,1,10,1,10,1,10,
-  	1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,3,10,161,8,10,
-  	1,11,1,11,1,11,1,11,1,12,1,12,1,12,1,12,1,12,1,12,1,12,1,12,1,12,1,12,
-  	1,12,1,12,1,12,1,12,1,12,1,12,1,12,3,12,184,8,12,1,13,1,13,1,13,1,13,
-  	1,14,1,14,1,14,1,14,1,14,1,14,1,14,1,14,1,14,1,14,1,14,1,14,1,14,1,14,
-  	1,14,1,14,3,14,206,8,14,1,15,1,15,1,15,1,15,1,16,1,16,1,16,1,16,1,16,
-  	1,16,1,16,5,16,219,8,16,10,16,12,16,222,9,16,1,17,1,17,1,17,1,17,5,17,
-  	228,8,17,10,17,12,17,231,9,17,1,17,1,17,1,17,1,17,5,17,237,8,17,10,17,
-  	12,17,240,9,17,3,17,242,8,17,1,18,1,18,1,18,1,18,1,18,1,18,1,18,1,18,
-  	1,18,5,18,253,8,18,10,18,12,18,256,9,18,1,18,1,18,1,18,1,18,1,18,1,18,
-  	1,18,1,18,1,18,5,18,267,8,18,10,18,12,18,270,9,18,3,18,272,8,18,1,18,
-  	0,1,6,19,0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,0,3,1,0,
-  	16,17,1,0,14,15,1,0,5,10,286,0,41,1,0,0,0,2,55,1,0,0,0,4,63,1,0,0,0,6,
-  	85,1,0,0,0,8,96,1,0,0,0,10,104,1,0,0,0,12,112,1,0,0,0,14,118,1,0,0,0,
-  	16,136,1,0,0,0,18,138,1,0,0,0,20,160,1,0,0,0,22,162,1,0,0,0,24,183,1,
-  	0,0,0,26,185,1,0,0,0,28,205,1,0,0,0,30,207,1,0,0,0,32,211,1,0,0,0,34,
-  	241,1,0,0,0,36,271,1,0,0,0,38,40,3,2,1,0,39,38,1,0,0,0,40,43,1,0,0,0,
-  	41,39,1,0,0,0,41,42,1,0,0,0,42,44,1,0,0,0,43,41,1,0,0,0,44,45,5,0,0,1,
-  	45,1,1,0,0,0,46,48,3,4,2,0,47,46,1,0,0,0,48,49,1,0,0,0,49,47,1,0,0,0,
-  	49,50,1,0,0,0,50,52,1,0,0,0,51,53,5,27,0,0,52,51,1,0,0,0,52,53,1,0,0,
-  	0,53,56,1,0,0,0,54,56,5,27,0,0,55,47,1,0,0,0,55,54,1,0,0,0,56,3,1,0,0,
-  	0,57,64,3,6,3,0,58,64,3,14,7,0,59,64,3,32,16,0,60,64,3,34,17,0,61,64,
-  	3,36,18,0,62,64,1,0,0,0,63,57,1,0,0,0,63,58,1,0,0,0,63,59,1,0,0,0,63,
-  	60,1,0,0,0,63,61,1,0,0,0,63,62,1,0,0,0,64,65,1,0,0,0,65,66,5,23,0,0,66,
-  	5,1,0,0,0,67,68,6,3,-1,0,68,69,5,20,0,0,69,70,3,6,3,0,70,71,5,22,0,0,
-  	71,72,3,6,3,0,72,73,5,21,0,0,73,86,1,0,0,0,74,75,7,0,0,0,75,86,3,6,3,
-  	5,76,78,7,1,0,0,77,76,1,0,0,0,77,78,1,0,0,0,78,79,1,0,0,0,79,86,5,24,
-  	0,0,80,82,7,1,0,0,81,80,1,0,0,0,81,82,1,0,0,0,82,83,1,0,0,0,83,86,5,25,
-  	0,0,84,86,5,13,0,0,85,67,1,0,0,0,85,74,1,0,0,0,85,77,1,0,0,0,85,81,1,
-  	0,0,0,85,84,1,0,0,0,86,92,1,0,0,0,87,88,10,4,0,0,88,89,7,1,0,0,89,91,
-  	3,6,3,5,90,87,1,0,0,0,91,94,1,0,0,0,92,90,1,0,0,0,92,93,1,0,0,0,93,7,
-  	1,0,0,0,94,92,1,0,0,0,95,97,7,0,0,0,96,95,1,0,0,0,96,97,1,0,0,0,97,98,
-  	1,0,0,0,98,99,5,20,0,0,99,100,3,6,3,0,100,101,5,22,0,0,101,102,3,6,3,
-  	0,102,103,5,21,0,0,103,9,1,0,0,0,104,109,3,8,4,0,105,106,5,15,0,0,106,
-  	108,3,8,4,0,107,105,1,0,0,0,108,111,1,0,0,0,109,107,1,0,0,0,109,110,1,
-  	0,0,0,110,11,1,0,0,0,111,109,1,0,0,0,112,113,7,2,0,0,113,13,1,0,0,0,114,
-  	119,3,18,9,0,115,119,3,30,15,0,116,119,3,22,11,0,117,119,3,26,13,0,118,
-  	114,1,0,0,0,118,115,1,0,0,0,118,116,1,0,0,0,118,117,1,0,0,0,119,15,1,
-  	0,0,0,120,121,5,5,0,0,121,122,5,19,0,0,122,123,3,6,3,0,123,124,5,22,0,
-  	0,124,125,5,6,0,0,125,126,5,19,0,0,126,127,3,6,3,0,127,137,1,0,0,0,128,
-  	129,5,6,0,0,129,130,5,19,0,0,130,131,3,6,3,0,131,132,5,22,0,0,132,133,
-  	5,5,0,0,133,134,5,19,0,0,134,135,3,6,3,0,135,137,1,0,0,0,136,120,1,0,
-  	0,0,136,128,1,0,0,0,137,17,1,0,0,0,138,139,5,1,0,0,139,140,5,18,0,0,140,
-  	141,3,16,8,0,141,19,1,0,0,0,142,143,5,5,0,0,143,144,5,19,0,0,144,145,
-  	3,6,3,0,145,146,5,22,0,0,146,147,5,8,0,0,147,148,5,19,0,0,148,149,3,6,
-  	3,0,149,150,5,9,0,0,150,161,1,0,0,0,151,152,5,8,0,0,152,153,5,19,0,0,
-  	153,154,3,6,3,0,154,155,5,9,0,0,155,156,5,22,0,0,156,157,5,5,0,0,157,
-  	158,5,19,0,0,158,159,3,6,3,0,159,161,1,0,0,0,160,142,1,0,0,0,160,151,
-  	1,0,0,0,161,21,1,0,0,0,162,163,5,2,0,0,163,164,5,18,0,0,164,165,3,20,
-  	10,0,165,23,1,0,0,0,166,167,5,5,0,0,167,168,5,19,0,0,168,169,3,6,3,0,
-  	169,170,5,22,0,0,170,171,5,7,0,0,171,172,5,19,0,0,172,173,3,6,3,0,173,
-  	184,1,0,0,0,174,175,5,7,0,0,175,176,5,19,0,0,176,177,3,6,3,0,177,178,
-  	5,9,0,0,178,179,5,22,0,0,179,180,5,5,0,0,180,181,5,19,0,0,181,182,3,6,
-  	3,0,182,184,1,0,0,0,183,166,1,0,0,0,183,174,1,0,0,0,184,25,1,0,0,0,185,
-  	186,5,4,0,0,186,187,5,18,0,0,187,188,3,24,12,0,188,27,1,0,0,0,189,190,
-  	5,6,0,0,190,191,5,19,0,0,191,192,3,6,3,0,192,193,5,22,0,0,193,194,5,10,
-  	0,0,194,195,5,19,0,0,195,196,3,10,5,0,196,206,1,0,0,0,197,198,5,10,0,
-  	0,198,199,5,19,0,0,199,200,3,10,5,0,200,201,5,22,0,0,201,202,5,6,0,0,
-  	202,203,5,19,0,0,203,204,3,6,3,0,204,206,1,0,0,0,205,189,1,0,0,0,205,
-  	197,1,0,0,0,206,29,1,0,0,0,207,208,5,3,0,0,208,209,5,18,0,0,209,210,3,
-  	28,14,0,210,31,1,0,0,0,211,212,5,13,0,0,212,213,5,19,0,0,213,220,3,6,
-  	3,0,214,215,5,22,0,0,215,216,5,13,0,0,216,217,5,19,0,0,217,219,3,6,3,
-  	0,218,214,1,0,0,0,219,222,1,0,0,0,220,218,1,0,0,0,220,221,1,0,0,0,221,
-  	33,1,0,0,0,222,220,1,0,0,0,223,224,5,12,0,0,224,229,5,13,0,0,225,226,
-  	5,22,0,0,226,228,5,13,0,0,227,225,1,0,0,0,228,231,1,0,0,0,229,227,1,0,
-  	0,0,229,230,1,0,0,0,230,242,1,0,0,0,231,229,1,0,0,0,232,233,5,11,0,0,
-  	233,238,5,13,0,0,234,235,5,22,0,0,235,237,5,13,0,0,236,234,1,0,0,0,237,
-  	240,1,0,0,0,238,236,1,0,0,0,238,239,1,0,0,0,239,242,1,0,0,0,240,238,1,
-  	0,0,0,241,223,1,0,0,0,241,232,1,0,0,0,242,35,1,0,0,0,243,244,5,11,0,0,
-  	244,245,5,18,0,0,245,246,5,13,0,0,246,247,5,19,0,0,247,254,3,6,3,0,248,
-  	249,5,22,0,0,249,250,5,13,0,0,250,251,5,19,0,0,251,253,3,6,3,0,252,248,
-  	1,0,0,0,253,256,1,0,0,0,254,252,1,0,0,0,254,255,1,0,0,0,255,272,1,0,0,
-  	0,256,254,1,0,0,0,257,258,5,12,0,0,258,259,5,18,0,0,259,260,5,13,0,0,
-  	260,261,5,19,0,0,261,268,3,6,3,0,262,263,5,22,0,0,263,264,5,13,0,0,264,
-  	265,5,19,0,0,265,267,3,6,3,0,266,262,1,0,0,0,267,270,1,0,0,0,268,266,
-  	1,0,0,0,268,269,1,0,0,0,269,272,1,0,0,0,270,268,1,0,0,0,271,243,1,0,0,
-  	0,271,257,1,0,0,0,272,37,1,0,0,0,23,41,49,52,55,63,77,81,85,92,96,109,
-  	118,136,160,183,205,220,229,238,241,254,268,271
+  	14,2,15,7,15,2,16,7,16,2,17,7,17,2,18,7,18,2,19,7,19,2,20,7,20,2,21,7,
+  	21,2,22,7,22,2,23,7,23,1,0,5,0,50,8,0,10,0,12,0,53,9,0,1,0,1,0,1,1,1,
+  	1,4,1,59,8,1,11,1,12,1,60,1,1,1,1,1,1,3,1,66,8,1,1,2,1,2,1,2,1,2,1,2,
+  	3,2,73,8,2,1,3,3,3,76,8,3,1,3,1,3,1,3,1,3,1,3,1,3,1,4,1,4,1,4,1,4,3,4,
+  	88,8,4,1,4,1,4,3,4,92,8,4,1,4,1,4,1,4,1,4,1,4,3,4,99,8,4,1,4,1,4,1,4,
+  	5,4,104,8,4,10,4,12,4,107,9,4,1,5,1,5,3,5,111,8,5,1,6,1,6,1,6,5,6,116,
+  	8,6,10,6,12,6,119,9,6,1,7,1,7,1,7,1,7,3,7,125,8,7,1,8,1,8,1,8,1,8,1,8,
+  	1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,3,8,143,8,8,1,9,1,9,1,9,1,
+  	9,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,10,1,
+  	10,1,10,1,10,1,10,1,10,3,10,167,8,10,1,11,1,11,1,11,1,11,1,12,1,12,1,
+  	12,1,12,1,12,1,12,1,12,1,12,1,12,1,12,1,12,1,12,1,12,1,12,1,12,1,12,1,
+  	12,3,12,190,8,12,1,13,1,13,1,13,1,13,1,14,1,14,1,14,1,14,1,14,1,14,1,
+  	14,1,14,1,14,1,14,1,14,1,14,1,14,1,14,1,14,1,14,3,14,212,8,14,1,15,1,
+  	15,1,15,1,15,1,16,1,16,1,16,1,16,1,16,1,16,1,16,5,16,225,8,16,10,16,12,
+  	16,228,9,16,1,17,1,17,1,17,1,17,5,17,234,8,17,10,17,12,17,237,9,17,1,
+  	17,1,17,1,17,1,17,5,17,243,8,17,10,17,12,17,246,9,17,3,17,248,8,17,1,
+  	18,1,18,1,18,1,18,1,18,1,18,1,18,1,18,1,18,5,18,259,8,18,10,18,12,18,
+  	262,9,18,1,18,1,18,1,18,1,18,1,18,1,18,1,18,1,18,1,18,5,18,273,8,18,10,
+  	18,12,18,276,9,18,3,18,278,8,18,1,19,1,19,1,19,1,19,1,19,1,19,1,19,1,
+  	19,1,19,1,19,5,19,290,8,19,10,19,12,19,293,9,19,1,19,1,19,1,19,1,19,1,
+  	19,1,20,1,20,1,20,5,20,303,8,20,10,20,12,20,306,9,20,1,21,1,21,1,21,1,
+  	21,1,21,5,21,313,8,21,10,21,12,21,316,9,21,1,22,1,22,3,22,320,8,22,1,
+  	23,1,23,1,23,1,23,1,23,1,23,1,23,1,23,5,23,330,8,23,10,23,12,23,333,9,
+  	23,1,23,1,23,3,23,337,8,23,1,23,0,1,8,24,0,2,4,6,8,10,12,14,16,18,20,
+  	22,24,26,28,30,32,34,36,38,40,42,44,46,0,4,1,0,22,23,1,0,20,21,1,0,16,
+  	18,1,0,7,8,352,0,51,1,0,0,0,2,65,1,0,0,0,4,72,1,0,0,0,6,75,1,0,0,0,8,
+  	98,1,0,0,0,10,110,1,0,0,0,12,112,1,0,0,0,14,124,1,0,0,0,16,142,1,0,0,
+  	0,18,144,1,0,0,0,20,166,1,0,0,0,22,168,1,0,0,0,24,189,1,0,0,0,26,191,
+  	1,0,0,0,28,211,1,0,0,0,30,213,1,0,0,0,32,217,1,0,0,0,34,247,1,0,0,0,36,
+  	277,1,0,0,0,38,279,1,0,0,0,40,304,1,0,0,0,42,307,1,0,0,0,44,319,1,0,0,
+  	0,46,321,1,0,0,0,48,50,3,2,1,0,49,48,1,0,0,0,50,53,1,0,0,0,51,49,1,0,
+  	0,0,51,52,1,0,0,0,52,54,1,0,0,0,53,51,1,0,0,0,54,55,5,0,0,1,55,1,1,0,
+  	0,0,56,59,3,4,2,0,57,59,3,38,19,0,58,56,1,0,0,0,58,57,1,0,0,0,59,60,1,
+  	0,0,0,60,58,1,0,0,0,60,61,1,0,0,0,61,62,1,0,0,0,62,63,5,29,0,0,63,66,
+  	1,0,0,0,64,66,5,36,0,0,65,58,1,0,0,0,65,64,1,0,0,0,66,3,1,0,0,0,67,73,
+  	3,14,7,0,68,73,3,32,16,0,69,73,3,34,17,0,70,73,3,36,18,0,71,73,3,46,23,
+  	0,72,67,1,0,0,0,72,68,1,0,0,0,72,69,1,0,0,0,72,70,1,0,0,0,72,71,1,0,0,
+  	0,73,5,1,0,0,0,74,76,7,0,0,0,75,74,1,0,0,0,75,76,1,0,0,0,76,77,1,0,0,
+  	0,77,78,5,26,0,0,78,79,3,8,4,0,79,80,5,28,0,0,80,81,3,8,4,0,81,82,5,27,
+  	0,0,82,7,1,0,0,0,83,84,6,4,-1,0,84,85,7,0,0,0,85,99,3,8,4,6,86,88,7,1,
+  	0,0,87,86,1,0,0,0,87,88,1,0,0,0,88,89,1,0,0,0,89,99,5,33,0,0,90,92,7,
+  	1,0,0,91,90,1,0,0,0,91,92,1,0,0,0,92,93,1,0,0,0,93,99,5,34,0,0,94,99,
+  	5,19,0,0,95,96,5,19,0,0,96,97,5,32,0,0,97,99,5,19,0,0,98,83,1,0,0,0,98,
+  	87,1,0,0,0,98,91,1,0,0,0,98,94,1,0,0,0,98,95,1,0,0,0,99,105,1,0,0,0,100,
+  	101,10,5,0,0,101,102,7,1,0,0,102,104,3,8,4,6,103,100,1,0,0,0,104,107,
+  	1,0,0,0,105,103,1,0,0,0,105,106,1,0,0,0,106,9,1,0,0,0,107,105,1,0,0,0,
+  	108,111,3,6,3,0,109,111,5,19,0,0,110,108,1,0,0,0,110,109,1,0,0,0,111,
+  	11,1,0,0,0,112,117,3,10,5,0,113,114,5,21,0,0,114,116,3,10,5,0,115,113,
+  	1,0,0,0,116,119,1,0,0,0,117,115,1,0,0,0,117,118,1,0,0,0,118,13,1,0,0,
+  	0,119,117,1,0,0,0,120,125,3,18,9,0,121,125,3,30,15,0,122,125,3,22,11,
+  	0,123,125,3,26,13,0,124,120,1,0,0,0,124,121,1,0,0,0,124,122,1,0,0,0,124,
+  	123,1,0,0,0,125,15,1,0,0,0,126,127,5,10,0,0,127,128,5,25,0,0,128,129,
+  	3,10,5,0,129,130,5,28,0,0,130,131,5,11,0,0,131,132,5,25,0,0,132,133,3,
+  	8,4,0,133,143,1,0,0,0,134,135,5,11,0,0,135,136,5,25,0,0,136,137,3,8,4,
+  	0,137,138,5,28,0,0,138,139,5,10,0,0,139,140,5,25,0,0,140,141,3,10,5,0,
+  	141,143,1,0,0,0,142,126,1,0,0,0,142,134,1,0,0,0,143,17,1,0,0,0,144,145,
+  	5,1,0,0,145,146,5,24,0,0,146,147,3,16,8,0,147,19,1,0,0,0,148,149,5,10,
+  	0,0,149,150,5,25,0,0,150,151,3,10,5,0,151,152,5,28,0,0,152,153,5,13,0,
+  	0,153,154,5,25,0,0,154,155,3,8,4,0,155,156,5,14,0,0,156,167,1,0,0,0,157,
+  	158,5,13,0,0,158,159,5,25,0,0,159,160,3,8,4,0,160,161,5,14,0,0,161,162,
+  	5,28,0,0,162,163,5,10,0,0,163,164,5,25,0,0,164,165,3,10,5,0,165,167,1,
+  	0,0,0,166,148,1,0,0,0,166,157,1,0,0,0,167,21,1,0,0,0,168,169,5,2,0,0,
+  	169,170,5,24,0,0,170,171,3,20,10,0,171,23,1,0,0,0,172,173,5,10,0,0,173,
+  	174,5,25,0,0,174,175,3,10,5,0,175,176,5,28,0,0,176,177,5,12,0,0,177,178,
+  	5,25,0,0,178,179,3,8,4,0,179,190,1,0,0,0,180,181,5,12,0,0,181,182,5,25,
+  	0,0,182,183,3,8,4,0,183,184,5,14,0,0,184,185,5,28,0,0,185,186,5,10,0,
+  	0,186,187,5,25,0,0,187,188,3,10,5,0,188,190,1,0,0,0,189,172,1,0,0,0,189,
+  	180,1,0,0,0,190,25,1,0,0,0,191,192,5,4,0,0,192,193,5,24,0,0,193,194,3,
+  	24,12,0,194,27,1,0,0,0,195,196,5,11,0,0,196,197,5,25,0,0,197,198,3,8,
+  	4,0,198,199,5,28,0,0,199,200,5,15,0,0,200,201,5,25,0,0,201,202,3,12,6,
+  	0,202,212,1,0,0,0,203,204,5,15,0,0,204,205,5,25,0,0,205,206,3,12,6,0,
+  	206,207,5,28,0,0,207,208,5,11,0,0,208,209,5,25,0,0,209,210,3,8,4,0,210,
+  	212,1,0,0,0,211,195,1,0,0,0,211,203,1,0,0,0,212,29,1,0,0,0,213,214,5,
+  	3,0,0,214,215,5,24,0,0,215,216,3,28,14,0,216,31,1,0,0,0,217,218,5,19,
+  	0,0,218,219,5,25,0,0,219,226,3,8,4,0,220,221,5,28,0,0,221,222,5,19,0,
+  	0,222,223,5,25,0,0,223,225,3,8,4,0,224,220,1,0,0,0,225,228,1,0,0,0,226,
+  	224,1,0,0,0,226,227,1,0,0,0,227,33,1,0,0,0,228,226,1,0,0,0,229,230,5,
+  	17,0,0,230,235,5,19,0,0,231,232,5,28,0,0,232,234,5,19,0,0,233,231,1,0,
+  	0,0,234,237,1,0,0,0,235,233,1,0,0,0,235,236,1,0,0,0,236,248,1,0,0,0,237,
+  	235,1,0,0,0,238,239,5,16,0,0,239,244,5,19,0,0,240,241,5,28,0,0,241,243,
+  	5,19,0,0,242,240,1,0,0,0,243,246,1,0,0,0,244,242,1,0,0,0,244,245,1,0,
+  	0,0,245,248,1,0,0,0,246,244,1,0,0,0,247,229,1,0,0,0,247,238,1,0,0,0,248,
+  	35,1,0,0,0,249,250,5,16,0,0,250,251,5,24,0,0,251,252,5,19,0,0,252,253,
+  	5,25,0,0,253,260,3,8,4,0,254,255,5,28,0,0,255,256,5,19,0,0,256,257,5,
+  	25,0,0,257,259,3,8,4,0,258,254,1,0,0,0,259,262,1,0,0,0,260,258,1,0,0,
+  	0,260,261,1,0,0,0,261,278,1,0,0,0,262,260,1,0,0,0,263,264,5,17,0,0,264,
+  	265,5,24,0,0,265,266,5,19,0,0,266,267,5,25,0,0,267,274,3,8,4,0,268,269,
+  	5,28,0,0,269,270,5,19,0,0,270,271,5,25,0,0,271,273,3,8,4,0,272,268,1,
+  	0,0,0,273,276,1,0,0,0,274,272,1,0,0,0,274,275,1,0,0,0,275,278,1,0,0,0,
+  	276,274,1,0,0,0,277,249,1,0,0,0,277,263,1,0,0,0,278,37,1,0,0,0,279,280,
+  	5,5,0,0,280,281,5,19,0,0,281,282,5,30,0,0,282,283,7,2,0,0,283,284,5,24,
+  	0,0,284,291,5,19,0,0,285,286,5,28,0,0,286,287,7,2,0,0,287,288,5,24,0,
+  	0,288,290,5,19,0,0,289,285,1,0,0,0,290,293,1,0,0,0,291,289,1,0,0,0,291,
+  	292,1,0,0,0,292,294,1,0,0,0,293,291,1,0,0,0,294,295,5,31,0,0,295,296,
+  	5,24,0,0,296,297,3,40,20,0,297,298,5,6,0,0,298,39,1,0,0,0,299,300,3,14,
+  	7,0,300,301,5,29,0,0,301,303,1,0,0,0,302,299,1,0,0,0,303,306,1,0,0,0,
+  	304,302,1,0,0,0,304,305,1,0,0,0,305,41,1,0,0,0,306,304,1,0,0,0,307,308,
+  	7,3,0,0,308,314,5,9,0,0,309,310,5,28,0,0,310,311,7,3,0,0,311,313,5,9,
+  	0,0,312,309,1,0,0,0,313,316,1,0,0,0,314,312,1,0,0,0,314,315,1,0,0,0,315,
+  	43,1,0,0,0,316,314,1,0,0,0,317,320,3,8,4,0,318,320,3,10,5,0,319,317,1,
+  	0,0,0,319,318,1,0,0,0,320,45,1,0,0,0,321,322,5,19,0,0,322,323,5,24,0,
+  	0,323,324,5,19,0,0,324,325,5,25,0,0,325,331,3,44,22,0,326,327,5,19,0,
+  	0,327,328,5,25,0,0,328,330,3,44,22,0,329,326,1,0,0,0,330,333,1,0,0,0,
+  	331,329,1,0,0,0,331,332,1,0,0,0,332,336,1,0,0,0,333,331,1,0,0,0,334,335,
+  	5,28,0,0,335,337,3,42,21,0,336,334,1,0,0,0,336,337,1,0,0,0,337,47,1,0,
+  	0,0,30,51,58,60,65,72,75,87,91,98,105,110,117,124,142,166,189,211,226,
+  	235,244,247,260,274,277,291,304,314,319,331,336
   };
   staticData->serializedATN = antlr4::atn::SerializedATNView(serializedATNSegment, sizeof(serializedATNSegment) / sizeof(serializedATNSegment[0]));
 
@@ -264,18 +290,18 @@ crsParser::ProgramContext* crsParser::program() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(41);
+    setState(51);
     _errHandler->sync(this);
     _la = _input->LA(1);
     while ((((_la & ~ 0x3fULL) == 0) &&
-      ((1ULL << _la) & 194246686) != 0)) {
-      setState(38);
+      ((1ULL << _la) & 68720197694) != 0)) {
+      setState(48);
       line();
-      setState(43);
+      setState(53);
       _errHandler->sync(this);
       _la = _input->LA(1);
     }
-    setState(44);
+    setState(54);
     match(crsParser::EOF);
    
   }
@@ -294,12 +320,24 @@ crsParser::LineContext::LineContext(ParserRuleContext *parent, size_t invokingSt
   : ParserRuleContext(parent, invokingState) {
 }
 
+tree::TerminalNode* crsParser::LineContext::SEMI_COLON() {
+  return getToken(crsParser::SEMI_COLON, 0);
+}
+
 std::vector<crsParser::CommandContext *> crsParser::LineContext::command() {
   return getRuleContexts<crsParser::CommandContext>();
 }
 
 crsParser::CommandContext* crsParser::LineContext::command(size_t i) {
   return getRuleContext<crsParser::CommandContext>(i);
+}
+
+std::vector<crsParser::Model_declareContext *> crsParser::LineContext::model_declare() {
+  return getRuleContexts<crsParser::Model_declareContext>();
+}
+
+crsParser::Model_declareContext* crsParser::LineContext::model_declare(size_t i) {
+  return getRuleContext<crsParser::Model_declareContext>(i);
 }
 
 tree::TerminalNode* crsParser::LineContext::NW() {
@@ -334,6 +372,7 @@ std::any crsParser::LineContext::accept(tree::ParseTreeVisitor *visitor) {
 crsParser::LineContext* crsParser::line() {
   LineContext *_localctx = _tracker.createInstance<LineContext>(_ctx, getState());
   enterRule(_localctx, 2, crsParser::RuleLine);
+  size_t _la = 0;
 
 #if __cplusplus > 201703L
   auto onExit = finally([=, this] {
@@ -343,63 +382,59 @@ crsParser::LineContext* crsParser::line() {
     exitRule();
   });
   try {
-    size_t alt;
-    setState(55);
+    setState(65);
     _errHandler->sync(this);
     switch (_input->LA(1)) {
       case crsParser::BEACON:
       case crsParser::SPOT:
       case crsParser::WALL:
       case crsParser::TARGET:
+      case crsParser::MODEL:
       case crsParser::REAL:
       case crsParser::INT:
-      case crsParser::ID:
-      case crsParser::PLUS:
-      case crsParser::MINUS:
-      case crsParser::INCREMENT:
-      case crsParser::DECREMENT:
-      case crsParser::LP:
-      case crsParser::SEMI_COLON:
-      case crsParser::INT_NUM:
-      case crsParser::REAL_NUM: {
+      case crsParser::ID: {
         enterOuterAlt(_localctx, 1);
-        setState(47); 
+        setState(58); 
         _errHandler->sync(this);
-        alt = 1;
+        _la = _input->LA(1);
         do {
-          switch (alt) {
-            case 1: {
-                  setState(46);
-                  command();
-                  break;
-                }
+          setState(58);
+          _errHandler->sync(this);
+          switch (_input->LA(1)) {
+            case crsParser::BEACON:
+            case crsParser::SPOT:
+            case crsParser::WALL:
+            case crsParser::TARGET:
+            case crsParser::REAL:
+            case crsParser::INT:
+            case crsParser::ID: {
+              setState(56);
+              command();
+              break;
+            }
+
+            case crsParser::MODEL: {
+              setState(57);
+              model_declare();
+              break;
+            }
 
           default:
             throw NoViableAltException(this);
           }
-          setState(49); 
+          setState(60); 
           _errHandler->sync(this);
-          alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 1, _ctx);
-        } while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER);
-        setState(52);
-        _errHandler->sync(this);
-
-        switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 2, _ctx)) {
-        case 1: {
-          setState(51);
-          match(crsParser::NW);
-          break;
-        }
-
-        default:
-          break;
-        }
+          _la = _input->LA(1);
+        } while ((((_la & ~ 0x3fULL) == 0) &&
+          ((1ULL << _la) & 720958) != 0));
+        setState(62);
+        match(crsParser::SEMI_COLON);
         break;
       }
 
       case crsParser::NW: {
         enterOuterAlt(_localctx, 2);
-        setState(54);
+        setState(64);
         match(crsParser::NW);
         break;
       }
@@ -424,14 +459,6 @@ crsParser::CommandContext::CommandContext(ParserRuleContext *parent, size_t invo
   : ParserRuleContext(parent, invokingState) {
 }
 
-tree::TerminalNode* crsParser::CommandContext::SEMI_COLON() {
-  return getToken(crsParser::SEMI_COLON, 0);
-}
-
-crsParser::ExprContext* crsParser::CommandContext::expr() {
-  return getRuleContext<crsParser::ExprContext>(0);
-}
-
 crsParser::InstanceContext* crsParser::CommandContext::instance() {
   return getRuleContext<crsParser::InstanceContext>(0);
 }
@@ -446,6 +473,10 @@ crsParser::DeclarationContext* crsParser::CommandContext::declaration() {
 
 crsParser::Declare_assignContext* crsParser::CommandContext::declare_assign() {
   return getRuleContext<crsParser::Declare_assignContext>(0);
+}
+
+crsParser::Model_assign_valuesContext* crsParser::CommandContext::model_assign_values() {
+  return getRuleContext<crsParser::Model_assign_valuesContext>(0);
 }
 
 
@@ -486,48 +517,156 @@ crsParser::CommandContext* crsParser::command() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(63);
+    setState(72);
     _errHandler->sync(this);
     switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 4, _ctx)) {
     case 1: {
-      setState(57);
-      expr(0);
-      break;
-    }
-
-    case 2: {
-      setState(58);
+      setState(67);
       instance();
       break;
     }
 
-    case 3: {
-      setState(59);
+    case 2: {
+      setState(68);
       assignment();
       break;
     }
 
-    case 4: {
-      setState(60);
+    case 3: {
+      setState(69);
       declaration();
       break;
     }
 
-    case 5: {
-      setState(61);
+    case 4: {
+      setState(70);
       declare_assign();
       break;
     }
 
-    case 6: {
+    case 5: {
+      setState(71);
+      model_assign_values();
       break;
     }
 
     default:
       break;
     }
-    setState(65);
-    match(crsParser::SEMI_COLON);
+   
+  }
+  catch (RecognitionException &e) {
+    _errHandler->reportError(this, e);
+    _localctx->exception = std::current_exception();
+    _errHandler->recover(this, _localctx->exception);
+  }
+
+  return _localctx;
+}
+
+//----------------- PointContext ------------------------------------------------------------------
+
+crsParser::PointContext::PointContext(ParserRuleContext *parent, size_t invokingState)
+  : ParserRuleContext(parent, invokingState) {
+}
+
+tree::TerminalNode* crsParser::PointContext::LP() {
+  return getToken(crsParser::LP, 0);
+}
+
+std::vector<crsParser::ExprContext *> crsParser::PointContext::expr() {
+  return getRuleContexts<crsParser::ExprContext>();
+}
+
+crsParser::ExprContext* crsParser::PointContext::expr(size_t i) {
+  return getRuleContext<crsParser::ExprContext>(i);
+}
+
+tree::TerminalNode* crsParser::PointContext::COMMA() {
+  return getToken(crsParser::COMMA, 0);
+}
+
+tree::TerminalNode* crsParser::PointContext::RP() {
+  return getToken(crsParser::RP, 0);
+}
+
+tree::TerminalNode* crsParser::PointContext::INCREMENT() {
+  return getToken(crsParser::INCREMENT, 0);
+}
+
+tree::TerminalNode* crsParser::PointContext::DECREMENT() {
+  return getToken(crsParser::DECREMENT, 0);
+}
+
+
+size_t crsParser::PointContext::getRuleIndex() const {
+  return crsParser::RulePoint;
+}
+
+void crsParser::PointContext::enterRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->enterPoint(this);
+}
+
+void crsParser::PointContext::exitRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->exitPoint(this);
+}
+
+
+std::any crsParser::PointContext::accept(tree::ParseTreeVisitor *visitor) {
+  if (auto parserVisitor = dynamic_cast<crsParserVisitor*>(visitor))
+    return parserVisitor->visitPoint(this);
+  else
+    return visitor->visitChildren(this);
+}
+
+crsParser::PointContext* crsParser::point() {
+  PointContext *_localctx = _tracker.createInstance<PointContext>(_ctx, getState());
+  enterRule(_localctx, 6, crsParser::RulePoint);
+  size_t _la = 0;
+
+#if __cplusplus > 201703L
+  auto onExit = finally([=, this] {
+#else
+  auto onExit = finally([=] {
+#endif
+    exitRule();
+  });
+  try {
+    enterOuterAlt(_localctx, 1);
+    setState(75);
+    _errHandler->sync(this);
+
+    _la = _input->LA(1);
+    if (_la == crsParser::INCREMENT
+
+    || _la == crsParser::DECREMENT) {
+      setState(74);
+      antlrcpp::downCast<PointContext *>(_localctx)->op = _input->LT(1);
+      _la = _input->LA(1);
+      if (!(_la == crsParser::INCREMENT
+
+      || _la == crsParser::DECREMENT)) {
+        antlrcpp::downCast<PointContext *>(_localctx)->op = _errHandler->recoverInline(this);
+      }
+      else {
+        _errHandler->reportMatch(this);
+        consume();
+      }
+    }
+    setState(77);
+    match(crsParser::LP);
+    setState(78);
+    expr(0);
+    setState(79);
+    match(crsParser::COMMA);
+    setState(80);
+    expr(0);
+    setState(81);
+    match(crsParser::RP);
    
   }
   catch (RecognitionException &e) {
@@ -587,6 +726,39 @@ std::any crsParser::UnaryOpsExprContext::accept(tree::ParseTreeVisitor *visitor)
   else
     return visitor->visitChildren(this);
 }
+//----------------- OBJ_ATRIBUTEContext ------------------------------------------------------------------
+
+std::vector<tree::TerminalNode *> crsParser::OBJ_ATRIBUTEContext::ID() {
+  return getTokens(crsParser::ID);
+}
+
+tree::TerminalNode* crsParser::OBJ_ATRIBUTEContext::ID(size_t i) {
+  return getToken(crsParser::ID, i);
+}
+
+tree::TerminalNode* crsParser::OBJ_ATRIBUTEContext::DOT() {
+  return getToken(crsParser::DOT, 0);
+}
+
+crsParser::OBJ_ATRIBUTEContext::OBJ_ATRIBUTEContext(ExprContext *ctx) { copyFrom(ctx); }
+
+void crsParser::OBJ_ATRIBUTEContext::enterRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->enterOBJ_ATRIBUTE(this);
+}
+void crsParser::OBJ_ATRIBUTEContext::exitRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->exitOBJ_ATRIBUTE(this);
+}
+
+std::any crsParser::OBJ_ATRIBUTEContext::accept(tree::ParseTreeVisitor *visitor) {
+  if (auto parserVisitor = dynamic_cast<crsParserVisitor*>(visitor))
+    return parserVisitor->visitOBJ_ATRIBUTE(this);
+  else
+    return visitor->visitChildren(this);
+}
 //----------------- VariableExprContext ------------------------------------------------------------------
 
 tree::TerminalNode* crsParser::VariableExprContext::ID() {
@@ -642,47 +814,6 @@ void crsParser::IntExprContext::exitRule(tree::ParseTreeListener *listener) {
 std::any crsParser::IntExprContext::accept(tree::ParseTreeVisitor *visitor) {
   if (auto parserVisitor = dynamic_cast<crsParserVisitor*>(visitor))
     return parserVisitor->visitIntExpr(this);
-  else
-    return visitor->visitChildren(this);
-}
-//----------------- ParenExprContext ------------------------------------------------------------------
-
-tree::TerminalNode* crsParser::ParenExprContext::LP() {
-  return getToken(crsParser::LP, 0);
-}
-
-std::vector<crsParser::ExprContext *> crsParser::ParenExprContext::expr() {
-  return getRuleContexts<crsParser::ExprContext>();
-}
-
-crsParser::ExprContext* crsParser::ParenExprContext::expr(size_t i) {
-  return getRuleContext<crsParser::ExprContext>(i);
-}
-
-tree::TerminalNode* crsParser::ParenExprContext::COMMA() {
-  return getToken(crsParser::COMMA, 0);
-}
-
-tree::TerminalNode* crsParser::ParenExprContext::RP() {
-  return getToken(crsParser::RP, 0);
-}
-
-crsParser::ParenExprContext::ParenExprContext(ExprContext *ctx) { copyFrom(ctx); }
-
-void crsParser::ParenExprContext::enterRule(tree::ParseTreeListener *listener) {
-  auto parserListener = dynamic_cast<crsParserListener *>(listener);
-  if (parserListener != nullptr)
-    parserListener->enterParenExpr(this);
-}
-void crsParser::ParenExprContext::exitRule(tree::ParseTreeListener *listener) {
-  auto parserListener = dynamic_cast<crsParserListener *>(listener);
-  if (parserListener != nullptr)
-    parserListener->exitParenExpr(this);
-}
-
-std::any crsParser::ParenExprContext::accept(tree::ParseTreeVisitor *visitor) {
-  if (auto parserVisitor = dynamic_cast<crsParserVisitor*>(visitor))
-    return parserVisitor->visitParenExpr(this);
   else
     return visitor->visitChildren(this);
 }
@@ -767,8 +898,8 @@ crsParser::ExprContext* crsParser::expr(int precedence) {
   crsParser::ExprContext *_localctx = _tracker.createInstance<ExprContext>(_ctx, parentState);
   crsParser::ExprContext *previousContext = _localctx;
   (void)previousContext; // Silence compiler, in case the context is not used by generated code.
-  size_t startState = 6;
-  enterRecursionRule(_localctx, 6, crsParser::RuleExpr, precedence);
+  size_t startState = 8;
+  enterRecursionRule(_localctx, 8, crsParser::RuleExpr, precedence);
 
     size_t _la = 0;
 
@@ -782,32 +913,15 @@ crsParser::ExprContext* crsParser::expr(int precedence) {
   try {
     size_t alt;
     enterOuterAlt(_localctx, 1);
-    setState(85);
+    setState(98);
     _errHandler->sync(this);
-    switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 7, _ctx)) {
+    switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 8, _ctx)) {
     case 1: {
-      _localctx = _tracker.createInstance<ParenExprContext>(_localctx);
-      _ctx = _localctx;
-      previousContext = _localctx;
-
-      setState(68);
-      match(crsParser::LP);
-      setState(69);
-      expr(0);
-      setState(70);
-      match(crsParser::COMMA);
-      setState(71);
-      expr(0);
-      setState(72);
-      match(crsParser::RP);
-      break;
-    }
-
-    case 2: {
       _localctx = _tracker.createInstance<UnaryOpsExprContext>(_localctx);
       _ctx = _localctx;
       previousContext = _localctx;
-      setState(74);
+
+      setState(84);
       antlrcpp::downCast<UnaryOpsExprContext *>(_localctx)->op = _input->LT(1);
       _la = _input->LA(1);
       if (!(_la == crsParser::INCREMENT
@@ -819,23 +933,23 @@ crsParser::ExprContext* crsParser::expr(int precedence) {
         _errHandler->reportMatch(this);
         consume();
       }
-      setState(75);
-      expr(5);
+      setState(85);
+      expr(6);
       break;
     }
 
-    case 3: {
+    case 2: {
       _localctx = _tracker.createInstance<IntExprContext>(_localctx);
       _ctx = _localctx;
       previousContext = _localctx;
-      setState(77);
+      setState(87);
       _errHandler->sync(this);
 
       _la = _input->LA(1);
       if (_la == crsParser::PLUS
 
       || _la == crsParser::MINUS) {
-        setState(76);
+        setState(86);
         antlrcpp::downCast<IntExprContext *>(_localctx)->sig = _input->LT(1);
         _la = _input->LA(1);
         if (!(_la == crsParser::PLUS
@@ -848,23 +962,23 @@ crsParser::ExprContext* crsParser::expr(int precedence) {
           consume();
         }
       }
-      setState(79);
+      setState(89);
       match(crsParser::INT_NUM);
       break;
     }
 
-    case 4: {
+    case 3: {
       _localctx = _tracker.createInstance<RealExprContext>(_localctx);
       _ctx = _localctx;
       previousContext = _localctx;
-      setState(81);
+      setState(91);
       _errHandler->sync(this);
 
       _la = _input->LA(1);
       if (_la == crsParser::PLUS
 
       || _la == crsParser::MINUS) {
-        setState(80);
+        setState(90);
         antlrcpp::downCast<RealExprContext *>(_localctx)->sig = _input->LT(1);
         _la = _input->LA(1);
         if (!(_la == crsParser::PLUS
@@ -877,16 +991,29 @@ crsParser::ExprContext* crsParser::expr(int precedence) {
           consume();
         }
       }
-      setState(83);
+      setState(93);
       match(crsParser::REAL_NUM);
       break;
     }
 
-    case 5: {
+    case 4: {
       _localctx = _tracker.createInstance<VariableExprContext>(_localctx);
       _ctx = _localctx;
       previousContext = _localctx;
-      setState(84);
+      setState(94);
+      match(crsParser::ID);
+      break;
+    }
+
+    case 5: {
+      _localctx = _tracker.createInstance<OBJ_ATRIBUTEContext>(_localctx);
+      _ctx = _localctx;
+      previousContext = _localctx;
+      setState(95);
+      match(crsParser::ID);
+      setState(96);
+      match(crsParser::DOT);
+      setState(97);
       match(crsParser::ID);
       break;
     }
@@ -895,9 +1022,9 @@ crsParser::ExprContext* crsParser::expr(int precedence) {
       break;
     }
     _ctx->stop = _input->LT(-1);
-    setState(92);
+    setState(105);
     _errHandler->sync(this);
-    alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 8, _ctx);
+    alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 9, _ctx);
     while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
       if (alt == 1) {
         if (!_parseListeners.empty())
@@ -906,10 +1033,10 @@ crsParser::ExprContext* crsParser::expr(int precedence) {
         auto newContext = _tracker.createInstance<AddSubExprContext>(_tracker.createInstance<ExprContext>(parentContext, parentState));
         _localctx = newContext;
         pushNewRecursionContext(newContext, startState, RuleExpr);
-        setState(87);
+        setState(100);
 
-        if (!(precpred(_ctx, 4))) throw FailedPredicateException(this, "precpred(_ctx, 4)");
-        setState(88);
+        if (!(precpred(_ctx, 5))) throw FailedPredicateException(this, "precpred(_ctx, 5)");
+        setState(101);
         antlrcpp::downCast<AddSubExprContext *>(_localctx)->op = _input->LT(1);
         _la = _input->LA(1);
         if (!(_la == crsParser::PLUS
@@ -921,12 +1048,12 @@ crsParser::ExprContext* crsParser::expr(int precedence) {
           _errHandler->reportMatch(this);
           consume();
         }
-        setState(89);
-        expr(5); 
+        setState(102);
+        expr(6); 
       }
-      setState(94);
+      setState(107);
       _errHandler->sync(this);
-      alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 8, _ctx);
+      alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 9, _ctx);
     }
   }
   catch (RecognitionException &e) {
@@ -937,69 +1064,74 @@ crsParser::ExprContext* crsParser::expr(int precedence) {
   return _localctx;
 }
 
-//----------------- CornerExprContext ------------------------------------------------------------------
+//----------------- PointExprContext ------------------------------------------------------------------
 
-crsParser::CornerExprContext::CornerExprContext(ParserRuleContext *parent, size_t invokingState)
+crsParser::PointExprContext::PointExprContext(ParserRuleContext *parent, size_t invokingState)
   : ParserRuleContext(parent, invokingState) {
 }
 
-tree::TerminalNode* crsParser::CornerExprContext::LP() {
-  return getToken(crsParser::LP, 0);
+
+size_t crsParser::PointExprContext::getRuleIndex() const {
+  return crsParser::RulePointExpr;
 }
 
-std::vector<crsParser::ExprContext *> crsParser::CornerExprContext::expr() {
-  return getRuleContexts<crsParser::ExprContext>();
+void crsParser::PointExprContext::copyFrom(PointExprContext *ctx) {
+  ParserRuleContext::copyFrom(ctx);
 }
 
-crsParser::ExprContext* crsParser::CornerExprContext::expr(size_t i) {
-  return getRuleContext<crsParser::ExprContext>(i);
+//----------------- PointExprIdContext ------------------------------------------------------------------
+
+tree::TerminalNode* crsParser::PointExprIdContext::ID() {
+  return getToken(crsParser::ID, 0);
 }
 
-tree::TerminalNode* crsParser::CornerExprContext::COMMA() {
-  return getToken(crsParser::COMMA, 0);
-}
+crsParser::PointExprIdContext::PointExprIdContext(PointExprContext *ctx) { copyFrom(ctx); }
 
-tree::TerminalNode* crsParser::CornerExprContext::RP() {
-  return getToken(crsParser::RP, 0);
-}
-
-tree::TerminalNode* crsParser::CornerExprContext::INCREMENT() {
-  return getToken(crsParser::INCREMENT, 0);
-}
-
-tree::TerminalNode* crsParser::CornerExprContext::DECREMENT() {
-  return getToken(crsParser::DECREMENT, 0);
-}
-
-
-size_t crsParser::CornerExprContext::getRuleIndex() const {
-  return crsParser::RuleCornerExpr;
-}
-
-void crsParser::CornerExprContext::enterRule(tree::ParseTreeListener *listener) {
+void crsParser::PointExprIdContext::enterRule(tree::ParseTreeListener *listener) {
   auto parserListener = dynamic_cast<crsParserListener *>(listener);
   if (parserListener != nullptr)
-    parserListener->enterCornerExpr(this);
+    parserListener->enterPointExprId(this);
 }
-
-void crsParser::CornerExprContext::exitRule(tree::ParseTreeListener *listener) {
+void crsParser::PointExprIdContext::exitRule(tree::ParseTreeListener *listener) {
   auto parserListener = dynamic_cast<crsParserListener *>(listener);
   if (parserListener != nullptr)
-    parserListener->exitCornerExpr(this);
+    parserListener->exitPointExprId(this);
 }
 
-
-std::any crsParser::CornerExprContext::accept(tree::ParseTreeVisitor *visitor) {
+std::any crsParser::PointExprIdContext::accept(tree::ParseTreeVisitor *visitor) {
   if (auto parserVisitor = dynamic_cast<crsParserVisitor*>(visitor))
-    return parserVisitor->visitCornerExpr(this);
+    return parserVisitor->visitPointExprId(this);
   else
     return visitor->visitChildren(this);
 }
+//----------------- PointExprPointContext ------------------------------------------------------------------
 
-crsParser::CornerExprContext* crsParser::cornerExpr() {
-  CornerExprContext *_localctx = _tracker.createInstance<CornerExprContext>(_ctx, getState());
-  enterRule(_localctx, 8, crsParser::RuleCornerExpr);
-  size_t _la = 0;
+crsParser::PointContext* crsParser::PointExprPointContext::point() {
+  return getRuleContext<crsParser::PointContext>(0);
+}
+
+crsParser::PointExprPointContext::PointExprPointContext(PointExprContext *ctx) { copyFrom(ctx); }
+
+void crsParser::PointExprPointContext::enterRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->enterPointExprPoint(this);
+}
+void crsParser::PointExprPointContext::exitRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->exitPointExprPoint(this);
+}
+
+std::any crsParser::PointExprPointContext::accept(tree::ParseTreeVisitor *visitor) {
+  if (auto parserVisitor = dynamic_cast<crsParserVisitor*>(visitor))
+    return parserVisitor->visitPointExprPoint(this);
+  else
+    return visitor->visitChildren(this);
+}
+crsParser::PointExprContext* crsParser::pointExpr() {
+  PointExprContext *_localctx = _tracker.createInstance<PointExprContext>(_ctx, getState());
+  enterRule(_localctx, 10, crsParser::RulePointExpr);
 
 #if __cplusplus > 201703L
   auto onExit = finally([=, this] {
@@ -1009,37 +1141,30 @@ crsParser::CornerExprContext* crsParser::cornerExpr() {
     exitRule();
   });
   try {
-    enterOuterAlt(_localctx, 1);
-    setState(96);
+    setState(110);
     _errHandler->sync(this);
-
-    _la = _input->LA(1);
-    if (_la == crsParser::INCREMENT
-
-    || _la == crsParser::DECREMENT) {
-      setState(95);
-      antlrcpp::downCast<CornerExprContext *>(_localctx)->op = _input->LT(1);
-      _la = _input->LA(1);
-      if (!(_la == crsParser::INCREMENT
-
-      || _la == crsParser::DECREMENT)) {
-        antlrcpp::downCast<CornerExprContext *>(_localctx)->op = _errHandler->recoverInline(this);
+    switch (_input->LA(1)) {
+      case crsParser::INCREMENT:
+      case crsParser::DECREMENT:
+      case crsParser::LP: {
+        _localctx = _tracker.createInstance<crsParser::PointExprPointContext>(_localctx);
+        enterOuterAlt(_localctx, 1);
+        setState(108);
+        point();
+        break;
       }
-      else {
-        _errHandler->reportMatch(this);
-        consume();
+
+      case crsParser::ID: {
+        _localctx = _tracker.createInstance<crsParser::PointExprIdContext>(_localctx);
+        enterOuterAlt(_localctx, 2);
+        setState(109);
+        match(crsParser::ID);
+        break;
       }
+
+    default:
+      throw NoViableAltException(this);
     }
-    setState(98);
-    match(crsParser::LP);
-    setState(99);
-    expr(0);
-    setState(100);
-    match(crsParser::COMMA);
-    setState(101);
-    expr(0);
-    setState(102);
-    match(crsParser::RP);
    
   }
   catch (RecognitionException &e) {
@@ -1057,12 +1182,12 @@ crsParser::CornerArgsContext::CornerArgsContext(ParserRuleContext *parent, size_
   : ParserRuleContext(parent, invokingState) {
 }
 
-std::vector<crsParser::CornerExprContext *> crsParser::CornerArgsContext::cornerExpr() {
-  return getRuleContexts<crsParser::CornerExprContext>();
+std::vector<crsParser::PointExprContext *> crsParser::CornerArgsContext::pointExpr() {
+  return getRuleContexts<crsParser::PointExprContext>();
 }
 
-crsParser::CornerExprContext* crsParser::CornerArgsContext::cornerExpr(size_t i) {
-  return getRuleContext<crsParser::CornerExprContext>(i);
+crsParser::PointExprContext* crsParser::CornerArgsContext::pointExpr(size_t i) {
+  return getRuleContext<crsParser::PointExprContext>(i);
 }
 
 std::vector<tree::TerminalNode *> crsParser::CornerArgsContext::MINUS() {
@@ -1100,101 +1225,7 @@ std::any crsParser::CornerArgsContext::accept(tree::ParseTreeVisitor *visitor) {
 
 crsParser::CornerArgsContext* crsParser::cornerArgs() {
   CornerArgsContext *_localctx = _tracker.createInstance<CornerArgsContext>(_ctx, getState());
-  enterRule(_localctx, 10, crsParser::RuleCornerArgs);
-  size_t _la = 0;
-
-#if __cplusplus > 201703L
-  auto onExit = finally([=, this] {
-#else
-  auto onExit = finally([=] {
-#endif
-    exitRule();
-  });
-  try {
-    enterOuterAlt(_localctx, 1);
-    setState(104);
-    cornerExpr();
-    setState(109);
-    _errHandler->sync(this);
-    _la = _input->LA(1);
-    while (_la == crsParser::MINUS) {
-      setState(105);
-      match(crsParser::MINUS);
-      setState(106);
-      cornerExpr();
-      setState(111);
-      _errHandler->sync(this);
-      _la = _input->LA(1);
-    }
-   
-  }
-  catch (RecognitionException &e) {
-    _errHandler->reportError(this, e);
-    _localctx->exception = std::current_exception();
-    _errHandler->recover(this, _localctx->exception);
-  }
-
-  return _localctx;
-}
-
-//----------------- ArgumentOfInstanceContext ------------------------------------------------------------------
-
-crsParser::ArgumentOfInstanceContext::ArgumentOfInstanceContext(ParserRuleContext *parent, size_t invokingState)
-  : ParserRuleContext(parent, invokingState) {
-}
-
-tree::TerminalNode* crsParser::ArgumentOfInstanceContext::POSITION() {
-  return getToken(crsParser::POSITION, 0);
-}
-
-tree::TerminalNode* crsParser::ArgumentOfInstanceContext::HEIGHT() {
-  return getToken(crsParser::HEIGHT, 0);
-}
-
-tree::TerminalNode* crsParser::ArgumentOfInstanceContext::RADIUS() {
-  return getToken(crsParser::RADIUS, 0);
-}
-
-tree::TerminalNode* crsParser::ArgumentOfInstanceContext::HEADING() {
-  return getToken(crsParser::HEADING, 0);
-}
-
-tree::TerminalNode* crsParser::ArgumentOfInstanceContext::DEGREES() {
-  return getToken(crsParser::DEGREES, 0);
-}
-
-tree::TerminalNode* crsParser::ArgumentOfInstanceContext::CORNERS() {
-  return getToken(crsParser::CORNERS, 0);
-}
-
-
-size_t crsParser::ArgumentOfInstanceContext::getRuleIndex() const {
-  return crsParser::RuleArgumentOfInstance;
-}
-
-void crsParser::ArgumentOfInstanceContext::enterRule(tree::ParseTreeListener *listener) {
-  auto parserListener = dynamic_cast<crsParserListener *>(listener);
-  if (parserListener != nullptr)
-    parserListener->enterArgumentOfInstance(this);
-}
-
-void crsParser::ArgumentOfInstanceContext::exitRule(tree::ParseTreeListener *listener) {
-  auto parserListener = dynamic_cast<crsParserListener *>(listener);
-  if (parserListener != nullptr)
-    parserListener->exitArgumentOfInstance(this);
-}
-
-
-std::any crsParser::ArgumentOfInstanceContext::accept(tree::ParseTreeVisitor *visitor) {
-  if (auto parserVisitor = dynamic_cast<crsParserVisitor*>(visitor))
-    return parserVisitor->visitArgumentOfInstance(this);
-  else
-    return visitor->visitChildren(this);
-}
-
-crsParser::ArgumentOfInstanceContext* crsParser::argumentOfInstance() {
-  ArgumentOfInstanceContext *_localctx = _tracker.createInstance<ArgumentOfInstanceContext>(_ctx, getState());
-  enterRule(_localctx, 12, crsParser::RuleArgumentOfInstance);
+  enterRule(_localctx, 12, crsParser::RuleCornerArgs);
   size_t _la = 0;
 
 #if __cplusplus > 201703L
@@ -1207,14 +1238,18 @@ crsParser::ArgumentOfInstanceContext* crsParser::argumentOfInstance() {
   try {
     enterOuterAlt(_localctx, 1);
     setState(112);
+    pointExpr();
+    setState(117);
+    _errHandler->sync(this);
     _la = _input->LA(1);
-    if (!((((_la & ~ 0x3fULL) == 0) &&
-      ((1ULL << _la) & 2016) != 0))) {
-    _errHandler->recoverInline(this);
-    }
-    else {
-      _errHandler->reportMatch(this);
-      consume();
+    while (_la == crsParser::MINUS) {
+      setState(113);
+      match(crsParser::MINUS);
+      setState(114);
+      pointExpr();
+      setState(119);
+      _errHandler->sync(this);
+      _la = _input->LA(1);
     }
    
   }
@@ -1286,33 +1321,33 @@ crsParser::InstanceContext* crsParser::instance() {
     exitRule();
   });
   try {
-    setState(118);
+    setState(124);
     _errHandler->sync(this);
     switch (_input->LA(1)) {
       case crsParser::BEACON: {
         enterOuterAlt(_localctx, 1);
-        setState(114);
+        setState(120);
         instanceBeacon();
         break;
       }
 
       case crsParser::WALL: {
         enterOuterAlt(_localctx, 2);
-        setState(115);
+        setState(121);
         instanceWall();
         break;
       }
 
       case crsParser::SPOT: {
         enterOuterAlt(_localctx, 3);
-        setState(116);
+        setState(122);
         instanceSpot();
         break;
       }
 
       case crsParser::TARGET: {
         enterOuterAlt(_localctx, 4);
-        setState(117);
+        setState(123);
         instanceTarget();
         break;
       }
@@ -1349,12 +1384,8 @@ tree::TerminalNode* crsParser::ArgumentOfBeaconContext::EQUALS(size_t i) {
   return getToken(crsParser::EQUALS, i);
 }
 
-std::vector<crsParser::ExprContext *> crsParser::ArgumentOfBeaconContext::expr() {
-  return getRuleContexts<crsParser::ExprContext>();
-}
-
-crsParser::ExprContext* crsParser::ArgumentOfBeaconContext::expr(size_t i) {
-  return getRuleContext<crsParser::ExprContext>(i);
+crsParser::PointExprContext* crsParser::ArgumentOfBeaconContext::pointExpr() {
+  return getRuleContext<crsParser::PointExprContext>(0);
 }
 
 tree::TerminalNode* crsParser::ArgumentOfBeaconContext::COMMA() {
@@ -1363,6 +1394,10 @@ tree::TerminalNode* crsParser::ArgumentOfBeaconContext::COMMA() {
 
 tree::TerminalNode* crsParser::ArgumentOfBeaconContext::HEIGHT() {
   return getToken(crsParser::HEIGHT, 0);
+}
+
+crsParser::ExprContext* crsParser::ArgumentOfBeaconContext::expr() {
+  return getRuleContext<crsParser::ExprContext>(0);
 }
 
 
@@ -1402,44 +1437,44 @@ crsParser::ArgumentOfBeaconContext* crsParser::argumentOfBeacon() {
     exitRule();
   });
   try {
-    setState(136);
+    setState(142);
     _errHandler->sync(this);
     switch (_input->LA(1)) {
       case crsParser::POSITION: {
         enterOuterAlt(_localctx, 1);
-        setState(120);
-        match(crsParser::POSITION);
-        setState(121);
-        match(crsParser::EQUALS);
-        setState(122);
-        expr(0);
-        setState(123);
-        match(crsParser::COMMA);
-        setState(124);
-        match(crsParser::HEIGHT);
-        setState(125);
-        match(crsParser::EQUALS);
         setState(126);
+        match(crsParser::POSITION);
+        setState(127);
+        match(crsParser::EQUALS);
+        setState(128);
+        pointExpr();
+        setState(129);
+        match(crsParser::COMMA);
+        setState(130);
+        match(crsParser::HEIGHT);
+        setState(131);
+        match(crsParser::EQUALS);
+        setState(132);
         expr(0);
         break;
       }
 
       case crsParser::HEIGHT: {
         enterOuterAlt(_localctx, 2);
-        setState(128);
-        match(crsParser::HEIGHT);
-        setState(129);
-        match(crsParser::EQUALS);
-        setState(130);
-        expr(0);
-        setState(131);
-        match(crsParser::COMMA);
-        setState(132);
-        match(crsParser::POSITION);
-        setState(133);
-        match(crsParser::EQUALS);
         setState(134);
+        match(crsParser::HEIGHT);
+        setState(135);
+        match(crsParser::EQUALS);
+        setState(136);
         expr(0);
+        setState(137);
+        match(crsParser::COMMA);
+        setState(138);
+        match(crsParser::POSITION);
+        setState(139);
+        match(crsParser::EQUALS);
+        setState(140);
+        pointExpr();
         break;
       }
 
@@ -1513,11 +1548,11 @@ crsParser::InstanceBeaconContext* crsParser::instanceBeacon() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(138);
+    setState(144);
     match(crsParser::BEACON);
-    setState(139);
+    setState(145);
     match(crsParser::COLON);
-    setState(140);
+    setState(146);
     argumentOfBeacon();
    
   }
@@ -1548,12 +1583,8 @@ tree::TerminalNode* crsParser::ArgumentOfSpotContext::EQUALS(size_t i) {
   return getToken(crsParser::EQUALS, i);
 }
 
-std::vector<crsParser::ExprContext *> crsParser::ArgumentOfSpotContext::expr() {
-  return getRuleContexts<crsParser::ExprContext>();
-}
-
-crsParser::ExprContext* crsParser::ArgumentOfSpotContext::expr(size_t i) {
-  return getRuleContext<crsParser::ExprContext>(i);
+crsParser::PointExprContext* crsParser::ArgumentOfSpotContext::pointExpr() {
+  return getRuleContext<crsParser::PointExprContext>(0);
 }
 
 tree::TerminalNode* crsParser::ArgumentOfSpotContext::COMMA() {
@@ -1562,6 +1593,10 @@ tree::TerminalNode* crsParser::ArgumentOfSpotContext::COMMA() {
 
 tree::TerminalNode* crsParser::ArgumentOfSpotContext::HEADING() {
   return getToken(crsParser::HEADING, 0);
+}
+
+crsParser::ExprContext* crsParser::ArgumentOfSpotContext::expr() {
+  return getRuleContext<crsParser::ExprContext>(0);
 }
 
 tree::TerminalNode* crsParser::ArgumentOfSpotContext::DEGREES() {
@@ -1605,48 +1640,48 @@ crsParser::ArgumentOfSpotContext* crsParser::argumentOfSpot() {
     exitRule();
   });
   try {
-    setState(160);
+    setState(166);
     _errHandler->sync(this);
     switch (_input->LA(1)) {
       case crsParser::POSITION: {
         enterOuterAlt(_localctx, 1);
-        setState(142);
-        match(crsParser::POSITION);
-        setState(143);
-        match(crsParser::EQUALS);
-        setState(144);
-        expr(0);
-        setState(145);
-        match(crsParser::COMMA);
-        setState(146);
-        match(crsParser::HEADING);
-        setState(147);
-        match(crsParser::EQUALS);
         setState(148);
-        expr(0);
+        match(crsParser::POSITION);
         setState(149);
+        match(crsParser::EQUALS);
+        setState(150);
+        pointExpr();
+        setState(151);
+        match(crsParser::COMMA);
+        setState(152);
+        match(crsParser::HEADING);
+        setState(153);
+        match(crsParser::EQUALS);
+        setState(154);
+        expr(0);
+        setState(155);
         match(crsParser::DEGREES);
         break;
       }
 
       case crsParser::HEADING: {
         enterOuterAlt(_localctx, 2);
-        setState(151);
-        match(crsParser::HEADING);
-        setState(152);
-        match(crsParser::EQUALS);
-        setState(153);
-        expr(0);
-        setState(154);
-        match(crsParser::DEGREES);
-        setState(155);
-        match(crsParser::COMMA);
-        setState(156);
-        match(crsParser::POSITION);
         setState(157);
-        match(crsParser::EQUALS);
+        match(crsParser::HEADING);
         setState(158);
+        match(crsParser::EQUALS);
+        setState(159);
         expr(0);
+        setState(160);
+        match(crsParser::DEGREES);
+        setState(161);
+        match(crsParser::COMMA);
+        setState(162);
+        match(crsParser::POSITION);
+        setState(163);
+        match(crsParser::EQUALS);
+        setState(164);
+        pointExpr();
         break;
       }
 
@@ -1720,11 +1755,11 @@ crsParser::InstanceSpotContext* crsParser::instanceSpot() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(162);
+    setState(168);
     match(crsParser::SPOT);
-    setState(163);
+    setState(169);
     match(crsParser::COLON);
-    setState(164);
+    setState(170);
     argumentOfSpot();
    
   }
@@ -1755,12 +1790,8 @@ tree::TerminalNode* crsParser::ArgumentOfTargetContext::EQUALS(size_t i) {
   return getToken(crsParser::EQUALS, i);
 }
 
-std::vector<crsParser::ExprContext *> crsParser::ArgumentOfTargetContext::expr() {
-  return getRuleContexts<crsParser::ExprContext>();
-}
-
-crsParser::ExprContext* crsParser::ArgumentOfTargetContext::expr(size_t i) {
-  return getRuleContext<crsParser::ExprContext>(i);
+crsParser::PointExprContext* crsParser::ArgumentOfTargetContext::pointExpr() {
+  return getRuleContext<crsParser::PointExprContext>(0);
 }
 
 tree::TerminalNode* crsParser::ArgumentOfTargetContext::COMMA() {
@@ -1769,6 +1800,10 @@ tree::TerminalNode* crsParser::ArgumentOfTargetContext::COMMA() {
 
 tree::TerminalNode* crsParser::ArgumentOfTargetContext::RADIUS() {
   return getToken(crsParser::RADIUS, 0);
+}
+
+crsParser::ExprContext* crsParser::ArgumentOfTargetContext::expr() {
+  return getRuleContext<crsParser::ExprContext>(0);
 }
 
 tree::TerminalNode* crsParser::ArgumentOfTargetContext::DEGREES() {
@@ -1812,46 +1847,46 @@ crsParser::ArgumentOfTargetContext* crsParser::argumentOfTarget() {
     exitRule();
   });
   try {
-    setState(183);
+    setState(189);
     _errHandler->sync(this);
     switch (_input->LA(1)) {
       case crsParser::POSITION: {
         enterOuterAlt(_localctx, 1);
-        setState(166);
-        match(crsParser::POSITION);
-        setState(167);
-        match(crsParser::EQUALS);
-        setState(168);
-        expr(0);
-        setState(169);
-        match(crsParser::COMMA);
-        setState(170);
-        match(crsParser::RADIUS);
-        setState(171);
-        match(crsParser::EQUALS);
         setState(172);
+        match(crsParser::POSITION);
+        setState(173);
+        match(crsParser::EQUALS);
+        setState(174);
+        pointExpr();
+        setState(175);
+        match(crsParser::COMMA);
+        setState(176);
+        match(crsParser::RADIUS);
+        setState(177);
+        match(crsParser::EQUALS);
+        setState(178);
         expr(0);
         break;
       }
 
       case crsParser::RADIUS: {
         enterOuterAlt(_localctx, 2);
-        setState(174);
-        match(crsParser::RADIUS);
-        setState(175);
-        match(crsParser::EQUALS);
-        setState(176);
-        expr(0);
-        setState(177);
-        match(crsParser::DEGREES);
-        setState(178);
-        match(crsParser::COMMA);
-        setState(179);
-        match(crsParser::POSITION);
         setState(180);
-        match(crsParser::EQUALS);
+        match(crsParser::RADIUS);
         setState(181);
+        match(crsParser::EQUALS);
+        setState(182);
         expr(0);
+        setState(183);
+        match(crsParser::DEGREES);
+        setState(184);
+        match(crsParser::COMMA);
+        setState(185);
+        match(crsParser::POSITION);
+        setState(186);
+        match(crsParser::EQUALS);
+        setState(187);
+        pointExpr();
         break;
       }
 
@@ -1925,11 +1960,11 @@ crsParser::InstanceTargetContext* crsParser::instanceTarget() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(185);
+    setState(191);
     match(crsParser::TARGET);
-    setState(186);
+    setState(192);
     match(crsParser::COLON);
-    setState(187);
+    setState(193);
     argumentOfTarget();
    
   }
@@ -2013,43 +2048,43 @@ crsParser::ArgumentOfWallContext* crsParser::argumentOfWall() {
     exitRule();
   });
   try {
-    setState(205);
+    setState(211);
     _errHandler->sync(this);
     switch (_input->LA(1)) {
       case crsParser::HEIGHT: {
         enterOuterAlt(_localctx, 1);
-        setState(189);
-        match(crsParser::HEIGHT);
-        setState(190);
-        match(crsParser::EQUALS);
-        setState(191);
-        expr(0);
-        setState(192);
-        match(crsParser::COMMA);
-        setState(193);
-        match(crsParser::CORNERS);
-        setState(194);
-        match(crsParser::EQUALS);
         setState(195);
+        match(crsParser::HEIGHT);
+        setState(196);
+        match(crsParser::EQUALS);
+        setState(197);
+        expr(0);
+        setState(198);
+        match(crsParser::COMMA);
+        setState(199);
+        match(crsParser::CORNERS);
+        setState(200);
+        match(crsParser::EQUALS);
+        setState(201);
         cornerArgs();
         break;
       }
 
       case crsParser::CORNERS: {
         enterOuterAlt(_localctx, 2);
-        setState(197);
-        match(crsParser::CORNERS);
-        setState(198);
-        match(crsParser::EQUALS);
-        setState(199);
-        cornerArgs();
-        setState(200);
-        match(crsParser::COMMA);
-        setState(201);
-        match(crsParser::HEIGHT);
-        setState(202);
-        match(crsParser::EQUALS);
         setState(203);
+        match(crsParser::CORNERS);
+        setState(204);
+        match(crsParser::EQUALS);
+        setState(205);
+        cornerArgs();
+        setState(206);
+        match(crsParser::COMMA);
+        setState(207);
+        match(crsParser::HEIGHT);
+        setState(208);
+        match(crsParser::EQUALS);
+        setState(209);
         expr(0);
         break;
       }
@@ -2124,11 +2159,11 @@ crsParser::InstanceWallContext* crsParser::instanceWall() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(207);
+    setState(213);
     match(crsParser::WALL);
-    setState(208);
+    setState(214);
     match(crsParser::COLON);
-    setState(209);
+    setState(215);
     argumentOfWall();
    
   }
@@ -2218,25 +2253,25 @@ crsParser::AssignmentContext* crsParser::assignment() {
   });
   try {
     enterOuterAlt(_localctx, 1);
-    setState(211);
+    setState(217);
     match(crsParser::ID);
-    setState(212);
+    setState(218);
     match(crsParser::EQUALS);
-    setState(213);
+    setState(219);
     expr(0);
-    setState(220);
+    setState(226);
     _errHandler->sync(this);
     _la = _input->LA(1);
     while (_la == crsParser::COMMA) {
-      setState(214);
+      setState(220);
       match(crsParser::COMMA);
-      setState(215);
+      setState(221);
       match(crsParser::ID);
-      setState(216);
-      match(crsParser::EQUALS);
-      setState(217);
-      expr(0);
       setState(222);
+      match(crsParser::EQUALS);
+      setState(223);
+      expr(0);
+      setState(228);
       _errHandler->sync(this);
       _la = _input->LA(1);
     }
@@ -2361,25 +2396,25 @@ crsParser::DeclarationContext* crsParser::declaration() {
     exitRule();
   });
   try {
-    setState(241);
+    setState(247);
     _errHandler->sync(this);
     switch (_input->LA(1)) {
       case crsParser::INT: {
         _localctx = _tracker.createInstance<crsParser::IntDeclarationContext>(_localctx);
         enterOuterAlt(_localctx, 1);
-        setState(223);
-        match(crsParser::INT);
-        setState(224);
-        match(crsParser::ID);
         setState(229);
+        match(crsParser::INT);
+        setState(230);
+        match(crsParser::ID);
+        setState(235);
         _errHandler->sync(this);
         _la = _input->LA(1);
         while (_la == crsParser::COMMA) {
-          setState(225);
-          match(crsParser::COMMA);
-          setState(226);
-          match(crsParser::ID);
           setState(231);
+          match(crsParser::COMMA);
+          setState(232);
+          match(crsParser::ID);
+          setState(237);
           _errHandler->sync(this);
           _la = _input->LA(1);
         }
@@ -2389,19 +2424,19 @@ crsParser::DeclarationContext* crsParser::declaration() {
       case crsParser::REAL: {
         _localctx = _tracker.createInstance<crsParser::RealDeclarationContext>(_localctx);
         enterOuterAlt(_localctx, 2);
-        setState(232);
-        match(crsParser::REAL);
-        setState(233);
-        match(crsParser::ID);
         setState(238);
+        match(crsParser::REAL);
+        setState(239);
+        match(crsParser::ID);
+        setState(244);
         _errHandler->sync(this);
         _la = _input->LA(1);
         while (_la == crsParser::COMMA) {
-          setState(234);
-          match(crsParser::COMMA);
-          setState(235);
-          match(crsParser::ID);
           setState(240);
+          match(crsParser::COMMA);
+          setState(241);
+          match(crsParser::ID);
+          setState(246);
           _errHandler->sync(this);
           _la = _input->LA(1);
         }
@@ -2572,35 +2607,35 @@ crsParser::Declare_assignContext* crsParser::declare_assign() {
     exitRule();
   });
   try {
-    setState(271);
+    setState(277);
     _errHandler->sync(this);
     switch (_input->LA(1)) {
       case crsParser::REAL: {
         _localctx = _tracker.createInstance<crsParser::RealDeclareAssignContext>(_localctx);
         enterOuterAlt(_localctx, 1);
-        setState(243);
+        setState(249);
         match(crsParser::REAL);
-        setState(244);
+        setState(250);
         match(crsParser::COLON);
-        setState(245);
+        setState(251);
         match(crsParser::ID);
-        setState(246);
+        setState(252);
         match(crsParser::EQUALS);
-        setState(247);
+        setState(253);
         expr(0);
-        setState(254);
+        setState(260);
         _errHandler->sync(this);
         _la = _input->LA(1);
         while (_la == crsParser::COMMA) {
-          setState(248);
+          setState(254);
           match(crsParser::COMMA);
-          setState(249);
+          setState(255);
           match(crsParser::ID);
-          setState(250);
-          match(crsParser::EQUALS);
-          setState(251);
-          expr(0);
           setState(256);
+          match(crsParser::EQUALS);
+          setState(257);
+          expr(0);
+          setState(262);
           _errHandler->sync(this);
           _la = _input->LA(1);
         }
@@ -2610,29 +2645,29 @@ crsParser::Declare_assignContext* crsParser::declare_assign() {
       case crsParser::INT: {
         _localctx = _tracker.createInstance<crsParser::IntDeclareAssignContext>(_localctx);
         enterOuterAlt(_localctx, 2);
-        setState(257);
+        setState(263);
         match(crsParser::INT);
-        setState(258);
+        setState(264);
         match(crsParser::COLON);
-        setState(259);
+        setState(265);
         match(crsParser::ID);
-        setState(260);
+        setState(266);
         match(crsParser::EQUALS);
-        setState(261);
+        setState(267);
         expr(0);
-        setState(268);
+        setState(274);
         _errHandler->sync(this);
         _la = _input->LA(1);
         while (_la == crsParser::COMMA) {
-          setState(262);
+          setState(268);
           match(crsParser::COMMA);
-          setState(263);
+          setState(269);
           match(crsParser::ID);
-          setState(264);
-          match(crsParser::EQUALS);
-          setState(265);
-          expr(0);
           setState(270);
+          match(crsParser::EQUALS);
+          setState(271);
+          expr(0);
+          setState(276);
           _errHandler->sync(this);
           _la = _input->LA(1);
         }
@@ -2653,9 +2688,607 @@ crsParser::Declare_assignContext* crsParser::declare_assign() {
   return _localctx;
 }
 
+//----------------- Model_declareContext ------------------------------------------------------------------
+
+crsParser::Model_declareContext::Model_declareContext(ParserRuleContext *parent, size_t invokingState)
+  : ParserRuleContext(parent, invokingState) {
+}
+
+tree::TerminalNode* crsParser::Model_declareContext::MODEL() {
+  return getToken(crsParser::MODEL, 0);
+}
+
+std::vector<tree::TerminalNode *> crsParser::Model_declareContext::ID() {
+  return getTokens(crsParser::ID);
+}
+
+tree::TerminalNode* crsParser::Model_declareContext::ID(size_t i) {
+  return getToken(crsParser::ID, i);
+}
+
+tree::TerminalNode* crsParser::Model_declareContext::RIGHT_SQB() {
+  return getToken(crsParser::RIGHT_SQB, 0);
+}
+
+std::vector<tree::TerminalNode *> crsParser::Model_declareContext::COLON() {
+  return getTokens(crsParser::COLON);
+}
+
+tree::TerminalNode* crsParser::Model_declareContext::COLON(size_t i) {
+  return getToken(crsParser::COLON, i);
+}
+
+tree::TerminalNode* crsParser::Model_declareContext::LEFT_SQB() {
+  return getToken(crsParser::LEFT_SQB, 0);
+}
+
+crsParser::Model_bodyContext* crsParser::Model_declareContext::model_body() {
+  return getRuleContext<crsParser::Model_bodyContext>(0);
+}
+
+tree::TerminalNode* crsParser::Model_declareContext::END() {
+  return getToken(crsParser::END, 0);
+}
+
+std::vector<tree::TerminalNode *> crsParser::Model_declareContext::INT() {
+  return getTokens(crsParser::INT);
+}
+
+tree::TerminalNode* crsParser::Model_declareContext::INT(size_t i) {
+  return getToken(crsParser::INT, i);
+}
+
+std::vector<tree::TerminalNode *> crsParser::Model_declareContext::REAL() {
+  return getTokens(crsParser::REAL);
+}
+
+tree::TerminalNode* crsParser::Model_declareContext::REAL(size_t i) {
+  return getToken(crsParser::REAL, i);
+}
+
+std::vector<tree::TerminalNode *> crsParser::Model_declareContext::POINT() {
+  return getTokens(crsParser::POINT);
+}
+
+tree::TerminalNode* crsParser::Model_declareContext::POINT(size_t i) {
+  return getToken(crsParser::POINT, i);
+}
+
+std::vector<tree::TerminalNode *> crsParser::Model_declareContext::COMMA() {
+  return getTokens(crsParser::COMMA);
+}
+
+tree::TerminalNode* crsParser::Model_declareContext::COMMA(size_t i) {
+  return getToken(crsParser::COMMA, i);
+}
+
+
+size_t crsParser::Model_declareContext::getRuleIndex() const {
+  return crsParser::RuleModel_declare;
+}
+
+void crsParser::Model_declareContext::enterRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->enterModel_declare(this);
+}
+
+void crsParser::Model_declareContext::exitRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->exitModel_declare(this);
+}
+
+
+std::any crsParser::Model_declareContext::accept(tree::ParseTreeVisitor *visitor) {
+  if (auto parserVisitor = dynamic_cast<crsParserVisitor*>(visitor))
+    return parserVisitor->visitModel_declare(this);
+  else
+    return visitor->visitChildren(this);
+}
+
+crsParser::Model_declareContext* crsParser::model_declare() {
+  Model_declareContext *_localctx = _tracker.createInstance<Model_declareContext>(_ctx, getState());
+  enterRule(_localctx, 38, crsParser::RuleModel_declare);
+  size_t _la = 0;
+
+#if __cplusplus > 201703L
+  auto onExit = finally([=, this] {
+#else
+  auto onExit = finally([=] {
+#endif
+    exitRule();
+  });
+  try {
+    enterOuterAlt(_localctx, 1);
+    setState(279);
+    match(crsParser::MODEL);
+    setState(280);
+    match(crsParser::ID);
+    setState(281);
+    match(crsParser::RIGHT_SQB);
+    setState(282);
+    antlrcpp::downCast<Model_declareContext *>(_localctx)->dataType = _input->LT(1);
+    _la = _input->LA(1);
+    if (!((((_la & ~ 0x3fULL) == 0) &&
+      ((1ULL << _la) & 458752) != 0))) {
+      antlrcpp::downCast<Model_declareContext *>(_localctx)->dataType = _errHandler->recoverInline(this);
+    }
+    else {
+      _errHandler->reportMatch(this);
+      consume();
+    }
+    setState(283);
+    match(crsParser::COLON);
+    setState(284);
+    match(crsParser::ID);
+    setState(291);
+    _errHandler->sync(this);
+    _la = _input->LA(1);
+    while (_la == crsParser::COMMA) {
+      setState(285);
+      match(crsParser::COMMA);
+      setState(286);
+      antlrcpp::downCast<Model_declareContext *>(_localctx)->dataType = _input->LT(1);
+      _la = _input->LA(1);
+      if (!((((_la & ~ 0x3fULL) == 0) &&
+        ((1ULL << _la) & 458752) != 0))) {
+        antlrcpp::downCast<Model_declareContext *>(_localctx)->dataType = _errHandler->recoverInline(this);
+      }
+      else {
+        _errHandler->reportMatch(this);
+        consume();
+      }
+      setState(287);
+      match(crsParser::COLON);
+      setState(288);
+      match(crsParser::ID);
+      setState(293);
+      _errHandler->sync(this);
+      _la = _input->LA(1);
+    }
+    setState(294);
+    match(crsParser::LEFT_SQB);
+    setState(295);
+    match(crsParser::COLON);
+    setState(296);
+    model_body();
+    setState(297);
+    match(crsParser::END);
+   
+  }
+  catch (RecognitionException &e) {
+    _errHandler->reportError(this, e);
+    _localctx->exception = std::current_exception();
+    _errHandler->recover(this, _localctx->exception);
+  }
+
+  return _localctx;
+}
+
+//----------------- Model_bodyContext ------------------------------------------------------------------
+
+crsParser::Model_bodyContext::Model_bodyContext(ParserRuleContext *parent, size_t invokingState)
+  : ParserRuleContext(parent, invokingState) {
+}
+
+std::vector<crsParser::InstanceContext *> crsParser::Model_bodyContext::instance() {
+  return getRuleContexts<crsParser::InstanceContext>();
+}
+
+crsParser::InstanceContext* crsParser::Model_bodyContext::instance(size_t i) {
+  return getRuleContext<crsParser::InstanceContext>(i);
+}
+
+std::vector<tree::TerminalNode *> crsParser::Model_bodyContext::SEMI_COLON() {
+  return getTokens(crsParser::SEMI_COLON);
+}
+
+tree::TerminalNode* crsParser::Model_bodyContext::SEMI_COLON(size_t i) {
+  return getToken(crsParser::SEMI_COLON, i);
+}
+
+
+size_t crsParser::Model_bodyContext::getRuleIndex() const {
+  return crsParser::RuleModel_body;
+}
+
+void crsParser::Model_bodyContext::enterRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->enterModel_body(this);
+}
+
+void crsParser::Model_bodyContext::exitRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->exitModel_body(this);
+}
+
+
+std::any crsParser::Model_bodyContext::accept(tree::ParseTreeVisitor *visitor) {
+  if (auto parserVisitor = dynamic_cast<crsParserVisitor*>(visitor))
+    return parserVisitor->visitModel_body(this);
+  else
+    return visitor->visitChildren(this);
+}
+
+crsParser::Model_bodyContext* crsParser::model_body() {
+  Model_bodyContext *_localctx = _tracker.createInstance<Model_bodyContext>(_ctx, getState());
+  enterRule(_localctx, 40, crsParser::RuleModel_body);
+  size_t _la = 0;
+
+#if __cplusplus > 201703L
+  auto onExit = finally([=, this] {
+#else
+  auto onExit = finally([=] {
+#endif
+    exitRule();
+  });
+  try {
+    enterOuterAlt(_localctx, 1);
+    setState(304);
+    _errHandler->sync(this);
+    _la = _input->LA(1);
+    while ((((_la & ~ 0x3fULL) == 0) &&
+      ((1ULL << _la) & 30) != 0)) {
+      setState(299);
+      instance();
+      setState(300);
+      match(crsParser::SEMI_COLON);
+      setState(306);
+      _errHandler->sync(this);
+      _la = _input->LA(1);
+    }
+   
+  }
+  catch (RecognitionException &e) {
+    _errHandler->reportError(this, e);
+    _localctx->exception = std::current_exception();
+    _errHandler->recover(this, _localctx->exception);
+  }
+
+  return _localctx;
+}
+
+//----------------- Model_modifierContext ------------------------------------------------------------------
+
+crsParser::Model_modifierContext::Model_modifierContext(ParserRuleContext *parent, size_t invokingState)
+  : ParserRuleContext(parent, invokingState) {
+}
+
+std::vector<tree::TerminalNode *> crsParser::Model_modifierContext::FLIP() {
+  return getTokens(crsParser::FLIP);
+}
+
+tree::TerminalNode* crsParser::Model_modifierContext::FLIP(size_t i) {
+  return getToken(crsParser::FLIP, i);
+}
+
+std::vector<tree::TerminalNode *> crsParser::Model_modifierContext::VERTICAL() {
+  return getTokens(crsParser::VERTICAL);
+}
+
+tree::TerminalNode* crsParser::Model_modifierContext::VERTICAL(size_t i) {
+  return getToken(crsParser::VERTICAL, i);
+}
+
+std::vector<tree::TerminalNode *> crsParser::Model_modifierContext::HORIZONTAL() {
+  return getTokens(crsParser::HORIZONTAL);
+}
+
+tree::TerminalNode* crsParser::Model_modifierContext::HORIZONTAL(size_t i) {
+  return getToken(crsParser::HORIZONTAL, i);
+}
+
+std::vector<tree::TerminalNode *> crsParser::Model_modifierContext::COMMA() {
+  return getTokens(crsParser::COMMA);
+}
+
+tree::TerminalNode* crsParser::Model_modifierContext::COMMA(size_t i) {
+  return getToken(crsParser::COMMA, i);
+}
+
+
+size_t crsParser::Model_modifierContext::getRuleIndex() const {
+  return crsParser::RuleModel_modifier;
+}
+
+void crsParser::Model_modifierContext::enterRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->enterModel_modifier(this);
+}
+
+void crsParser::Model_modifierContext::exitRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->exitModel_modifier(this);
+}
+
+
+std::any crsParser::Model_modifierContext::accept(tree::ParseTreeVisitor *visitor) {
+  if (auto parserVisitor = dynamic_cast<crsParserVisitor*>(visitor))
+    return parserVisitor->visitModel_modifier(this);
+  else
+    return visitor->visitChildren(this);
+}
+
+crsParser::Model_modifierContext* crsParser::model_modifier() {
+  Model_modifierContext *_localctx = _tracker.createInstance<Model_modifierContext>(_ctx, getState());
+  enterRule(_localctx, 42, crsParser::RuleModel_modifier);
+  size_t _la = 0;
+
+#if __cplusplus > 201703L
+  auto onExit = finally([=, this] {
+#else
+  auto onExit = finally([=] {
+#endif
+    exitRule();
+  });
+  try {
+    enterOuterAlt(_localctx, 1);
+    setState(307);
+    _la = _input->LA(1);
+    if (!(_la == crsParser::VERTICAL
+
+    || _la == crsParser::HORIZONTAL)) {
+    _errHandler->recoverInline(this);
+    }
+    else {
+      _errHandler->reportMatch(this);
+      consume();
+    }
+    setState(308);
+    match(crsParser::FLIP);
+    setState(314);
+    _errHandler->sync(this);
+    _la = _input->LA(1);
+    while (_la == crsParser::COMMA) {
+      setState(309);
+      match(crsParser::COMMA);
+      setState(310);
+      _la = _input->LA(1);
+      if (!(_la == crsParser::VERTICAL
+
+      || _la == crsParser::HORIZONTAL)) {
+      _errHandler->recoverInline(this);
+      }
+      else {
+        _errHandler->reportMatch(this);
+        consume();
+      }
+      setState(311);
+      match(crsParser::FLIP);
+      setState(316);
+      _errHandler->sync(this);
+      _la = _input->LA(1);
+    }
+   
+  }
+  catch (RecognitionException &e) {
+    _errHandler->reportError(this, e);
+    _localctx->exception = std::current_exception();
+    _errHandler->recover(this, _localctx->exception);
+  }
+
+  return _localctx;
+}
+
+//----------------- ValContext ------------------------------------------------------------------
+
+crsParser::ValContext::ValContext(ParserRuleContext *parent, size_t invokingState)
+  : ParserRuleContext(parent, invokingState) {
+}
+
+crsParser::ExprContext* crsParser::ValContext::expr() {
+  return getRuleContext<crsParser::ExprContext>(0);
+}
+
+crsParser::PointExprContext* crsParser::ValContext::pointExpr() {
+  return getRuleContext<crsParser::PointExprContext>(0);
+}
+
+
+size_t crsParser::ValContext::getRuleIndex() const {
+  return crsParser::RuleVal;
+}
+
+void crsParser::ValContext::enterRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->enterVal(this);
+}
+
+void crsParser::ValContext::exitRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->exitVal(this);
+}
+
+
+std::any crsParser::ValContext::accept(tree::ParseTreeVisitor *visitor) {
+  if (auto parserVisitor = dynamic_cast<crsParserVisitor*>(visitor))
+    return parserVisitor->visitVal(this);
+  else
+    return visitor->visitChildren(this);
+}
+
+crsParser::ValContext* crsParser::val() {
+  ValContext *_localctx = _tracker.createInstance<ValContext>(_ctx, getState());
+  enterRule(_localctx, 44, crsParser::RuleVal);
+
+#if __cplusplus > 201703L
+  auto onExit = finally([=, this] {
+#else
+  auto onExit = finally([=] {
+#endif
+    exitRule();
+  });
+  try {
+    setState(319);
+    _errHandler->sync(this);
+    switch (getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 27, _ctx)) {
+    case 1: {
+      enterOuterAlt(_localctx, 1);
+      setState(317);
+      expr(0);
+      break;
+    }
+
+    case 2: {
+      enterOuterAlt(_localctx, 2);
+      setState(318);
+      pointExpr();
+      break;
+    }
+
+    default:
+      break;
+    }
+   
+  }
+  catch (RecognitionException &e) {
+    _errHandler->reportError(this, e);
+    _localctx->exception = std::current_exception();
+    _errHandler->recover(this, _localctx->exception);
+  }
+
+  return _localctx;
+}
+
+//----------------- Model_assign_valuesContext ------------------------------------------------------------------
+
+crsParser::Model_assign_valuesContext::Model_assign_valuesContext(ParserRuleContext *parent, size_t invokingState)
+  : ParserRuleContext(parent, invokingState) {
+}
+
+std::vector<tree::TerminalNode *> crsParser::Model_assign_valuesContext::ID() {
+  return getTokens(crsParser::ID);
+}
+
+tree::TerminalNode* crsParser::Model_assign_valuesContext::ID(size_t i) {
+  return getToken(crsParser::ID, i);
+}
+
+tree::TerminalNode* crsParser::Model_assign_valuesContext::COLON() {
+  return getToken(crsParser::COLON, 0);
+}
+
+std::vector<tree::TerminalNode *> crsParser::Model_assign_valuesContext::EQUALS() {
+  return getTokens(crsParser::EQUALS);
+}
+
+tree::TerminalNode* crsParser::Model_assign_valuesContext::EQUALS(size_t i) {
+  return getToken(crsParser::EQUALS, i);
+}
+
+std::vector<crsParser::ValContext *> crsParser::Model_assign_valuesContext::val() {
+  return getRuleContexts<crsParser::ValContext>();
+}
+
+crsParser::ValContext* crsParser::Model_assign_valuesContext::val(size_t i) {
+  return getRuleContext<crsParser::ValContext>(i);
+}
+
+tree::TerminalNode* crsParser::Model_assign_valuesContext::COMMA() {
+  return getToken(crsParser::COMMA, 0);
+}
+
+crsParser::Model_modifierContext* crsParser::Model_assign_valuesContext::model_modifier() {
+  return getRuleContext<crsParser::Model_modifierContext>(0);
+}
+
+
+size_t crsParser::Model_assign_valuesContext::getRuleIndex() const {
+  return crsParser::RuleModel_assign_values;
+}
+
+void crsParser::Model_assign_valuesContext::enterRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->enterModel_assign_values(this);
+}
+
+void crsParser::Model_assign_valuesContext::exitRule(tree::ParseTreeListener *listener) {
+  auto parserListener = dynamic_cast<crsParserListener *>(listener);
+  if (parserListener != nullptr)
+    parserListener->exitModel_assign_values(this);
+}
+
+
+std::any crsParser::Model_assign_valuesContext::accept(tree::ParseTreeVisitor *visitor) {
+  if (auto parserVisitor = dynamic_cast<crsParserVisitor*>(visitor))
+    return parserVisitor->visitModel_assign_values(this);
+  else
+    return visitor->visitChildren(this);
+}
+
+crsParser::Model_assign_valuesContext* crsParser::model_assign_values() {
+  Model_assign_valuesContext *_localctx = _tracker.createInstance<Model_assign_valuesContext>(_ctx, getState());
+  enterRule(_localctx, 46, crsParser::RuleModel_assign_values);
+  size_t _la = 0;
+
+#if __cplusplus > 201703L
+  auto onExit = finally([=, this] {
+#else
+  auto onExit = finally([=] {
+#endif
+    exitRule();
+  });
+  try {
+    size_t alt;
+    enterOuterAlt(_localctx, 1);
+    setState(321);
+    match(crsParser::ID);
+    setState(322);
+    match(crsParser::COLON);
+    setState(323);
+    match(crsParser::ID);
+    setState(324);
+    match(crsParser::EQUALS);
+    setState(325);
+    val();
+    setState(331);
+    _errHandler->sync(this);
+    alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 28, _ctx);
+    while (alt != 2 && alt != atn::ATN::INVALID_ALT_NUMBER) {
+      if (alt == 1) {
+        setState(326);
+        match(crsParser::ID);
+        setState(327);
+        match(crsParser::EQUALS);
+        setState(328);
+        val(); 
+      }
+      setState(333);
+      _errHandler->sync(this);
+      alt = getInterpreter<atn::ParserATNSimulator>()->adaptivePredict(_input, 28, _ctx);
+    }
+    setState(336);
+    _errHandler->sync(this);
+
+    _la = _input->LA(1);
+    if (_la == crsParser::COMMA) {
+      setState(334);
+      match(crsParser::COMMA);
+      setState(335);
+      model_modifier();
+    }
+   
+  }
+  catch (RecognitionException &e) {
+    _errHandler->reportError(this, e);
+    _localctx->exception = std::current_exception();
+    _errHandler->recover(this, _localctx->exception);
+  }
+
+  return _localctx;
+}
+
 bool crsParser::sempred(RuleContext *context, size_t ruleIndex, size_t predicateIndex) {
   switch (ruleIndex) {
-    case 3: return exprSempred(antlrcpp::downCast<ExprContext *>(context), predicateIndex);
+    case 4: return exprSempred(antlrcpp::downCast<ExprContext *>(context), predicateIndex);
 
   default:
     break;
@@ -2665,7 +3298,7 @@ bool crsParser::sempred(RuleContext *context, size_t ruleIndex, size_t predicate
 
 bool crsParser::exprSempred(ExprContext *_localctx, size_t predicateIndex) {
   switch (predicateIndex) {
-    case 0: return precpred(_ctx, 4);
+    case 0: return precpred(_ctx, 5);
 
   default:
     break;

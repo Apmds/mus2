@@ -6,6 +6,13 @@ BEACON : 'beacon';
 SPOT : 'spot';
 WALL : 'wall';
 TARGET : 'target';
+MODEL : 'model';
+
+//important keywords
+END : 'end';
+VERTICAL : 'vertical';
+HORIZONTAL : 'horizontal';
+FLIP : 'flip';
 
 // argumentsOfInstances
 POSITION : 'position';
@@ -18,10 +25,10 @@ CORNERS : 'corners';
 //keywords for data types
 REAL : 'real';
 INT : 'int';
+POINT : 'point';
 
 // user defined names
 ID : [a-zA-Z_][a-zA-Z_0-9]*;
-
 
 // operators
 PLUS : '+';
@@ -36,6 +43,9 @@ LP : '(';
 RP : ')';
 COMMA : ',';
 SEMI_COLON : ';';
+RIGHT_SQB : '[';
+LEFT_SQB : ']';
+DOT:'.';
 
 // data types
 INT_NUM : [0-9]+;

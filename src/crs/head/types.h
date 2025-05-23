@@ -11,6 +11,4 @@ enum class types{
     TYPES_COUNT
 };
 
-
-
 #endif //CRS_TYPES_H

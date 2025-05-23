@@ -27,7 +27,15 @@ public:
     return visitChildren(ctx);
   }
 
+  virtual std::any visitPoint(crsParser::PointContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
   virtual std::any visitUnaryOpsExpr(crsParser::UnaryOpsExprContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitOBJ_ATRIBUTE(crsParser::OBJ_ATRIBUTEContext *ctx) override {
     return visitChildren(ctx);
   }
 
@@ -39,10 +47,6 @@ public:
     return visitChildren(ctx);
   }
 
-  virtual std::any visitParenExpr(crsParser::ParenExprContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
   virtual std::any visitRealExpr(crsParser::RealExprContext *ctx) override {
     return visitChildren(ctx);
   }
@@ -51,15 +55,15 @@ public:
     return visitChildren(ctx);
   }
 
-  virtual std::any visitCornerExpr(crsParser::CornerExprContext *ctx) override {
+  virtual std::any visitPointExprPoint(crsParser::PointExprPointContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitPointExprId(crsParser::PointExprIdContext *ctx) override {
     return visitChildren(ctx);
   }
 
   virtual std::any visitCornerArgs(crsParser::CornerArgsContext *ctx) override {
-    return visitChildren(ctx);
-  }
-
-  virtual std::any visitArgumentOfInstance(crsParser::ArgumentOfInstanceContext *ctx) override {
     return visitChildren(ctx);
   }
 
@@ -116,6 +120,26 @@ public:
   }
 
   virtual std::any visitIntDeclareAssign(crsParser::IntDeclareAssignContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitModel_declare(crsParser::Model_declareContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitModel_body(crsParser::Model_bodyContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitModel_modifier(crsParser::Model_modifierContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitVal(crsParser::ValContext *ctx) override {
+    return visitChildren(ctx);
+  }
+
+  virtual std::any visitModel_assign_values(crsParser::Model_assign_valuesContext *ctx) override {
     return visitChildren(ctx);
   }
 

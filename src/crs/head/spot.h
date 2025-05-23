@@ -7,7 +7,6 @@
 
 #include "point.h"
 #include "angle.h"
-#include <string>
 
 class spot {
 private:
