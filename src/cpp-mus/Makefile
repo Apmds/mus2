@@ -20,6 +20,8 @@ CXXFLAGS=-Wall -ggdb -pthread -std=gnu++17 \
   -I/usr/local/include/antlr4-runtime \
   -I$(CRS_DIR) -I$(CRS_BODY_DIR)
 LDFLAGS=-L. -lloader -lantlr4-runtime
+MAIN_LDFLAGS=-L. -lloader -lantlr4-runtime -lRobSock
+MAIN_CXXFLAGS=$(CXXFLAGS) -I.
 
 # Target padrão
 all: $(TARGET)
@@ -33,7 +35,7 @@ MAIN_OBJ=$(notdir $(MAIN:.cpp=.o))
 
 # Regra principal: compilar main e linkar com a lib
 $(TARGET): $(MAIN_OBJ) $(LIB_TARGET)
-	$(CXX) $(CXXFLAGS) $(MAIN_OBJ) -o $@ $(LDFLAGS)
+	$(CXX) $(MAIN_CXXFLAGS) $(MAIN_OBJ) -o $@ $(MAIN_LDFLAGS)
 
 # Compilar .cpp em .o
 %.o: %.cpp
