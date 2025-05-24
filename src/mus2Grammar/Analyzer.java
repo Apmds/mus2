@@ -154,7 +154,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       Type varType = symbolTable.getSymbol(id).type(); // Tipo da variável
 
       if (!valType.subtype(varType)) {
-         ErrorHandling.printError(ctx, "Type " + valType.name() + " is incompatible with " + varType.name() + "!");
+         ErrorHandling.printError(ctx, String.format("Cannot assign value of type \"%s\" to variable with type \"%s\"!", valType.name(), varType.name()));
          return false;
       }
 
@@ -197,7 +197,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       Type varType = symbolTable.getSymbol(id).type(); // Tipo da variável
 
       if (!valType.subtype(varType)) {
-         ErrorHandling.printError(ctx, "Type " + valType.name() + " is incompatible with " + varType.name() + "!");
+         ErrorHandling.printError(ctx, String.format("Cannot assign value of type \"%s\" to variable with type \"%s\"!", valType.name(), varType.name()));
          return false;
       }
 
@@ -337,6 +337,12 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
    @Override public Boolean visitInputDef(mus2Parser.InputDefContext ctx) {
+      // Verificar se input está a ser definido no agent
+      if (currentCreatedBehavior.name().equals("agent")) {
+         ErrorHandling.printError(ctx, "Inputs cannot be defined in the \"agent\" behavior!");
+         return false;
+      }
+
       // Verificar se input já existe na tabela de simbolos (verifica tmb se já foi definido antes como input)
       String name = ctx.NAME().getText();
       if (symbolTable.containsIdHere(name)) {
