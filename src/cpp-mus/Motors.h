@@ -31,7 +31,7 @@ public:
     /*
     Drives the motors with the current speeds
     */
-    void driveMotors();
+    void driveMotors(double Lspeed, double Rspeed);
     
     /*
     Calculates the speed of the motors and rotates the robot

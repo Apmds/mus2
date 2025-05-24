@@ -3,8 +3,18 @@
 
 #include <string>
 
-// Reads a line of input from the user after displaying a prompt.
-// Returns the input as a std::string.
-std::string read(const std::string& prompt);
+class MusUtils {
+public:
+    // Reads a string from input after printing a prompt
+    static std::string read(const std::string& prompt);
+
+    // Waits for the start button and updates sensors
+    static void readSensors();
+
+    // Waits for n cycles, updating sensors each cycle
+    static void wait(unsigned int n);
+};
 
 #endif // MUSUTILS_H
+
+

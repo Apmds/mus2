@@ -34,8 +34,10 @@ void Motors::setRightSpeed(double speed)
     current_right_speed = speed;
 }
 
-void Motors::driveMotors()
+void Motors::driveMotors(double Lspeed, double Rspeed)
 {
+    setLeftSpeed(Lspeed);
+    setRightSpeed(Rspeed);
     DriveMotors(current_left_speed, current_right_speed);
 }
 
