@@ -110,7 +110,7 @@ printFrag(elem) ::= <<
 
 printScene(name) ::= <<
 <if (name)>// print the scene
-<name>.toString();<endif>
+std::cout \<\< <name>.toString();<endif>
 >>
 
 text(elem) ::= <<

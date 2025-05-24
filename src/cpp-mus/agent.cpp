@@ -28,7 +28,8 @@ int main(int argc, char *argv[])
     scene theScene = SceneLoader::load(fname);
 
     std::cout << "The scene:\n";
-    std::cout << theScene;
+    // print the scene
+    std::cout << theScene.toString();
 
     /* signal end of run */
     Finish();

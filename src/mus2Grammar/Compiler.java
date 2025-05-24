@@ -3,9 +3,11 @@ import org.antlr.v4.runtime.tree.TerminalNode;
 import org.stringtemplate.v4.*;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 @SuppressWarnings("CheckReturnValue")
 public class Compiler extends mus2ParserBaseVisitor<ST> {
+   HashMap<String,String> typeAndVar = new HashMap<>();
 
   @Override public ST visitMain(mus2Parser.MainContext ctx) {
       stg = new STGroupFile("../templates/agent.stg");
@@ -92,24 +94,31 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
       return res;
    }
 
-   @Override public ST visitVarDec(mus2Parser.VarDecContext ctx) {
-      ST res = stg.getInstanceOf("varDec");
-      if (ctx.EQUALS() != null) {
-          res.add("type", (ctx.VAR() != null) ? "\b" : ctx.CONST().getText());
-          res.add("dtype",visit(ctx.dataType()));
-          res.add("name", ctx.NAME().getText());
-          res.add("content", (ctx.valGet() != null) ?
-                                            visit(ctx.valGet()) : visit(ctx.cast()));
-      }
-      else {
-          res.add("type", (ctx.VAR() != null) ? "\b" : ctx.CONST().getText());
-          res.add("dtype",visit(ctx.dataType()));
-          res.add("name", ctx.NAME().getText());
-      }
-      return res;
-   }
+    @Override public ST visitVarDec(mus2Parser.VarDecContext ctx) {
+        ST res = stg.getInstanceOf("varDec");
 
-   @Override public ST visitVarAgn(mus2Parser.VarAgnContext ctx) {
+        String varName = ctx.NAME().getText();
+        String dtype = visit(ctx.dataType()).render(); // Get the type as string
+
+        typeAndVar.put(varName, dtype);
+
+        if (ctx.EQUALS() != null) {
+            res.add("type", (ctx.VAR() != null) ? "\b" : ctx.CONST().getText());
+            res.add("dtype", dtype);
+            res.add("name", varName);
+            res.add("content", (ctx.valGet() != null) ?
+                    visit(ctx.valGet()) : visit(ctx.cast()));
+        } else {
+            res.add("type", (ctx.VAR() != null) ? "\b" : ctx.CONST().getText());
+            res.add("dtype", dtype);
+            res.add("name", varName);
+        }
+
+        return res;
+    }
+
+
+    @Override public ST visitVarAgn(mus2Parser.VarAgnContext ctx) {
       ST res = stg.getInstanceOf("varAgn");
       res.add("name", ctx.NAME().getText());
       res.add("content", visit((ctx.valGet() != null) ? ctx.valGet() : ctx.cast()));
@@ -343,12 +352,28 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitPrintCall(mus2Parser.PrintCallContext ctx) {
-      ST res = stg.getInstanceOf("printCall");
-      for (mus2Parser.ValGetContext val : ctx.valGet()) {
-          res.add("content", visit(val));
-      }
+       if (ctx.valGet().size() == 1) {
+           ST value = visit(ctx.valGet(0));
 
-      return res;
+           String varName = ctx.valGet(0).getText(); // assumes valGet is a variable name
+           if (typeAndVar.containsKey(varName) && typeAndVar.get(varName).equalsIgnoreCase("scene")) {
+               ST res = stg.getInstanceOf("printScene");
+               res.add("name", varName);
+               return res;
+           }
+
+           // fallback to printCall
+           ST res = stg.getInstanceOf("printCall");
+           res.add("content", value);
+           return res;
+       }
+
+       // If more than one valGet, use default printCall with printFrag
+       ST res = stg.getInstanceOf("printCall");
+       for (mus2Parser.ValGetContext val : ctx.valGet()) {
+           res.add("content", visit(val));
+       }
+       return res;
    }
 
    @Override public ST visitCast(mus2Parser.CastContext ctx) {
