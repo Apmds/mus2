@@ -31,12 +31,14 @@ public:
     /*
     Drives the motors with the current speeds
     */
+    void driveMotors();
     void driveMotors(double Lspeed, double Rspeed);
     
     /*
     Calculates the speed of the motors and rotates the robot
     :param angle_rad: angle in radians
     */
+    void rotateFromRad(double angle_rad, unsigned int side);
     void rotateFromRad(double angle_rad);
     
     /*
@@ -44,6 +46,7 @@ public:
     Positive values for clockwise rotation
     :param angular_speed: angular speed in radians per second
     */
+    void rotateFromRadPerSec(double angular_speed, unsigned int side);
     void rotateFromRadPerSec(double angular_speed);
     
     /*
