@@ -1,6 +1,8 @@
 #ifndef MOTORS_H
 #define MOTORS_H
 
+#include "../crs/head/angle.h"
+
 class Motors
 {
 private:
@@ -40,6 +42,8 @@ public:
     */
     void rotateFromRad(double angle_rad, unsigned int side);
     void rotateFromRad(double angle_rad);
+    void rotateFromRad(angle a);
+    void rotateFromRad(angle a, unsigned int side);
     
     /*
     Rotates the robot at a given angular speed
@@ -48,6 +52,8 @@ public:
     */
     void rotateFromRadPerSec(double angular_speed, unsigned int side);
     void rotateFromRadPerSec(double angular_speed);
+    void rotateFromRadPerSec(angle a);
+    void rotateFromRadPerSec(angle a, unsigned int side);
     
     /*
     Rotates the robot while moving forward/backward

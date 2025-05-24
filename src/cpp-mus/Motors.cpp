@@ -81,3 +81,17 @@ void Motors::twistRight(double angular_speed){
     // 0 linear speed so that is no forward/backward movement
     this->twist(0.0, -angular_speed);
 }
+
+void Motors::rotateFromRadPerSec(angle a){
+    rotateFromRadPerSec(a.getValue());
+}
+void Motors::rotateFromRadPerSec(angle a, unsigned int side){
+    rotateFromRadPerSec(a.getValue(),side);
+}
+
+void Motors::rotateFromRad(angle a){
+    rotateFromRad(a.getValue());
+}
+void Motors::rotateFromRad(angle a, unsigned int side){
+    rotateFromRad(a.getValue(),side);
+}
