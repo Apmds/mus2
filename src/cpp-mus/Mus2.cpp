@@ -1,6 +1,5 @@
 #include "Mus2.h"
 #include "RobSock.h"
-#include "../src/crs/head/all.h"
 #include "Motors.h"
 
 class Mus2 {

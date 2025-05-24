@@ -4,7 +4,6 @@
 // Dependencies for simulation
 #include "Mus2.h"
 #include "RobSock.h"
-#include "../src/crs/head/all.h"
 
 std::string MusUtils::read(const std::string& prompt) {
     std::string input;
