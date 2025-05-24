@@ -9,7 +9,7 @@ std::pair<float, float> point::getPosition() const{
 }
 
 std::string point::toString() const {
-    return std::to_string(position.first) + "-" + std::to_string(position.second);
+    return std::to_string(position.first) + "," + std::to_string(position.second);
 }
 
 point point::operator+(const point& other) const {

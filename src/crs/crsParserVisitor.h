@@ -25,23 +25,25 @@ public:
 
     virtual std::any visitCommand(crsParser::CommandContext *context) = 0;
 
+    virtual std::any visitPoint(crsParser::PointContext *context) = 0;
+
     virtual std::any visitUnaryOpsExpr(crsParser::UnaryOpsExprContext *context) = 0;
+
+    virtual std::any visitOBJ_ATRIBUTE(crsParser::OBJ_ATRIBUTEContext *context) = 0;
 
     virtual std::any visitVariableExpr(crsParser::VariableExprContext *context) = 0;
 
     virtual std::any visitIntExpr(crsParser::IntExprContext *context) = 0;
 
-    virtual std::any visitParenExpr(crsParser::ParenExprContext *context) = 0;
-
     virtual std::any visitRealExpr(crsParser::RealExprContext *context) = 0;
 
     virtual std::any visitAddSubExpr(crsParser::AddSubExprContext *context) = 0;
 
-    virtual std::any visitCornerExpr(crsParser::CornerExprContext *context) = 0;
+    virtual std::any visitPointExprPoint(crsParser::PointExprPointContext *context) = 0;
+
+    virtual std::any visitPointExprId(crsParser::PointExprIdContext *context) = 0;
 
     virtual std::any visitCornerArgs(crsParser::CornerArgsContext *context) = 0;
-
-    virtual std::any visitArgumentOfInstance(crsParser::ArgumentOfInstanceContext *context) = 0;
 
     virtual std::any visitInstance(crsParser::InstanceContext *context) = 0;
 
@@ -70,6 +72,16 @@ public:
     virtual std::any visitRealDeclareAssign(crsParser::RealDeclareAssignContext *context) = 0;
 
     virtual std::any visitIntDeclareAssign(crsParser::IntDeclareAssignContext *context) = 0;
+
+    virtual std::any visitModel_declare(crsParser::Model_declareContext *context) = 0;
+
+    virtual std::any visitModel_body(crsParser::Model_bodyContext *context) = 0;
+
+    virtual std::any visitModel_modifier(crsParser::Model_modifierContext *context) = 0;
+
+    virtual std::any visitVal(crsParser::ValContext *context) = 0;
+
+    virtual std::any visitModel_assign_values(crsParser::Model_assign_valuesContext *context) = 0;
 
 
 };

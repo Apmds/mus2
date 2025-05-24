@@ -25,8 +25,14 @@ public:
   virtual void enterCommand(crsParser::CommandContext * /*ctx*/) override { }
   virtual void exitCommand(crsParser::CommandContext * /*ctx*/) override { }
 
+  virtual void enterPoint(crsParser::PointContext * /*ctx*/) override { }
+  virtual void exitPoint(crsParser::PointContext * /*ctx*/) override { }
+
   virtual void enterUnaryOpsExpr(crsParser::UnaryOpsExprContext * /*ctx*/) override { }
   virtual void exitUnaryOpsExpr(crsParser::UnaryOpsExprContext * /*ctx*/) override { }
+
+  virtual void enterOBJ_ATRIBUTE(crsParser::OBJ_ATRIBUTEContext * /*ctx*/) override { }
+  virtual void exitOBJ_ATRIBUTE(crsParser::OBJ_ATRIBUTEContext * /*ctx*/) override { }
 
   virtual void enterVariableExpr(crsParser::VariableExprContext * /*ctx*/) override { }
   virtual void exitVariableExpr(crsParser::VariableExprContext * /*ctx*/) override { }
@@ -34,23 +40,20 @@ public:
   virtual void enterIntExpr(crsParser::IntExprContext * /*ctx*/) override { }
   virtual void exitIntExpr(crsParser::IntExprContext * /*ctx*/) override { }
 
-  virtual void enterParenExpr(crsParser::ParenExprContext * /*ctx*/) override { }
-  virtual void exitParenExpr(crsParser::ParenExprContext * /*ctx*/) override { }
-
   virtual void enterRealExpr(crsParser::RealExprContext * /*ctx*/) override { }
   virtual void exitRealExpr(crsParser::RealExprContext * /*ctx*/) override { }
 
   virtual void enterAddSubExpr(crsParser::AddSubExprContext * /*ctx*/) override { }
   virtual void exitAddSubExpr(crsParser::AddSubExprContext * /*ctx*/) override { }
 
-  virtual void enterCornerExpr(crsParser::CornerExprContext * /*ctx*/) override { }
-  virtual void exitCornerExpr(crsParser::CornerExprContext * /*ctx*/) override { }
+  virtual void enterPointExprPoint(crsParser::PointExprPointContext * /*ctx*/) override { }
+  virtual void exitPointExprPoint(crsParser::PointExprPointContext * /*ctx*/) override { }
+
+  virtual void enterPointExprId(crsParser::PointExprIdContext * /*ctx*/) override { }
+  virtual void exitPointExprId(crsParser::PointExprIdContext * /*ctx*/) override { }
 
   virtual void enterCornerArgs(crsParser::CornerArgsContext * /*ctx*/) override { }
   virtual void exitCornerArgs(crsParser::CornerArgsContext * /*ctx*/) override { }
-
-  virtual void enterArgumentOfInstance(crsParser::ArgumentOfInstanceContext * /*ctx*/) override { }
-  virtual void exitArgumentOfInstance(crsParser::ArgumentOfInstanceContext * /*ctx*/) override { }
 
   virtual void enterInstance(crsParser::InstanceContext * /*ctx*/) override { }
   virtual void exitInstance(crsParser::InstanceContext * /*ctx*/) override { }
@@ -93,6 +96,21 @@ public:
 
   virtual void enterIntDeclareAssign(crsParser::IntDeclareAssignContext * /*ctx*/) override { }
   virtual void exitIntDeclareAssign(crsParser::IntDeclareAssignContext * /*ctx*/) override { }
+
+  virtual void enterModel_declare(crsParser::Model_declareContext * /*ctx*/) override { }
+  virtual void exitModel_declare(crsParser::Model_declareContext * /*ctx*/) override { }
+
+  virtual void enterModel_body(crsParser::Model_bodyContext * /*ctx*/) override { }
+  virtual void exitModel_body(crsParser::Model_bodyContext * /*ctx*/) override { }
+
+  virtual void enterModel_modifier(crsParser::Model_modifierContext * /*ctx*/) override { }
+  virtual void exitModel_modifier(crsParser::Model_modifierContext * /*ctx*/) override { }
+
+  virtual void enterVal(crsParser::ValContext * /*ctx*/) override { }
+  virtual void exitVal(crsParser::ValContext * /*ctx*/) override { }
+
+  virtual void enterModel_assign_values(crsParser::Model_assign_valuesContext * /*ctx*/) override { }
+  virtual void exitModel_assign_values(crsParser::Model_assign_valuesContext * /*ctx*/) override { }
 
 
   virtual void enterEveryRule(antlr4::ParserRuleContext * /*ctx*/) override { }

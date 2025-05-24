@@ -6,7 +6,6 @@
 #define CRS_TARGET_H
 
 # include "point.h"
-#include <string>
 
 class target {
 private:

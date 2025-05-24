@@ -23,8 +23,14 @@ public:
   virtual void enterCommand(crsParser::CommandContext *ctx) = 0;
   virtual void exitCommand(crsParser::CommandContext *ctx) = 0;
 
+  virtual void enterPoint(crsParser::PointContext *ctx) = 0;
+  virtual void exitPoint(crsParser::PointContext *ctx) = 0;
+
   virtual void enterUnaryOpsExpr(crsParser::UnaryOpsExprContext *ctx) = 0;
   virtual void exitUnaryOpsExpr(crsParser::UnaryOpsExprContext *ctx) = 0;
+
+  virtual void enterOBJ_ATRIBUTE(crsParser::OBJ_ATRIBUTEContext *ctx) = 0;
+  virtual void exitOBJ_ATRIBUTE(crsParser::OBJ_ATRIBUTEContext *ctx) = 0;
 
   virtual void enterVariableExpr(crsParser::VariableExprContext *ctx) = 0;
   virtual void exitVariableExpr(crsParser::VariableExprContext *ctx) = 0;
@@ -32,23 +38,20 @@ public:
   virtual void enterIntExpr(crsParser::IntExprContext *ctx) = 0;
   virtual void exitIntExpr(crsParser::IntExprContext *ctx) = 0;
 
-  virtual void enterParenExpr(crsParser::ParenExprContext *ctx) = 0;
-  virtual void exitParenExpr(crsParser::ParenExprContext *ctx) = 0;
-
   virtual void enterRealExpr(crsParser::RealExprContext *ctx) = 0;
   virtual void exitRealExpr(crsParser::RealExprContext *ctx) = 0;
 
   virtual void enterAddSubExpr(crsParser::AddSubExprContext *ctx) = 0;
   virtual void exitAddSubExpr(crsParser::AddSubExprContext *ctx) = 0;
 
-  virtual void enterCornerExpr(crsParser::CornerExprContext *ctx) = 0;
-  virtual void exitCornerExpr(crsParser::CornerExprContext *ctx) = 0;
+  virtual void enterPointExprPoint(crsParser::PointExprPointContext *ctx) = 0;
+  virtual void exitPointExprPoint(crsParser::PointExprPointContext *ctx) = 0;
+
+  virtual void enterPointExprId(crsParser::PointExprIdContext *ctx) = 0;
+  virtual void exitPointExprId(crsParser::PointExprIdContext *ctx) = 0;
 
   virtual void enterCornerArgs(crsParser::CornerArgsContext *ctx) = 0;
   virtual void exitCornerArgs(crsParser::CornerArgsContext *ctx) = 0;
-
-  virtual void enterArgumentOfInstance(crsParser::ArgumentOfInstanceContext *ctx) = 0;
-  virtual void exitArgumentOfInstance(crsParser::ArgumentOfInstanceContext *ctx) = 0;
 
   virtual void enterInstance(crsParser::InstanceContext *ctx) = 0;
   virtual void exitInstance(crsParser::InstanceContext *ctx) = 0;
@@ -91,6 +94,21 @@ public:
 
   virtual void enterIntDeclareAssign(crsParser::IntDeclareAssignContext *ctx) = 0;
   virtual void exitIntDeclareAssign(crsParser::IntDeclareAssignContext *ctx) = 0;
+
+  virtual void enterModel_declare(crsParser::Model_declareContext *ctx) = 0;
+  virtual void exitModel_declare(crsParser::Model_declareContext *ctx) = 0;
+
+  virtual void enterModel_body(crsParser::Model_bodyContext *ctx) = 0;
+  virtual void exitModel_body(crsParser::Model_bodyContext *ctx) = 0;
+
+  virtual void enterModel_modifier(crsParser::Model_modifierContext *ctx) = 0;
+  virtual void exitModel_modifier(crsParser::Model_modifierContext *ctx) = 0;
+
+  virtual void enterVal(crsParser::ValContext *ctx) = 0;
+  virtual void exitVal(crsParser::ValContext *ctx) = 0;
+
+  virtual void enterModel_assign_values(crsParser::Model_assign_valuesContext *ctx) = 0;
+  virtual void exitModel_assign_values(crsParser::Model_assign_valuesContext *ctx) = 0;
 
 
 };

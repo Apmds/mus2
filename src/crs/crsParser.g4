@@ -7,41 +7,42 @@ options {
 program : line* EOF;
 
 line :
-    (command)+ NW? // one or more commands separed by ";"
+    (command | model_declare)+ SEMI_COLON// one or more commands separed by ";"
     | NW
 ;
 
 command:
-        (   expr |
+        (
             instance|
             assignment |
             declaration |
             declare_assign |
+            model_assign_values
         )
-         SEMI_COLON
     ;
 
+point:
+    op=(INCREMENT|DECREMENT)? LP expr COMMA expr RP
+;
 expr:
-        LP expr COMMA expr RP                 #ParenExpr
-    |   op=(DECREMENT | INCREMENT) expr       #UnaryOpsExpr
+    op=(DECREMENT | INCREMENT) expr           #UnaryOpsExpr
     |   expr op=(PLUS | MINUS) expr           #AddSubExpr
     |   sig=('+'|'-')? INT_NUM                #IntExpr
     |   sig=('+'|'-')? REAL_NUM               #RealExpr
     |   ID                                    #VariableExpr
+    | ID DOT ID                               #OBJ_ATRIBUTE
     ;
 
-cornerExpr:
-       op=(INCREMENT|DECREMENT)? LP expr COMMA expr RP
-       ;
+pointExpr:
+        point                                 #PointExprPoint
+    |   ID                                    #PointExprId
+    ;
 
 cornerArgs:
-    cornerExpr (MINUS cornerExpr)*
+    pointExpr (MINUS pointExpr)*
     ;
 
-
-
 // instancies
-argumentOfInstance : POSITION |HEIGHT | RADIUS | HEADING | DEGREES | CORNERS ;
 instance :
         instanceBeacon
     |   instanceWall
@@ -51,8 +52,8 @@ instance :
 
 // BEACON
 argumentOfBeacon:
-        POSITION EQUALS expr COMMA HEIGHT EQUALS expr
-    |   HEIGHT EQUALS expr COMMA POSITION EQUALS expr
+        POSITION EQUALS pointExpr COMMA HEIGHT EQUALS expr
+    |   HEIGHT EQUALS expr COMMA POSITION EQUALS pointExpr
     ;
 
 instanceBeacon:
@@ -61,8 +62,8 @@ instanceBeacon:
 
 // SPOT
 argumentOfSpot:
-        POSITION EQUALS expr COMMA HEADING EQUALS expr DEGREES
-    |   HEADING EQUALS expr DEGREES COMMA POSITION EQUALS expr
+        POSITION EQUALS pointExpr COMMA HEADING EQUALS expr DEGREES
+    |   HEADING EQUALS expr DEGREES COMMA POSITION EQUALS pointExpr
     ;
 
 instanceSpot:
@@ -71,8 +72,8 @@ instanceSpot:
 
 // TARGET
 argumentOfTarget:
-        POSITION EQUALS expr COMMA RADIUS EQUALS expr
-    |   RADIUS EQUALS expr DEGREES COMMA POSITION EQUALS expr
+        POSITION EQUALS pointExpr COMMA RADIUS EQUALS expr
+    |   RADIUS EQUALS expr DEGREES COMMA POSITION EQUALS pointExpr
     ;
 
 instanceTarget:
@@ -90,7 +91,6 @@ instanceWall:
     WALL COLON argumentOfWall
     ;
 
-
 // assignemt
 assignment :
     ID EQUALS expr (COMMA ID EQUALS expr)*
@@ -105,3 +105,22 @@ declare_assign:
         REAL COLON ID EQUALS expr (COMMA ID EQUALS expr)* #RealDeclareAssign
     |   INT COLON ID EQUALS expr (COMMA ID EQUALS expr)*  #IntDeclareAssign
     ;
+
+//desejado a partir de agora
+model_declare :
+    MODEL ID RIGHT_SQB dataType=(INT | REAL | POINT) COLON ID (COMMA dataType=(INT | REAL | POINT) COLON ID)* LEFT_SQB COLON
+    model_body END;
+
+model_body :
+   (instance SEMI_COLON)*;
+
+model_modifier:
+    (VERTICAL | HORIZONTAL) FLIP ( COMMA (VERTICAL | HORIZONTAL) FLIP )*;
+
+val:
+    expr |
+    pointExpr
+    ;
+
+model_assign_values :
+    ID COLON ID EQUALS val (ID EQUALS val)* (COMMA model_modifier)?;

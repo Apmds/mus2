@@ -12,11 +12,13 @@
 class  crsLexer : public antlr4::Lexer {
 public:
   enum {
-    BEACON = 1, SPOT = 2, WALL = 3, TARGET = 4, POSITION = 5, HEIGHT = 6, 
-    RADIUS = 7, HEADING = 8, DEGREES = 9, CORNERS = 10, REAL = 11, INT = 12, 
-    ID = 13, PLUS = 14, MINUS = 15, INCREMENT = 16, DECREMENT = 17, COLON = 18, 
-    EQUALS = 19, LP = 20, RP = 21, COMMA = 22, SEMI_COLON = 23, INT_NUM = 24, 
-    REAL_NUM = 25, LINE_COMMENT = 26, NW = 27, WS = 28, ERROR = 29
+    BEACON = 1, SPOT = 2, WALL = 3, TARGET = 4, MODEL = 5, END = 6, VERTICAL = 7, 
+    HORIZONTAL = 8, FLIP = 9, POSITION = 10, HEIGHT = 11, RADIUS = 12, HEADING = 13, 
+    DEGREES = 14, CORNERS = 15, REAL = 16, INT = 17, POINT = 18, ID = 19, 
+    PLUS = 20, MINUS = 21, INCREMENT = 22, DECREMENT = 23, COLON = 24, EQUALS = 25, 
+    LP = 26, RP = 27, COMMA = 28, SEMI_COLON = 29, RIGHT_SQB = 30, LEFT_SQB = 31, 
+    DOT = 32, INT_NUM = 33, REAL_NUM = 34, LINE_COMMENT = 35, NW = 36, WS = 37, 
+    ERROR = 38
   };
 
   explicit crsLexer(antlr4::CharStream *input);
