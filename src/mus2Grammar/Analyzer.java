@@ -1,4 +1,3 @@
-import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.ParseTreeProperty;
 
 import error.ErrorHandling;
@@ -28,8 +27,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
       boolean res = true;
       for (mus2Parser.CommandContext command : ctx.command()) {
-         Boolean result = visit(command);
-         if (result == null) result = false;
+         boolean result = visit(command);
          res = res && result;
       }
       return res;
@@ -73,8 +71,8 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       
       boolean res = true;
       for (mus2Parser.BodyLineContext bodyLine : ctx.bodyLine()) {   // Visitar todas as linhas
-         Boolean result = visit(bodyLine);
-         if (result == null) result = false;
+         boolean result = visit(bodyLine);
+
          res = res && result;
       }
 
@@ -89,10 +87,9 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       
       boolean res = true;
       
-      for (ParseTree child : ctx.children) {   // Visitar todas as linhas
-         Boolean result = visit(child);
-         if (result == null) result = false;
-
+      for (mus2Parser.BodyLineContext bodyLine : ctx.bodyLine()) {   // Visitar todas as linhas
+         Boolean result = visit(bodyLine);
+         
          res = res && result;
       }
 
@@ -237,13 +234,15 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
    @Override public Boolean visitWithCall(mus2Parser.WithCallContext ctx) {
+      boolean res = true;
+
       for (InputSymbol<?> symbol : currentCalledBehavior.inputs()) {
          symbol.setValueDefined(false);
       }
 
       if (ctx.argument().size() != currentCalledBehavior.inputs().size()) {
-         ErrorHandling.printError(ctx, String.format("%s arguments were given, when %s were expected!", ctx.argument().size(), currentCalledBehavior.inputs().size()));
-         return false;
+         ErrorHandling.printError(ctx, String.format("In \"%s\" call: %s arguments were given, when %s were expected!", currentCalledBehavior.name(), ctx.argument().size(), currentCalledBehavior.inputs().size()));
+         res = false;
       }
 
       for (mus2Parser.ArgumentContext argumentContext : ctx.argument()) {
@@ -256,27 +255,31 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
             // Se o símbolo é um dos sĩmbolos do comportamento, verificar se é a primeira vez que foi definido
             if (sym.name().equals(symbol.name())) {
                if (sym.valueDefined()) {
-                  ErrorHandling.printError(ctx, "\"" + symbol.name() + "\" was already defined!");
-                  return false;
+                  ErrorHandling.printError(ctx, String.format("In \"%s\" call: \"%s\" was already defined!", currentCalledBehavior.name(), symbol.name()));
+                  res = false;
                } else if (!symbol.type().subtype(sym.type())) {
-                  ErrorHandling.printError(ctx, "\"" + symbol.type().name() + "\" and \"" + sym.type().name() + "\" are incompatible!");
-                  return false;
+                  ErrorHandling.printError(ctx, String.format("In \"%s\" call: \"%s\" and \"%s\" are incompatible!", currentCalledBehavior.name(), symbol.type().name(), sym.type().name()));
+                  res = false;
                } else {
                   sym.setValueDefined(true);
                   inputDefinedCorrectly = true;
                }
             }
          }
+         if (!inputDefinedCorrectly) {
+            ErrorHandling.printError(ctx, String.format("In \"%s\" call: input \"%s\" does not exist for this behavior!", currentCalledBehavior.name(), symbol.name()));
+            res = false;
+         }
       }
 
       for (InputSymbol<?> symbol : currentCalledBehavior.inputs()) {
          if (!symbol.valueDefined()) {
-            ErrorHandling.printError(ctx, "input not defined!");
-            return false;
+            ErrorHandling.printError(ctx, String.format("In \"%s\" call: input \"%s\" was not defined!", currentCalledBehavior.name(), symbol.name()));
+            res = false;
          }
       }
       
-      return true;
+      return res;
    }
 
    @Override public Boolean visitTwistCall(mus2Parser.TwistCallContext ctx) {
