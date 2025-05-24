@@ -3,6 +3,8 @@ typeValue ::= [
    "angle":"angle",
    "real":"double",
    "boolean":"boolean",
+   "string":"string",
+   "scene":"scene",
    default:"null"
 ]
 
@@ -12,10 +14,11 @@ module(behbody,abody) ::= <<
  * Generated agent from mus2
  */
 
-#include "mus2.h"
+#include "Mus2.h"
 #include "RobSock.h"
 #include "Motors.h"
 #include "SceneLoader.h"
+#include "musUtils.h"
 
 #include \<stdio.h>
 #include \<stdint.h>
@@ -33,9 +36,6 @@ commands(command) ::= <<
 <if(command)><command; separator="\n"><endif>
 >>
 
-behSet(behbody) ::=<<
-<if(behbody)><behbody; separator="\n"><endif>
->>
 abody(commands) ::= <<
 int main(int argc, char *argv[])
 {
@@ -49,6 +49,9 @@ int main(int argc, char *argv[])
 }
 >>
 
+behSet(behbody) ::=<<
+<if(behbody)><behbody; separator="\n"><endif>
+>>
 
 behavior(name,behbody) ::= <<
 void <name><behbody>
@@ -56,12 +59,14 @@ void <name><behbody>
 behbody(command, varArg) ::= <<
 (<if (varArg)><varArg; separator=", "><endif>)
 {
+   Motors motors;
+
    <commands(command)>
 }
 >>
 
-behRun(behavior) ::= <<
-<if (behavior)><behavior><endif>();
+behRun(behavior,args) ::= <<
+<if (behavior)><behavior><endif>(<args; separator=", ">);
 >>
 
 
@@ -87,12 +92,8 @@ expression(op1, op, op2) ::= <<
 <op1> <op> <op2>
 >>
 
-readVar(name, type, text) ::= <<
-<if (text)>
-<type><name>;
-printCall(text)
-cin \>\> <name>;
-<endif>
+readVar(text) ::= <<
+<if (text)>read(<text>)<endif>
 >>
 
 //PRINT STATEMENTS---------------------------------------------
@@ -118,6 +119,10 @@ compassSense() ::= <<
 GetCompassSensor()
 >>
 
+beaconSense(id) ::= <<
+GetBeaconSensor(<id>)
+>>
+
 wait(duration) ::= <<
 wait(<duration>);
 >>
@@ -133,7 +138,7 @@ wait(1);
 >>
 
 load(name) ::=<<
-SceneLoader.load(<name>);
+SceneLoader::load(<name>)
 >>
 
 speed(speed) ::=<<
@@ -151,4 +156,8 @@ if (InitRobot(name, 0, host) == -1)
    exit(1);
 }
 wait(1);
+>>
+
+cast(dtype, content) ::= <<
+(<typeValue.(dtype)>)(<content>)
 >>

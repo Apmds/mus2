@@ -195,9 +195,9 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitBeaconCall(mus2Parser.BeaconCallContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+      ST res = stg.getInstanceOf("beaconSense");
+      res.add("id",ctx.INTEGERV().getText());
+      return res;
    }
 
    @Override public ST visitMusValue(mus2Parser.MusValueContext ctx) {
@@ -252,15 +252,12 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitStringType(mus2Parser.StringTypeContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
+       return new ST(ctx.STRING().getText());
       //return res;
    }
 
    @Override public ST visitSceneType(mus2Parser.SceneTypeContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+       return new ST(ctx.SCENE().getText());
    }
 
    @Override public ST visitArgumentValue(mus2Parser.ArgumentValueContext ctx) {
@@ -308,21 +305,35 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitLoadCall(mus2Parser.LoadCallContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
+       ST res = stg.getInstanceOf("load");
+       String name = ctx.NAME().getText();
+       res.add("name",name);
+       return res;
       //return res;
    }
 
    @Override public ST visitReadCall(mus2Parser.ReadCallContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
+      ST res = stg.getInstanceOf("readVar");
+      String text = ctx.TEXT().getText();
+       res.add("text",text);
+      return res;
       //return res;
    }
 
    @Override public ST visitRunCall(mus2Parser.RunCallContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+      ST res = stg.getInstanceOf("behRun");
+      res.add("behavior", ctx.NAME().getText());
+
+      mus2Parser.WithCallContext withCtx = ctx.withCall();
+      if (withCtx!=null){
+        List<ST> args = new ArrayList<>();
+        for (mus2Parser.ArgumentContext argCtx : withCtx.argument()){
+            ST arg = visit(argCtx);
+            args.add(arg);
+        }
+        res.add("args",args);
+      }
+      return res;
    }
 
    @Override public ST visitArgument(mus2Parser.ArgumentContext ctx) {
@@ -341,9 +352,12 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitCast(mus2Parser.CastContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+       String dtype = ctx.dataType().getText();
+       ST value = visit(ctx.valGet());
+       ST res = stg.getInstanceOf("cast");
+       res.add("dtype", dtype.toLowerCase()); // Ensure it matches "typeValue" keys
+       res.add("content", value);
+       return res;
    }
 
    protected STGroup stg = null;
