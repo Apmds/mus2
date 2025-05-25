@@ -24,10 +24,10 @@ behaviorBlock:
 
 // block body
 agentBody:
-	( bodyLine? SEMICOLON )*
+	( bodyLine? SEMICOLON | whileCall | ifCall | foreachCall )*
 ;
 behaviorBody:
-    ( bodyLine? SEMICOLON )*
+	( bodyLine? SEMICOLON | whileCall | ifCall | foreachCall )*
     ;
 bodyLine:
 	   connectCall
@@ -36,12 +36,12 @@ bodyLine:
     |  waitCall
     |  rotateCall
     |  turnCall
-    |  twistCall
     |  varDec
     |  varAgn
     |  stopCall
     |  runCall
     |  inputDef
+    |  aliasDef
     ;
 
 // min1
@@ -49,25 +49,26 @@ connectCall:
 	CONNECT withCall
 	;
 varDec: // variable declaration
-    (VAR | CONST) dataType NAME EQUALS (valGet | cast)
+    (VAR | CONST) dataType NAME EQUALS expr
     |(VAR | CONST) dataType NAME
     ;
 varAgn: // variable assignment
-    NAME ASSIGNOP (valGet | cast)
+    NAME ASSIGNOP expr
     ;
 waitCall:
     WAIT expr
     ;
 turnCall:
-    TURN FINISH LED ON #TurnFinishLedOn
-    |TURN FINISH LED OFF #TurnFinishLedOff
+      TURN FINISH LED ON   #TurnFinishLedOn
+    | TURN FINISH LED OFF  #TurnFinishLedOff
+    | TURN VISITING LED ON  #TurnVisitingLedOn
+    | TURN VISITING LED OFF  #TurnVistingLedOff
+    | TURN RETURNING LED ON  #TurnReturningLedOff
+    | TURN RETURNING LED OFF  #TurnReturningLedOff
     ;
 withCall:
 	WITH (argument COMMA)* argument // CHANGE :
 	;
-twistCall:
-    TWIST (LEFT | RIGHT)
-    ;
 rotateCall:
       ROTATE (LEFT|RIGHT)? AT expr
     ;
@@ -83,14 +84,21 @@ stopCall:
     STOP
     ;
 inputDef:
-    INPUT dataType NAME
+    INPUT dataType NAME (EQUALS expr)?
     ;
 beaconCall:
-    BEACON INTEGERV musVar
+    BEACON expr musVar      #BeaconSense
+  | BEACON COUNT            #BeaconCount
     ;
 musValue:
     compassCall
     | beaconCall
+    | targetCall
+    | floorCall
+    | gpsCall
+    | infraredCall
+    | bumperCall
+    | ledCall
     ;
 
 // min3 calls
@@ -100,33 +108,67 @@ musVar:
     SENSE #MusVarSense
     ;
 expr:
-      NAME                              #ExprName
-    | opType                            #ExprArgumentValue
-    | op=('+'|'-') opType               #ExprArgumentValue
-    | op1=expr op=('/'|'*') op2=expr    #ExprMultDiv
-    | op1=expr op=('+'|'-') op2=expr    #ExprAddSub
+      LP expr RP                                    #ExprParenthesis
+    | NAME '.' member                               #ExprNameMember
+    | NAME                                          #ExprName
+    | TWIST (LEFT | RIGHT) expr                     #ExprTwist
+    | expr CORNERS                                  #ExprCornersAccess
+    | valGet                                        #ExprValGet
+    | expr (op='++'|'--')                           #ExprPostfix
+    | dataType LP expr RP                           #ExprCast
+    | op=('++'|'--') expr                           #ExprPrefix
+    | op=('+'|'-') expr                             #ExprUnarySign
+    | op1=expr op=('/'|'*'|'%') op2=expr            #ExprMultDivMod
+    | op1=expr op=('+'|'-') op2=expr                #ExprAddSub
+    | op1=expr op='<->' op2=expr                    #ExprDistance
+    | ATAN expr                                     #ExprAtan
+    | op1=expr op=('<<'|'>>') op2=expr              #ExprBitShift
+    | op1=expr op=('<'|'>'|'<='|'>=') op2=expr      #ExprRelational
+    | op1=expr op=('='|'<>') op2=expr               #ExprEquality
+    | op1=expr op='&' op2=expr                      #ExprBitAnd
+    | op1=expr op='^' op2=expr                      #ExprBitXor
+    | op1=expr op='|' op2=expr                      #ExprBitOr
+    | op1=expr op='and' op2=expr                  #ExprLogicalAnd
+    | op1=expr op='or' op2=expr                   #ExprLogicalOr
+    ;
+member:
+    X
+  | Y
+  | H
+  | POSITION
+  | ID
+  | WALLS
+  | CORNERS
+  | BEACONS
+  | TARGETS
+  | SPOTS
     ;
 dataType:
-      ANGLE     #AngleType
-    | REAL      #RealType
-    | INTEGER   #IntegerType
-    | STRING    #StringType
-    | SCENE     #SceneType
+      ANGLE             #AngleType
+    | REAL              #RealType
+    | INTEGER           #IntegerType
+    | STRING            #StringType
+    | SCENE             #SceneType
+    | BOOLEAN           #BooleanType
+    | POINT             #PointType
+    | POSE              #PoseType
+    | LISTOF dataType   #ListType
     ;
-argumentValue: opType | TEXT;
-opType: REALV | INTEGERV;
-valGet:
-       musValue     #ValGetMusValue
-    |  readCall     #ValGetRead
-    |  loadCall     #ValGetLoad
-    |  expr         #ValGetExpr
-    |  TEXT         #ValGetText
+valGet: 
+      (REALV|INTEGERV) DEGREES                              #AngleDegreesValue
+    | REALV                                                 #RealValue
+    | INTEGERV                                              #IntegerValue
+    | TEXT                                                  #TextValue
+    | BOOLEANV                                              #BooleanValue
+    | POINTV                                                #PointValue
+    | POSEV                                                 #PoseValue
+    | LPR (valGet (COMMA valGet)*)? RPR                     #ListValue              // Uma lista concretamente
+    | NAME (LPR INTEGERV RPR)+                              #ListElementValue       // Valor contido numa lista
+    | musValue                                              #MusGetValue
+    | readCall                                              #ReadValue
+    | loadCall                                              #LoadValue
     ;
 
-valueCall:
-	  loadCall
-	| readCall
-	;
 loadCall:
 	LOAD (TEXT|NAME)
 	;
@@ -138,13 +180,59 @@ runCall:
 ;
 
 argument:
-	NAME EQUALS valGet
+	NAME EQUALS expr
     ;
 
 printCall:
-	PRINT valGet (COMMA valGet)*
+	PRINT (expr) (COMMA (expr))*
 	;
-cast:
-    dataType LP valGet RP
+
+aliasDef:
+    ALIAS dataType NAME EQUALS expr
     ;
+
+// ------------
+
+whileCall:
+    WHILE expr COLON whileBody END
+;
+
+whileBody:
+	( bodyLine? SEMICOLON | whileCall | ifCall | foreachCall )*
+;
+
+ifCall:
+    IF expr COLON ifBody (ELSE IF expr COLON ifBody)* (ELSE ifBody)? END
+;
+
+ifBody:
+	( bodyLine? SEMICOLON | whileCall | ifCall | foreachCall )*
+;
+
+foreachCall:
+    FOREACH NAME IN expr COLON foreachBody END
+;
+
+foreachBody:
+	( bodyLine? SEMICOLON | whileCall | ifCall | foreachCall )*    
+;
+
+
+
+targetCall: 
+    TARGET INTEGERV musVar      #TargetSense
+  | TARGET COUNT                #TargetCount
+    ;
+floorCall: 
+    FLOOR musVar;
+gpsCall: 
+    GPS musVar;
+infraredCall: 
+    INFRARED expr musVar;
+bumperCall: 
+    BUMPER musVar;
+ledCall: 
+    LED musVar;
+
+
 

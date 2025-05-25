@@ -22,6 +22,8 @@ RIGHT: 'right';
 AT: 'at';
 TURN: 'turn';
 FINISH: 'finish';
+VISITING: 'visiting';
+RETURNING: 'returning';
 LED: 'led';
 SPEED: 'speed';
 STOP:'stop';
@@ -29,13 +31,28 @@ INPUT: 'input';
 COMPASS: 'compass';
 SENSE: 'sense';
 BEACON: 'beacon';
+COUNT: 'count';
 TWIST: 'twist';
+ALIAS: 'alias';
+WHILE: 'while';
+IF: 'if';
+ELSE: 'else';
+FOREACH: 'for each';
+IN: 'in';
+TARGET: 'target';
+FLOOR: 'floor';
+GPS: 'GPS';
+INFRARED: 'infrared';
+BUMPER: 'bumper';
+DEGREES: 'degrees';
 
 // AUX
 fragment ESC: '\\'.;
 
 LP :'(';
 RP :')';
+LPR: '[';
+RPR: ']';
 
 // LED
 ON : 'on';
@@ -47,12 +64,10 @@ REAL: 'real';
 INTEGER: 'integer';
 STRING: 'string';
 SCENE: 'scene';
-
-// data types - format
-INTEGERV : [0-9]+ ;
-REALV : [0-9]+ '.' [0-9]+ ;
-TEXT: '"'(.|ESC)*?'"';
-NAME : [a-zA-Z_] [a-zA-Z_0-9]* ;
+BOOLEAN: 'boolean';
+POINT: 'point';
+POSE: 'pose';
+LISTOF: 'list of';
 
 // Operators
 ADD: '+';
@@ -61,6 +76,50 @@ MUL: '*';
 DIV: '/';
 EQUALS: '=';
 ASSIGNOP : ':=' ;
+PLUSPLUS: '++';
+MINUSMINUS: '--';
+MOD: '%';
+DOT: '.';
+// Point specific operators
+DISTANCE: '<->';
+ATAN: 'atan';
+// Bitwise operators
+SHIFTLEFT: '<<';
+SHIFTRIGHT: '>>';
+BITWISEAND: '&';
+BITWISEXOR: '^';
+BITWISEOR: '|';
+// Logical operators
+LOGICALAND: 'and';
+LOGICALOR: 'or';
+BOOLEANDIFFERENT: '<>';
+LESSTHAN: '<';
+LESSOREQUALS: '<=';
+MORETHAN: '>';
+MOREOREQUALS: '>=';
+
+// Member names
+X: 'x';
+Y: 'y';
+H: 'h';
+POSITION: 'position';
+ID: 'id';
+WALLS: 'walls';
+CORNERS: 'corners';
+BEACONS: 'beacons';
+TARGETS: 'targets';
+SPOTS: 'spots';
+
+
+// data types - format
+INTEGERV : [0-9]+ ;         // Faltam números negativos
+REALV : [0-9]+ '.' [0-9]+ ;
+TEXT: '"'(.|ESC)*?'"';
+NAME : [a-zA-Z_] [a-zA-Z_0-9]* ;
+BOOLEANV: 'true' | 'false';
+POINTV: LP REALV COMMA REALV RP;
+POSEV: LP REALV COMMA REALV COMMA REALV RP;
+
 
 // OTHERS
 LINE_COMMENT: '//' ~[\r\n]* -> skip;
