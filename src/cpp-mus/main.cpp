@@ -1,4 +1,3 @@
-
 #include "RobSock.h"
 #include "Motors.h"
 #include "SceneLoader.h"
@@ -12,22 +11,6 @@
 #include <iostream>
 #include <string>
 
-
-
-void gotoTarget(double angularSpeed, int rotationTime, double linearSpeed, int aheadTime)
-{
-
-   std::cout << ".. Rotating until facing beacon 0\n";
-   Motors::rotate(angularSpeed,2);
-   MusUtils::wait(1);
-   MusUtils::wait(rotationTime - 1);
-   std::cout << ".. Driving toward target, hopefully\n";
-   Motors::driveMotors(linearSpeed,linearSpeed);
-   MusUtils::wait(1);
-   MusUtils::wait(aheadTime - 1);
-   Motors::stop();
-   MusUtils::wait(1);
-}
 
 int main(int argc, char *argv[])
 {
@@ -43,13 +26,18 @@ int main(int argc, char *argv[])
     MusUtils::wait(1);
     angle alpha;
 
-    alpha = GetBeaconSensor(0).beaconDir;
+    alpha = GetCompassSensor();
 
-    int n = std::stoi(MusUtils::read("Insert number of units to move forward: "));;
-
-    gotoTarget(alpha / 16.0, 16, 0.1, n);
-
-    /* signal end of run */
+    std::cout << "Rotating to face North\n";
+    Motors::rotate(alpha / 16.0,2);
+    MusUtils::wait(1);
+    MusUtils::wait(15);
+    std::cout << "Going ahead during " << 100 << " cycles\n";
+    Motors::driveMotors(0.1,0.1);
+    MusUtils::wait(1);
+    MusUtils::wait(10*10 - 1);
+    Motors::stop();
+    MusUtils::wait(1);
     Finish();
-    MusUtils::wait(100);
+
 }

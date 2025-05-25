@@ -137,7 +137,7 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
 
     // TODO
    @Override public ST visitTurnFinishLedOn(mus2Parser.TurnFinishLedOnContext ctx) {
-      return visitChildren(ctx);
+      return stg.getInstanceOf("finish");
    }
    // TODO
    @Override public ST visitTurnFinishLedOff(mus2Parser.TurnFinishLedOffContext ctx) {
@@ -367,13 +367,6 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitPrintCall(mus2Parser.PrintCallContext ctx) {
        if (ctx.valGet().size() == 1) {
            ST value = visit(ctx.valGet(0));
-
-           String varName = ctx.valGet(0).getText(); // assumes valGet is a variable name
-           if (typeAndVar.containsKey(varName) && typeAndVar.get(varName).equalsIgnoreCase("scene")) {
-               ST module = stg.getInstanceOf("printScene");
-               module.add("name", varName);
-               return module;
-           }
 
            // fallback to printCall
            ST module = stg.getInstanceOf("printCall");

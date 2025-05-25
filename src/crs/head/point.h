@@ -28,5 +28,7 @@ public:
     virtual ~point() = default;
 };
 
-
+inline std::ostream& operator<<(std::ostream& os, const point& b) {
+    return os << b.toString();
+}
 #endif //CRS_POINT_H

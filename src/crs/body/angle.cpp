@@ -77,3 +77,6 @@ angle& angle::operator=(float other) {
     val = other;
     return *this;
 }
+std::ostream& operator<<(std::ostream& os, const angle& a){
+    return os << std::to_string(a.val);
+}

@@ -42,7 +42,8 @@ class angle {
         
         float getValue() const;
         virtual ~angle() = default;
-
+        friend std::ostream& operator<<(std::ostream& os, const angle& a);
+        
         [[nodiscard]] std::string toString() const;
 };
 

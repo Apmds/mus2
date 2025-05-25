@@ -24,6 +24,8 @@ public:
     // destructor
     virtual ~target() = default;
 };
-
+inline std::ostream& operator<<(std::ostream& os, const target& b) {
+    return os << b.toString();
+}
 
 #endif //CRS_TARGET_H

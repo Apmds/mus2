@@ -26,6 +26,8 @@ public:
     // destructor
     virtual ~spot() = default;
 };
-
+inline std::ostream& operator<<(std::ostream& os, const spot& b) {
+    return os << b.toString();
+}
 
 #endif //CRS_SPOT_H

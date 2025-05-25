@@ -59,6 +59,9 @@ public:
 
 
 };
+inline std::ostream& operator<<(std::ostream& os, const scene& b) {
+    return os << b.toString();
+}
 
 
 #endif //CRS_SCENE_H

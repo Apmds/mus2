@@ -10,7 +10,18 @@ public class mus2Main {
             System.err.println("Usage: java mus2Main <filename>");
             System.exit(1);
          }
+         
+         // get file base name
+        String fileName = args[0];
+        if (!fileName.endsWith(".mus")) {
+            System.err.println("Error: File must have .mus extension");
+            System.exit(1);
+        }   
 
+        fileName = new java.io.File(fileName).getName();
+        fileName = fileName.substring(0, fileName.length() - 4);
+        
+        
          // create a CharStream that reads from file:
          CharStream input = CharStreams.fromFileName(args[0]);
          
@@ -24,18 +35,28 @@ public class mus2Main {
          mus2Parser parser = new mus2Parser(tokens);
 
          ParseTree tree = parser.main();
-         if (parser.getNumberOfSyntaxErrors() == 0) {
-            // print LISP-style tree:
-            // System.out.println(tree.toStringTree(parser));
-            Analyzer visitor0 = new Analyzer();
-            if (visitor0.visit(tree)) {
-               System.out.println("Não houve erros!");
-            }
-            Compiler compiler = new Compiler();
-            ST code = compiler.visit(tree);
-            // code.add("name","test");
-            System.out.println(code.render());
+         if (parser.getNumberOfSyntaxErrors() != 0) {
+            System.err.println("Syntax errors detected. Exiting.");
+            System.exit(1);
          }
+         
+         // analize
+         Analyzer visitor0 = new Analyzer();
+         if (visitor0.visit(tree)) {
+            System.out.println("Não houve erros!");
+         }
+         
+         // compile
+         Compiler compiler = new Compiler();
+         ST code = compiler.visit(tree);
+         // write to file
+        String outputFileName = fileName + ".cpp";
+         java.io.FileWriter fileWriter = new java.io.FileWriter(outputFileName);
+         fileWriter.write(code.toString());
+         fileWriter.close();
+         
+         System.out.println("Compilation successful! Output written to " + outputFileName);
+         
       }
       catch(IOException e) {
          e.printStackTrace();

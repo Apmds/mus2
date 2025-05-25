@@ -6,7 +6,7 @@
 #define CRS_BEACON_H
 
 #include "point.h"
-
+#include <iostream>
 
 class beacon{
 private:
@@ -15,8 +15,8 @@ private:
 
 public:
     // constructor
-    beacon(point& p_, float h)
-        : p(p_), height(h){}
+    beacon(const point& p_, float h)
+        : height(h), p(p_){}
 
     // getters
     float getHeight();
@@ -28,5 +28,7 @@ public:
     
 };
 
-
+inline std::ostream& operator<<(std::ostream& os, const beacon& b) {
+    return os << b.toString();
+}
 #endif //CRS_BEACON_H

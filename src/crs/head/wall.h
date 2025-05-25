@@ -25,6 +25,8 @@ public:
     virtual ~wall() = default;
 
 };
-
+inline std::ostream& operator<<(std::ostream& os, const wall& b) {
+    return os << b.toString();
+}
 
 #endif //CRS_WALL_H
