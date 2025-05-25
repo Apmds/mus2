@@ -3,6 +3,7 @@
 //
 
 #include "../head/point.h"
+#include <cmath>
 
 std::pair<float, float> point::getPosition() const{
     return this->position;
@@ -20,4 +21,9 @@ point point::operator+(const point& other) const {
 point point::operator-(const point& other) const {
     std::pair<float,float> c = {position.first - other.getPosition().first, position.second - other.getPosition().second};
     return point(c);
+}
+
+float point::distance(const point& other) {
+    std::pair<float, float> otherpos = other.getPosition();
+    return std::sqrt(std::pow(otherpos.first - position.first, 2) + std::pow(otherpos.second - position.second, 2));
 }

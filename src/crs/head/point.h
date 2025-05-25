@@ -20,6 +20,8 @@ public:
     point operator+(const point& other) const;
     point operator-(const point& other) const;
 
+    float distance(const point& other);
+
     // getters
     [[nodiscard]] std::pair<float,float> getPosition() const;
     [[nodiscard]] std::string toString() const;
