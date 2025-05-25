@@ -9,6 +9,7 @@ main: command* EOF;
 command:
 	commandType
 	;
+
 commandType:
 	  agentBlock
     | behaviorBlock
@@ -16,121 +17,180 @@ commandType:
 
 // code blocks
 agentBlock:
-	AGENT COLON agentBody END
-;
-behaviorBlock:
-	BEHAVIOR NAME COLON behaviorBody END
+	AGENT COLON body END
 ;
 
-// block body
-agentBody:
-	( bodyLine? SEMICOLON | whileCall | ifCall | foreachCall )*
+behaviorBlock: // behavior has params and then the body
+	BEHAVIOR NAME COLON (inputDef SEMICOLON)* body END
 ;
-behaviorBody:
-	( bodyLine? SEMICOLON | whileCall | ifCall | foreachCall )*
-    ;
+
+// every body is the same
+body:
+	bodyContent+
+;
+
+// body content can be anythin
+bodyContent:
+    bodyLine SEMICOLON
+    | whileCall
+    | ifCall
+    | foreachCall
+;
+
 bodyLine:
 	   connectCall
 	|  printCall
-    |  speedCall
     |  waitCall
-    |  rotateCall
-    |  turnCall
+    |  ledCall
     |  varDec
     |  varAgn
     |  stopCall
     |  runCall
-    |  inputDef
     |  aliasDef
+    | moveCall
+    ;
+
+moveCall:
+    moveContent ( ADD moveContent)*
+    ;
+moveContent:
+        speedCall
+    |  rotateCall
+    | twistCall
+    ;
+
+twistCall:
+    TWIST (LEFT | RIGHT) numExpr
     ;
 
 // min1
 connectCall:
 	CONNECT withCall
 	;
+
+// declare variable
+dec:
+	(VAR | CONST) dataType NAME
+	;
+
 varDec: // variable declaration
-    (VAR | CONST) dataType NAME EQUALS expr
-    |(VAR | CONST) dataType NAME
+     dec (EQUALS anyExpr) ?
     ;
+
 varAgn: // variable assignment
-    NAME ASSIGNOP expr
+    NAME ASSIGNOP anyExpr
     ;
+
+anyExpr :
+      numExpr                              #ExprNum
+    | point                                #ExprPoint
+    | memberAccess                         #ExprMember
+    | NAME (LPR INTEGERV RPR)+             #ExprListElement
+    | textExpr                             #ExprText
+    | loadCall                             #ExprLoadScene
+    |LPR  anyExpr (COMMA anyExpr)* RPR     #ExprList
+    | cast                                 #ExprCast
+    ;
+
 waitCall:
-    WAIT expr
+    WAIT numExpr
     ;
-turnCall:
-      TURN FINISH LED ON   #TurnFinishLedOn
-    | TURN FINISH LED OFF  #TurnFinishLedOff
-    | TURN VISITING LED ON  #TurnVisitingLedOn
-    | TURN VISITING LED OFF  #TurnVistingLedOff
-    | TURN RETURNING LED ON  #TurnReturningLedOff
-    | TURN RETURNING LED OFF  #TurnReturningLedOff
+
+ledCall:
+      TURN led=(FINISH|VISITING|RETURNING) LED ON   #TurnLedOn
+    | TURN led=(VISITING|RETURNING) LED OFF  #TurnLedOff
     ;
+
 withCall:
 	WITH (argument COMMA)* argument // CHANGE :
 	;
+
 rotateCall:
-      ROTATE (LEFT|RIGHT)? AT expr
+      ROTATE (LEFT|RIGHT)? AT numExpr
     ;
+
 speedCall:
-    SPEED AT expr
+    SPEED AT numExpr
     ;
+
 compassCall:
-    COMPASS musVar
+    COMPASS SENSE
     ;
 
 // min2
 stopCall:
     STOP
     ;
+
 inputDef:
-    INPUT dataType NAME (EQUALS expr)?
+    INPUT dataType NAME
     ;
+
 beaconCall:
-    BEACON expr musVar      #BeaconSense
-  | BEACON COUNT            #BeaconCount
+    BEACON numExpr SENSE      #BeaconSense
+  | BEACON COUNT              #BeaconCount
     ;
+
 musValue:
-    compassCall
-    | beaconCall
-    | targetCall
-    | floorCall
-    | gpsCall
-    | infraredCall
-    | bumperCall
-    | ledCall
+        compassCall
+    |   beaconCall
+    |   targetCall
+    |   floorCall
+    |   gpsCall
+    |   infraredCall
+    |   bumperCall
     ;
+
+
 
 // min3 calls
 
-// aux
-musVar:
-    SENSE #MusVarSense
+point:
+        NAME                            #PointVar
+    |   memberAccess                    #PointFromMemberAccess
+    |   LP numExpr COMMA numExpr RP     #PointFromExpr
+    |   POINTV                          #PointDirect
+    |   gpsCall                         #PointGps
     ;
-expr:
-      LP expr RP                                    #ExprParenthesis
-    | NAME '.' member                               #ExprNameMember
-    | NAME                                          #ExprName
-    | TWIST (LEFT | RIGHT) expr                     #ExprTwist
-    | expr CORNERS                                  #ExprCornersAccess
-    | valGet                                        #ExprValGet
-    | expr (op='++'|'--')                           #ExprPostfix
-    | dataType LP expr RP                           #ExprCast
-    | op=('++'|'--') expr                           #ExprPrefix
-    | op=('+'|'-') expr                             #ExprUnarySign
-    | op1=expr op=('/'|'*'|'%') op2=expr            #ExprMultDivMod
-    | op1=expr op=('+'|'-') op2=expr                #ExprAddSub
-    | op1=expr op='<->' op2=expr                    #ExprDistance
-    | ATAN expr                                     #ExprAtan
-    | op1=expr op=('<<'|'>>') op2=expr              #ExprBitShift
-    | op1=expr op=('<'|'>'|'<='|'>=') op2=expr      #ExprRelational
-    | op1=expr op=('='|'<>') op2=expr               #ExprEquality
-    | op1=expr op='&' op2=expr                      #ExprBitAnd
-    | op1=expr op='^' op2=expr                      #ExprBitXor
-    | op1=expr op='|' op2=expr                      #ExprBitOr
-    | op1=expr op='and' op2=expr                  #ExprLogicalAnd
-    | op1=expr op='or' op2=expr                   #ExprLogicalOr
+
+pointOperation:
+    point op='<->' point  #PointDistance
     ;
+
+cast:
+    dataType LP anyExpr RP                              #NumExprCast
+    ;
+
+numExpr:
+      LP numExpr RP                                     #NumExprParenthesis
+    | NAME                                              #NumExprName
+    | op1=numExpr op='and' op2=numExpr                  #LogicalAnd
+    | op1=numExpr op='or' op2=numExpr                   #LogicalOr
+    | pointOperation                                    #NumExprOpPoint
+    | memberAccess                                      #NumFromMemberAccess
+    | BOOLEANV                                          #NumExprBool
+    | musValue                                          #NumFromMus
+    | numExpr DEGREES                                   #NumExprToDegrees
+    | REALV                                             #NumExprReal
+    | INTEGERV                                          #NumExprInt
+    | op=('++'|'--') numExpr                            #Prefix
+    | op=('+'|'-') numExpr                              #UnarySign
+    | numExpr (op='++'|'--')                            #Postfix
+    | op1=numExpr op=('/'|'*'|'%') op2=numExpr          #MultDivMod
+    | op1=numExpr op=('+'|'-') op2=numExpr              #AddSub
+    | ATAN numExpr                                      #Atan
+    | op1=numExpr op=('<<'|'>>') op2=numExpr            #BitShift
+    | op1=numExpr op='&' op2=numExpr                    #BitAnd
+    | op1=numExpr op='^' op2=numExpr                    #BitXor
+    | op1=numExpr op='|' op2=numExpr                    #BitOr
+    | op1=numExpr op=('<'|'>'|'<='|'>='|'<>'|'=') op2=numExpr   #Relational
+    ;
+
+
+memberAccess:
+    | NAME '.' member
+;
+
 member:
     X
   | Y
@@ -142,7 +202,8 @@ member:
   | BEACONS
   | TARGETS
   | SPOTS
-    ;
+  ;
+
 dataType:
       ANGLE             #AngleType
     | REAL              #RealType
@@ -151,88 +212,65 @@ dataType:
     | SCENE             #SceneType
     | BOOLEAN           #BooleanType
     | POINT             #PointType
-    | POSE              #PoseType
     | LISTOF dataType   #ListType
     ;
-valGet: 
-      (REALV|INTEGERV) DEGREES                              #AngleDegreesValue
-    | REALV                                                 #RealValue
-    | INTEGERV                                              #IntegerValue
-    | TEXT                                                  #TextValue
-    | BOOLEANV                                              #BooleanValue
-    | POINTV                                                #PointValue
-    | POSEV                                                 #PoseValue
-    | LPR (valGet (COMMA valGet)*)? RPR                     #ListValue              // Uma lista concretamente
-    | NAME (LPR INTEGERV RPR)+                              #ListElementValue       // Valor contido numa lista
-    | musValue                                              #MusGetValue
-    | readCall                                              #ReadValue
-    | loadCall                                              #LoadValue
+
+textExpr:
+        readCall        #TextRead
+    |   TEXT            #TextDirect
     ;
 
 loadCall:
 	LOAD (TEXT|NAME)
 	;
+
 readCall:
 	READ (TEXT|NAME)
 	;
+
 runCall:
 	RUN NAME (withCall)?
 ;
 
 argument:
-	NAME EQUALS expr
+	NAME EQUALS anyExpr
     ;
 
 printCall:
-	PRINT (expr) (COMMA (expr))*
+	PRINT (anyExpr) ((COMMA|ADD) (anyExpr))*
 	;
 
 aliasDef:
-    ALIAS dataType NAME EQUALS expr
+    ALIAS dataType NAME EQUALS numExpr
     ;
 
 // ------------
 
 whileCall:
-    WHILE expr COLON whileBody END
-;
-
-whileBody:
-	( bodyLine? SEMICOLON | whileCall | ifCall | foreachCall )*
+    WHILE numExpr COLON body END
 ;
 
 ifCall:
-    IF expr COLON ifBody (ELSE IF expr COLON ifBody)* (ELSE ifBody)? END
+    IF numExpr COLON body (ELSE IF numExpr COLON body)* (ELSE body)? END
 ;
 
-ifBody:
-	( bodyLine? SEMICOLON | whileCall | ifCall | foreachCall )*
-;
 
 foreachCall:
-    FOREACH NAME IN expr COLON foreachBody END
+    FOREACH NAME IN anyExpr COLON body END
 ;
-
-foreachBody:
-	( bodyLine? SEMICOLON | whileCall | ifCall | foreachCall )*    
-;
-
-
 
 targetCall: 
-    TARGET INTEGERV musVar      #TargetSense
+    TARGET INTEGERV SENSE      #TargetSense
   | TARGET COUNT                #TargetCount
     ;
 floorCall: 
-    FLOOR musVar;
+    FLOOR SENSE;
 gpsCall: 
-    GPS musVar;
+    GPS SENSE;
 infraredCall: 
-    INFRARED expr musVar;
+    INFRARED numExpr SENSE;
 bumperCall: 
-    BUMPER musVar;
-ledCall: 
-    LED musVar;
+    BUMPER SENSE;
 
 
 

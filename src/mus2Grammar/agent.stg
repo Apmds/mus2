@@ -5,6 +5,7 @@ typeValue ::= [
    "boolean":"boolean",
    "string":"std::string",
    "scene":"scene",
+   "point":"point",
    default:"null"
 ]
 
@@ -24,7 +25,8 @@ module(behbody,abody) ::= <<
 #include \<stdint.h>
 #include \<stdlib.h>
 #include \<unistd.h>
-#include \<math.h>
+#include \<cmath>
+#include \<vector>
 #include \<iostream>
 #include \<string>
 
@@ -126,13 +128,12 @@ Motors::stop();
 <wait("1")>
 >>
 
-load(name) ::=<<
-SceneLoader::load(<name>)
+beaconCount() ::= <<
+GetNumberOfBeacons();
 >>
 
-speed(speed) ::=<<
-Motors::driveMotors(<speed>,<speed>);
-<wait("1")>
+load(name) ::=<<
+SceneLoader::load(<name>)
 >>
 
 connect(name, host) ::= <<
@@ -162,4 +163,125 @@ std::to_string(<content>)
 finish(cmd) ::= <<
 Finish();
 <wait("1")>
+>>
+
+visitingLed(val) ::= <<
+SetVisitingLed(val);
+>>
+
+returningLed(val) ::= <<
+SetReturningLed(val);
+>>
+
+twist(angular_speed,side) ::= <<
+Motors::twist(<angular_speed>,<side>);
+>>
+
+speed(speed) ::= <<
+Motors::setSpeed(<speed>);
+>>
+
+move(lines) ::= <<
+
+<if(lines)><lines; separator="\n"><endif>
+
+Motors::driveMotors();
+<wait("1")>
+>>
+
+postfix(val, op) ::= <<
+<val><op>
+>>
+
+prefix(val,op) ::= <<
+<op><val>
+>>
+
+bitXor(op1,op2)::= <<
+<op1> ^ <op2>
+>>
+bitAnd(op1,op2)::= <<
+<op1> & <op2>
+>>
+bitOr(op1,op2)::= <<
+<op1> | <op2>
+>>
+logicalAnd(op1,op2) ::= <<
+<op1> && <op2>
+>>
+logicalOr(op1,op2) ::= <<
+<op1> || <op2>
+>>
+bitShiftR(op1,op2) ::= <<
+<op1> \>\> <op2>
+>>
+bitShiftL(op1,op2) ::= <<
+<op1> \<\< <op2>
+>>
+relational(op1,op,op2) ::= <<
+<op1><op><op2>
+>>
+atan(val) ::= <<
+atan(<val>)
+>>
+distance(op1,op2)::=<<
+<op1>.distance(<op2>)
+>>
+objMemberAccess(obj_name,member_name) ::= <<
+<obj_name>.<member_name>
+>>
+degrees(val) ::= <<
+angle::normalize(val)
+>>
+
+list(vals) ::= <<
+{ <if(vals)><vals; separator = ","><endif>}
+>>
+
+while(cond,body) ::= <<
+while ( <cond> ){
+    <body>
+}
+>>
+foreach(varName,source,body) ::= <<
+for ( auto& <varName> : <source> ) {
+    <body>
+}
+>>
+body(lines) ::= <<
+<lines; separator = "\n">
+>>
+
+if (cond, body) ::= <<
+if (<cond>){
+    <body>
+}
+>>
+elif(cond,body)::= <<
+else if (<cond>){
+   <body>
+}
+>>
+else(body)::= <<
+else {
+   <body>
+}
+>>
+
+// TODO: place the correct function
+targetSense(i)::= <<
+GetTargetSensor(<id>).targetDir
+>>
+
+// just to help
+manyParts(parts) ::= <<
+<parts; separator="\n">
+>>
+
+gps() ::= <<
+{GetX(),GetY()}
+>>
+
+bumper() ::= <<
+GetBumperSensor()
 >>
