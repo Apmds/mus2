@@ -161,4 +161,5 @@ std::to_string(<content>)
 
 finish(cmd) ::= <<
 Finish();
+<wait("1")>
 >>
