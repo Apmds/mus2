@@ -14,6 +14,12 @@ castFromStr ::= [
     "default":"std::stod"
 ]
 
+ledToFunc ::= [
+    "visiting":"SetVisitingLed",
+    "returning":"SetReturningLed",
+    default:"null"
+]
+
 //OVERALL AGENT + BEHAVIOUR STRUCTURE------------------------
 module(behbody,abody) ::= <<
 #include "RobSock.h"
@@ -45,6 +51,8 @@ int main(int argc, char *argv[])
 
     <commands>
 
+
+    return 0;
 }
 >>
 
@@ -73,9 +81,8 @@ varArg(dtype,name) ::=<<
 <typeValue.(dtype)> <name>
 >>
 
-varDec(type, dtype, name, content) ::= <<<if(content)><type> <typeValue.(dtype)> <name> = <content>;
-<else><type> <typeValue.(dtype)> <name>;
-<endif>
+varDec(type, dtype, name, content) ::= <<
+<type> <typeValue.(dtype)> <name><if(content)>= <content><endif>;
 >>
 
 varAgn(name, content) ::= <<
@@ -129,7 +136,7 @@ Motors::stop();
 >>
 
 beaconCount() ::= <<
-GetNumberOfBeacons();
+GetNumberOfBeacons()
 >>
 
 load(name) ::=<<
@@ -163,14 +170,6 @@ std::to_string(<content>)
 finish(cmd) ::= <<
 Finish();
 <wait("1")>
->>
-
-visitingLed(val) ::= <<
-SetVisitingLed(val);
->>
-
-returningLed(val) ::= <<
-SetReturningLed(val);
 >>
 
 twist(angular_speed,side) ::= <<
@@ -219,7 +218,7 @@ bitShiftL(op1,op2) ::= <<
 <op1> \<\< <op2>
 >>
 relational(op1,op,op2) ::= <<
-<op1><op><op2>
+<op1> <op> <op2>
 >>
 atan(val) ::= <<
 atan(<val>)
@@ -231,7 +230,7 @@ objMemberAccess(obj_name,member_name) ::= <<
 <obj_name>.<member_name>
 >>
 degrees(val) ::= <<
-angle::normalize(val)
+angle::normalize(<val>)
 >>
 
 list(vals) ::= <<
@@ -284,4 +283,20 @@ gps() ::= <<
 
 bumper() ::= <<
 GetBumperSensor()
+>>
+
+listElement(name,i)::=<<
+<name>[<i>]
+>>
+
+vector(content) ::= <<
+{<if(content)><content; separator = ","><endif>}
+>>
+
+switchLed(led,val)::= <<
+<ledToFunc.(led)>(<val>);
+>>
+
+point(x,y)::=<<
+point({x,y})
 >>

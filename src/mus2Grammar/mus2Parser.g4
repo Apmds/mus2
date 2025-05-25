@@ -31,7 +31,7 @@ body:
 
 // body content can be anythin
 bodyContent:
-    bodyLine SEMICOLON
+      (bodyLine SEMICOLON)
     | whileCall
     | ifCall
     | foreachCall
@@ -53,6 +53,7 @@ bodyLine:
 moveCall:
     moveContent ( ADD moveContent)*
     ;
+
 moveContent:
         speedCall
     |  rotateCall
@@ -85,7 +86,7 @@ anyExpr :
       numExpr                              #ExprNum
     | point                                #ExprPoint
     | memberAccess                         #ExprMember
-    | NAME (LPR INTEGERV RPR)+             #ExprListElement
+    | NAME (LPR numExpr RPR)               #ExprListElement
     | textExpr                             #ExprText
     | loadCall                             #ExprLoadScene
     |LPR  anyExpr (COMMA anyExpr)* RPR     #ExprList
@@ -141,10 +142,6 @@ musValue:
     |   bumperCall
     ;
 
-
-
-// min3 calls
-
 point:
         NAME                            #PointVar
     |   memberAccess                    #PointFromMemberAccess
@@ -161,31 +158,30 @@ cast:
     dataType LP anyExpr RP                              #NumExprCast
     ;
 
-numExpr:
-      LP numExpr RP                                     #NumExprParenthesis
-    | NAME                                              #NumExprName
-    | op1=numExpr op='and' op2=numExpr                  #LogicalAnd
-    | op1=numExpr op='or' op2=numExpr                   #LogicalOr
-    | pointOperation                                    #NumExprOpPoint
-    | memberAccess                                      #NumFromMemberAccess
-    | BOOLEANV                                          #NumExprBool
-    | musValue                                          #NumFromMus
-    | numExpr DEGREES                                   #NumExprToDegrees
-    | REALV                                             #NumExprReal
-    | INTEGERV                                          #NumExprInt
+numExpr
+    : LP numExpr RP                                     #NumExprParenthesis
     | op=('++'|'--') numExpr                            #Prefix
     | op=('+'|'-') numExpr                              #UnarySign
     | numExpr (op='++'|'--')                            #Postfix
+    | ATAN numExpr                                      #Atan
+    | numExpr DEGREES                                   #NumExprToDegrees
+    | pointOperation                                    #NumExprOpPoint
+    | memberAccess                                      #NumFromMemberAccess
+    | musValue                                          #NumFromMus
+    | NAME                                              #NumExprName
+    | BOOLEANV                                          #NumExprBool
+    | REALV                                             #NumExprReal
+    | INTEGERV                                          #NumExprInt
     | op1=numExpr op=('/'|'*'|'%') op2=numExpr          #MultDivMod
     | op1=numExpr op=('+'|'-') op2=numExpr              #AddSub
-    | ATAN numExpr                                      #Atan
     | op1=numExpr op=('<<'|'>>') op2=numExpr            #BitShift
     | op1=numExpr op='&' op2=numExpr                    #BitAnd
     | op1=numExpr op='^' op2=numExpr                    #BitXor
     | op1=numExpr op='|' op2=numExpr                    #BitOr
-    | op1=numExpr op=('<'|'>'|'<='|'>='|'<>'|'=') op2=numExpr   #Relational
+    | op1=numExpr op=('<'|'>'|'<='|'>='|'<>'|'=') op2=numExpr  #Relational
+    | op1=numExpr op='and' op2=numExpr                  #LogicalAnd
+    | op1=numExpr op='or' op2=numExpr                   #LogicalOr
     ;
-
 
 memberAccess:
     | NAME '.' member
@@ -254,7 +250,6 @@ ifCall:
     IF numExpr COLON body (ELSE IF numExpr COLON body)* (ELSE body)? END
 ;
 
-
 foreachCall:
     FOREACH NAME IN anyExpr COLON body END
 ;
@@ -263,12 +258,16 @@ targetCall:
     TARGET INTEGERV SENSE      #TargetSense
   | TARGET COUNT                #TargetCount
     ;
+
 floorCall: 
     FLOOR SENSE;
+
 gpsCall: 
     GPS SENSE;
+
 infraredCall: 
     INFRARED numExpr SENSE;
+    
 bumperCall: 
     BUMPER SENSE;
 

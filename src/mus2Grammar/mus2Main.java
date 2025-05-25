@@ -41,18 +41,18 @@ public class mus2Main {
          }
          
          // analize
-         Analyzer visitor0 = new Analyzer();
-         if (visitor0.visit(tree)) {
-            System.out.println("Não houve erros!");
-         }
+         // Analyzer visitor0 = new Analyzer();
+         // if (visitor0.visit(tree)) {
+         //   System.out.println("Não houve erros!");
+         //}
          
          // compile
-         Compiler compiler = new Compiler();
+         mus2Compiler compiler = new mus2Compiler();
          ST code = compiler.visit(tree);
          // write to file
         String outputFileName = fileName + ".cpp";
          java.io.FileWriter fileWriter = new java.io.FileWriter(outputFileName);
-         fileWriter.write(code.toString());
+         fileWriter.write(code.render());
          fileWriter.close();
          
          System.out.println("Compilation successful! Output written to " + outputFileName);

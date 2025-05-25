@@ -229,9 +229,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
-   @Override public Boolean visitTurnFinishLedOff(mus2Parser.TurnFinishLedOffContext ctx) {
-      return true;
-   }
 
    @Override public Boolean visitWithCall(mus2Parser.WithCallContext ctx) {
       boolean res = true;
