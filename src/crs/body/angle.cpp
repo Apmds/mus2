@@ -51,5 +51,29 @@ float angle::normalize(const float angle) {
     return fixedAngle;
 }
 
+angle angle::operator+(const float other) const {
+    const float v = this->val + other;
+    return angle(normalize(v));
+}
 
+angle angle::operator-(const float other) const {
+    const float v = this->val - other;
+    return angle(normalize(v));
+}
 
+angle angle::operator*(const float other) const {
+    const float v = this->val * other;
+    return angle(normalize(v));
+}
+
+angle angle::operator/(const float other) const {
+    if (other == 0) {
+        throw std::runtime_error("Invalid angle operation: division by 0");
+    }
+    const float v = this->val / other;
+    return angle(normalize(v));
+}
+angle& angle::operator=(float other) {
+    val = other;
+    return *this;
+}

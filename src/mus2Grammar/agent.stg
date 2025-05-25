@@ -8,13 +8,17 @@ typeValue ::= [
    default:"null"
 ]
 
+castFromStr ::= [
+    "integer":"std::stoi",
+    "default":"std::stod"
+]
+
 //OVERALL AGENT + BEHAVIOUR STRUCTURE------------------------
 module(behbody,abody) ::= <<
 /*
  * Generated agent from mus2
  */
 
-#include "Mus2.h"
 #include "RobSock.h"
 #include "Motors.h"
 #include "SceneLoader.h"
@@ -42,7 +46,6 @@ commands(command) ::= <<
 abody(commands) ::= <<
 int main(int argc, char *argv[])
 {
-    Motors motors;
 
     <commands>
 
@@ -62,7 +65,6 @@ void <name><behbody>
 behbody(command, varArg) ::= <<
 (<if (varArg)><varArg; separator=", "><endif>)
 {
-   Motors motors;
 
    <commands(command)>
 }
@@ -123,20 +125,21 @@ GetCompassSensor()
 >>
 
 beaconSense(id) ::= <<
-GetBeaconSensor(<id>)
+GetBeaconSensor(<id>).beaconDir
 >>
 
 wait(duration) ::= <<
 MusUtils::wait(<duration>);
 >>
 
-rotate(speed,side) ::= <<
-rotate(<speed>,<side>);
+rotate(expr,side) ::= <<
+Motors::rotate(<expr>,<side>);
 <wait("1")>
 >>
 
+
 stop() ::= <<
-motors.stop();
+Motors::stop();
 <wait("1")>
 >>
 
@@ -145,7 +148,7 @@ SceneLoader::load(<name>)
 >>
 
 speed(speed) ::=<<
-motors.driveMotors(<speed>,<speed>)
+Motors::driveMotors(<speed>,<speed>);
 <wait("1")>
 >>
 
@@ -162,5 +165,13 @@ if (InitRobot(name, 0, host) == -1)
 >>
 
 cast(dtype, content) ::= <<
-(<typeValue.(dtype)>)(<content>)
+(<typeValue.(dtype)>)<content>
+>>
+
+castString(dtype,content) ::= <<
+<castFromStr.(dtype)>(<content>);
+>>
+
+cast2String(content) ::= <<
+std::to_string(<content>)
 >>

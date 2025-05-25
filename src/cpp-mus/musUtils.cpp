@@ -2,7 +2,6 @@
 #include <iostream>
 
 // Dependencies for simulation
-#include "Mus2.h"
 #include "RobSock.h"
 
 std::string MusUtils::read(const std::string& prompt) {

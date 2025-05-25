@@ -6,16 +6,40 @@
 class angle {
 
     private:
-        float val;
+        float val; // degrees, range: -180 to 180
 
     public:
 
         static float normalize(float angle);
-        explicit angle(const float val_) : val(val_) {};
+        explicit angle(const float val_) : val(normalize(val_)) {};
+        explicit angle() : val(0) {};
         angle operator + ( const angle& other) const;
         angle operator - ( const angle& other) const;
         angle operator * ( const angle& other) const;
         angle operator / ( const angle& other) const;
+        
+        angle& operator=(float other);
+        
+        angle operator + ( const float other) const;
+        angle operator - ( const float other) const;
+        angle operator * ( const float other) const;
+        angle operator / ( const float other) const;
+        
+        static float deg2rad(float deg) {
+            return deg * 3.14159265358979323846 / 180.0;
+        }
+        static float rad2deg(float rad) {
+            return rad * 180.0 / 3.14159265358979323846;
+        }
+        
+        operator float() const {
+            return val;
+        }
+        
+        operator double() const {
+            return static_cast<double>(val);
+        }
+        
         float getValue() const;
         virtual ~angle() = default;
 

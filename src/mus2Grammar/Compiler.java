@@ -5,97 +5,101 @@ import java.util.List;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-@SuppressWarnings("CheckReturnValue")
 public class Compiler extends mus2ParserBaseVisitor<ST> {
-   HashMap<String,String> typeAndVar = new HashMap<>();
+    protected HashMap<String,String> typeAndVar = new HashMap<>();
+    protected STGroup stg = null;
+    protected String withCallContext = null;
+    private String lastValCall_type = null;
 
-  @Override public ST visitMain(mus2Parser.MainContext ctx) {
-      stg = new STGroupFile("../templates/agent.stg");
-      ST res = stg.getInstanceOf("module");
+    // OK
+    @Override public ST visitMain(mus2Parser.MainContext ctx) {
+        stg = new STGroupFile("./agent.stg");
+        ST module = stg.getInstanceOf("module");
 
-      List<ST> behaviors = new ArrayList<>();
+        List<ST> behaviors = new ArrayList<>();
 
-      for (mus2Parser.CommandContext c : ctx.command()) {
-          mus2Parser.CommandTypeContext typeCtx = c.commandType();
+        for (mus2Parser.CommandContext command : ctx.command()) {
+            mus2Parser.CommandTypeContext typeCtx = command.commandType();
 
-          if (typeCtx.agentBlock() != null) {
-              ST agentBlock = visit(typeCtx.agentBlock());
-              res.add("abody", agentBlock);
-          } else if (typeCtx.behaviorBlock() != null) {
-              ST b = visit(typeCtx.behaviorBlock());
-              behaviors.add(b);
-          }
-      }
+            if (typeCtx.agentBlock() != null) {
+                ST agentBlock = visit(typeCtx.agentBlock());
+                module.add("abody", agentBlock);
+                continue;
+            }
 
-      res.add("behbody", behaviors);
-      return res;
-   }
+            ST behavior = visit(typeCtx.behaviorBlock());
+            behaviors.add(behavior);
 
-      @Override public ST visitCommand(mus2Parser.CommandContext ctx) {
-         return visitChildren(ctx);
-      }
+        }
 
-      @Override public ST visitCommandType(mus2Parser.CommandTypeContext ctx) {
-          return visitChildren(ctx);
-      }
+        module.add("behbody", behaviors);
+        return module;
+    }
 
-   @Override public ST visitAgentBlock(mus2Parser.AgentBlockContext ctx) {
+    @Override public ST visitCommand(mus2Parser.CommandContext ctx) {
+        return null; // No need to process command directly, handled in visitMain
+    }
+
+    @Override public ST visitCommandType(mus2Parser.CommandTypeContext ctx) {
+        return null; // No need to process command directly, handled in visitMain
+    }
+
+    // OK
+    @Override public ST visitAgentBlock(mus2Parser.AgentBlockContext ctx) {
        return visit(ctx.agentBody());
-   }
+    }
 
+   // OK
    @Override public ST visitBehaviorBlock(mus2Parser.BehaviorBlockContext ctx) {
       String name = ctx.NAME().getText();
-      ST res = stg.getInstanceOf("behavior");
-      res.add("name", name);
+      ST module = stg.getInstanceOf("behavior");
+      module.add("name", name);
 
-      res.add("behbody",visit(ctx.behaviorBody()));
+      module.add("behbody",visit(ctx.behaviorBody()));
 
-
-      return res;
+      return module;
    }
 
 
    @Override public ST visitAgentBody(mus2Parser.AgentBodyContext ctx) {
-      ST res = stg.getInstanceOf("abody");
+      ST module = stg.getInstanceOf("abody");
 
       ST commands = stg.getInstanceOf("commands");
       for (mus2Parser.BodyLineContext b : ctx.bodyLine()) {
           commands.add("command", visit(b));
       }
-      res.add("commands",commands);
-       return res;
+      module.add("commands",commands);
+       return module;
    }
 
 
-   @Override public ST visitBehaviorBody(mus2Parser.BehaviorBodyContext ctx) {
+    @Override public ST visitBehaviorBody(mus2Parser.BehaviorBodyContext ctx) {
 
-       ST res = stg.getInstanceOf("behbody");
-       for (mus2Parser.BodyLineContext b : ctx.bodyLine()) {
-           if (b.inputDef() != null) {
-               res.add("varArg",visit(b.inputDef()));
-           } else {
-               res.add("command",visit(b));
-           }
-       }
-       return res;
+        ST module = stg.getInstanceOf("behbody");
+        for (mus2Parser.BodyLineContext b : ctx.bodyLine()) {
+            if (b.inputDef() != null) {
+                module.add("varArg",visit(b.inputDef()));
+            } else {
+                module.add("command",visit(b));
+            }
+        }
+        return module;
    }
 
 
    @Override public ST visitBodyLine(mus2Parser.BodyLineContext ctx) {
-      ST res = null;
       return visitChildren(ctx);
-      //return res;
    }
 
    @Override public ST visitConnectCall(mus2Parser.ConnectCallContext ctx) {
-      ST res = stg.getInstanceOf("commands");
+      ST module = stg.getInstanceOf("commands");
       withCallContext = "connect";
-      res.add("command", visit(ctx.withCall()));
-      return res;
+      module.add("command", visit(ctx.withCall()));
+      return module;
    }
 
     @Override public ST visitVarDec(mus2Parser.VarDecContext ctx) {
-        ST res = stg.getInstanceOf("varDec");
+        ST module = stg.getInstanceOf("varDec");
 
         String varName = ctx.NAME().getText();
         String dtype = visit(ctx.dataType()).render(); // Get the type as string
@@ -103,149 +107,155 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
         typeAndVar.put(varName, dtype);
 
         if (ctx.EQUALS() != null) {
-            res.add("type", (ctx.VAR() != null) ? "\b" : ctx.CONST().getText());
-            res.add("dtype", dtype);
-            res.add("name", varName);
-            res.add("content", (ctx.valGet() != null) ?
+            module.add("type", (ctx.VAR() != null) ? "\b" : ctx.CONST().getText());
+            module.add("dtype", dtype);
+            module.add("name", varName);
+            module.add("content", (ctx.valGet() != null) ?
                     visit(ctx.valGet()) : visit(ctx.cast()));
         } else {
-            res.add("type", (ctx.VAR() != null) ? "\b" : ctx.CONST().getText());
-            res.add("dtype", dtype);
-            res.add("name", varName);
+            module.add("type", (ctx.VAR() != null) ? "\b" : ctx.CONST().getText());
+            module.add("dtype", dtype);
+            module.add("name", varName);
         }
 
-        return res;
+        return module;
     }
 
 
     @Override public ST visitVarAgn(mus2Parser.VarAgnContext ctx) {
-      ST res = stg.getInstanceOf("varAgn");
-      res.add("name", ctx.NAME().getText());
-      res.add("content", visit((ctx.valGet() != null) ? ctx.valGet() : ctx.cast()));
-      return res;
+      ST module = stg.getInstanceOf("varAgn");
+      module.add("name", ctx.NAME().getText());
+      module.add("content", visit((ctx.valGet() != null) ? ctx.valGet() : ctx.cast()));
+      return module;
    }
 
    @Override public ST visitWaitCall(mus2Parser.WaitCallContext ctx) {
-      ST res = stg.getInstanceOf("wait");
-      res.add("duration", visit(ctx.expr()));
-      return res;
+      ST module = stg.getInstanceOf("wait");
+      module.add("duration", visit(ctx.expr()));
+      return module;
    }
 
+    // TODO
    @Override public ST visitTurnFinishLedOn(mus2Parser.TurnFinishLedOnContext ctx) {
-      ST res = null;
       return visitChildren(ctx);
-      //return res;
    }
-
+   // TODO
    @Override public ST visitTurnFinishLedOff(mus2Parser.TurnFinishLedOffContext ctx) {
-      ST res = null;
       return visitChildren(ctx);
-      //return res;
    }
 
    @Override public ST visitWithCall(mus2Parser.WithCallContext ctx) {
-      ST res = null;
+      ST module = null;
       if (withCallContext != null)
           switch (withCallContext) {
               case "connect":
-                  res = stg.getInstanceOf("connect");
+                  module = stg.getInstanceOf("connect");
                   for (mus2Parser.ArgumentContext c : ctx.argument()) {
                       if (c.NAME().getText().equals("name")) {
-                          res.add("name", visit(c.valGet()));
+                          module.add("name", visit(c.valGet()));
                       }
                       if (c.NAME().getText().equals("host")) {
-                          res.add("host", visit(c.valGet()));
+                          module.add("host", visit(c.valGet()));
                       }
                   }
                   break;
           }
-      return res;
+      return module;
    }
 
    @Override public ST visitTwistCall(mus2Parser.TwistCallContext ctx) {
-      ST res = null;
+      ST module = null;
       return visitChildren(ctx);
-      //return res;
+      //return module;
    }
 
    @Override public ST visitRotateCall(mus2Parser.RotateCallContext ctx) {
-      ST res = stg.getInstanceOf("rotate");
-      res.add("speed",visit(ctx.expr()));
+      ST module = stg.getInstanceOf("rotate");
+      module.add("expr",visit(ctx.expr()));
       if(ctx.LEFT()!=null){
-        res.add("side",1);
+        module.add("side",1);
       }
       else{
-         res.add("side",2);
+         module.add("side",2);
       }
-      return res;
+      return module;
    }
 
    @Override public ST visitSpeedCall(mus2Parser.SpeedCallContext ctx) {
-       ST res = stg.getInstanceOf("speed");
-       res.add("speed",visit(ctx.expr()));
-       return res;
+       ST module = stg.getInstanceOf("speed");
+       module.add("speed",visit(ctx.expr()));
+       return module;
    }
 
    @Override public ST visitCompassCall(mus2Parser.CompassCallContext ctx) {
-      ST res = stg.getInstanceOf("compassSense");
-      return res;
+      ST module = stg.getInstanceOf("compassSense");
+      return module;
    }
 
    @Override public ST visitStopCall(mus2Parser.StopCallContext ctx) {
-      ST res = stg.getInstanceOf("stop");
-      return res;
+      ST module = stg.getInstanceOf("stop");
+      return module;
    }
 
    @Override public ST visitInputDef(mus2Parser.InputDefContext ctx) {
-       ST res = stg.getInstanceOf("varArg");
-       res.add("dtype", visit(ctx.dataType()));
-       res.add("name", ctx.NAME().getText());
-       return res;
+       ST module = stg.getInstanceOf("varArg");
+       module.add("dtype", visit(ctx.dataType()));
+       module.add("name", ctx.NAME().getText());
+       return module;
    }
 
    @Override public ST visitBeaconCall(mus2Parser.BeaconCallContext ctx) {
-      ST res = stg.getInstanceOf("beaconSense");
-      res.add("id",ctx.INTEGERV().getText());
-      return res;
+      ST module = stg.getInstanceOf("beaconSense");
+      module.add("id",ctx.INTEGERV().getText());
+      return module;
    }
 
    @Override public ST visitMusValue(mus2Parser.MusValueContext ctx) {
-      ST res = null;
+      ST module = null;
       return visitChildren(ctx);
-      //return res;
+      //return module;
    }
 /*
    @Override public ST visitMusVarSense(mus2Parser.MusVarSenseContext ctx) {
-      ST res = null;
+      ST module = null;
       return visitChildren(ctx);
-      //return res;
+      //return module;
    }
 */
    @Override public ST visitExprAddSub(mus2Parser.ExprAddSubContext ctx) {
-      ST res = stg.getInstanceOf("expression");
-      res.add("op1", ctx.op1.getText());
-      res.add("op", ctx.op.getText());
-      res.add("op2", ctx.op2.getText());
-      return res;
+      ST module = stg.getInstanceOf("expression");
+      if (lastValCall_type == "expr") {
+          lastValCall_type = "num";
+      }
+      module.add("op1", ctx.op1.getText());
+      module.add("op", ctx.op.getText());
+      module.add("op2", ctx.op2.getText());
+      return module;
    }
 
    @Override public ST visitExprName(mus2Parser.ExprNameContext ctx) {
-      return new ST(ctx.NAME().getText());
+       if (lastValCall_type == "expr") {
+           lastValCall_type = "var";
+       }
+       return new ST(ctx.NAME().getText());
    }
 
    @Override public ST visitExprMultDiv(mus2Parser.ExprMultDivContext ctx) {
-       ST res = stg.getInstanceOf("expression");
-       res.add("op1", ctx.op1.getText());
-       res.add("op", ctx.op.getText());
-       res.add("op2", ctx.op2.getText());
-       return res;
+       ST module = stg.getInstanceOf("expression");
+       if (lastValCall_type == "expr") {
+           lastValCall_type = "num";
+       }
+       module.add("op1", ctx.op1.getText());
+       module.add("op", ctx.op.getText());
+       module.add("op2", ctx.op2.getText());
+       return module;
    }
 
    @Override public ST visitExprArgumentValue(mus2Parser.ExprArgumentValueContext ctx) {
-      ST res = new ST("<op><val>");
-      res.add("op", (ctx.op == null) ? "" : ctx.op.getText());
-      res.add("val", visit(ctx.opType()));
-      return res;
+      ST module = new ST("<op><val>");
+      module.add("op", (ctx.op == null) ? "" : ctx.op.getText());
+      module.add("val", visit(ctx.opType()));
+      return module;
    }
 
    @Override public ST visitAngleType(mus2Parser.AngleTypeContext ctx) {
@@ -262,7 +272,7 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitStringType(mus2Parser.StringTypeContext ctx) {
        return new ST(ctx.STRING().getText());
-      //return res;
+      //return module;
    }
 
    @Override public ST visitSceneType(mus2Parser.SceneTypeContext ctx) {
@@ -270,9 +280,9 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitArgumentValue(mus2Parser.ArgumentValueContext ctx) {
-      ST res = null;
+      ST module = null;
       return visitChildren(ctx);
-      //return res;
+      //return module;
    }
 
    @Override public ST visitOpType(mus2Parser.OpTypeContext ctx) {
@@ -280,58 +290,61 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitValGetMusValue(mus2Parser.ValGetMusValueContext ctx) {
-      ST res = stg.getInstanceOf("text");
-      res.add("elem", visit(ctx.getChild(0)));
-      return res;
+      ST module = stg.getInstanceOf("text");
+      lastValCall_type = "musValue";
+      module.add("elem", visit(ctx.getChild(0)));
+      return module;
    }
 
    @Override public ST visitValGetRead(mus2Parser.ValGetReadContext ctx) {
-      ST res = null;
+      ST module = null;
+      lastValCall_type = "text";
       return visitChildren(ctx);
-      //return res;
    }
 
    @Override public ST visitValGetLoad(mus2Parser.ValGetLoadContext ctx) {
-      ST res = null;
-      return visitChildren(ctx);
-      //return res;
+       ST module = null;
+       lastValCall_type = "scene";
+       return visitChildren(ctx);
    }
 
    @Override public ST visitValGetExpr(mus2Parser.ValGetExprContext ctx) {
-      return visit(ctx.expr());
+        lastValCall_type = "expr";
+        return visit(ctx.expr());
    }
 
    @Override public ST visitValGetText(mus2Parser.ValGetTextContext ctx) {
-      ST res = new ST("<content>");
-      res.add("content", ctx.TEXT().getText());
-      return res;
+      ST module = new ST("<content>");
+      lastValCall_type = "text";
+      module.add("content", ctx.TEXT().getText());
+      return module;
    }
 
    @Override public ST visitValueCall(mus2Parser.ValueCallContext ctx) {
-      ST res = null;
+      ST module = null;
       return visitChildren(ctx);
-      //return res;
+      //return module;
    }
 
    @Override public ST visitLoadCall(mus2Parser.LoadCallContext ctx) {
-       ST res = stg.getInstanceOf("load");
+       ST module = stg.getInstanceOf("load");
        String name = ctx.NAME().getText();
-       res.add("name",name);
-       return res;
-      //return res;
+       module.add("name",name);
+       return module;
+      //return module;
    }
 
    @Override public ST visitReadCall(mus2Parser.ReadCallContext ctx) {
-      ST res = stg.getInstanceOf("readVar");
+      ST module = stg.getInstanceOf("readVar");
       String text = ctx.TEXT().getText();
-       res.add("text",text);
-      return res;
-      //return res;
+       module.add("text",text);
+      return module;
+      //return module;
    }
 
    @Override public ST visitRunCall(mus2Parser.RunCallContext ctx) {
-      ST res = stg.getInstanceOf("behRun");
-      res.add("behavior", ctx.NAME().getText());
+      ST module = stg.getInstanceOf("behRun");
+      module.add("behavior", ctx.NAME().getText());
 
       mus2Parser.WithCallContext withCtx = ctx.withCall();
       if (withCtx!=null){
@@ -340,15 +353,15 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
             ST arg = visit(argCtx);
             args.add(arg);
         }
-        res.add("args",args);
+        module.add("args",args);
       }
-      return res;
+      return module;
    }
 
    @Override public ST visitArgument(mus2Parser.ArgumentContext ctx) {
-      ST res = null;
+      ST module = null;
       return visitChildren(ctx);
-      //return res;
+      //return module;
    }
 
    @Override public ST visitPrintCall(mus2Parser.PrintCallContext ctx) {
@@ -357,34 +370,47 @@ public class Compiler extends mus2ParserBaseVisitor<ST> {
 
            String varName = ctx.valGet(0).getText(); // assumes valGet is a variable name
            if (typeAndVar.containsKey(varName) && typeAndVar.get(varName).equalsIgnoreCase("scene")) {
-               ST res = stg.getInstanceOf("printScene");
-               res.add("name", varName);
-               return res;
+               ST module = stg.getInstanceOf("printScene");
+               module.add("name", varName);
+               return module;
            }
 
            // fallback to printCall
-           ST res = stg.getInstanceOf("printCall");
-           res.add("content", value);
-           return res;
+           ST module = stg.getInstanceOf("printCall");
+           module.add("content", value);
+           return module;
        }
 
        // If more than one valGet, use default printCall with printFrag
-       ST res = stg.getInstanceOf("printCall");
+       ST module = stg.getInstanceOf("printCall");
        for (mus2Parser.ValGetContext val : ctx.valGet()) {
-           res.add("content", visit(val));
+           module.add("content", visit(val));
        }
-       return res;
+       return module;
    }
 
-   @Override public ST visitCast(mus2Parser.CastContext ctx) {
-       String dtype = ctx.dataType().getText();
-       ST value = visit(ctx.valGet());
-       ST res = stg.getInstanceOf("cast");
-       res.add("dtype", dtype.toLowerCase()); // Ensure it matches "typeValue" keys
-       res.add("content", value);
-       return res;
+   @Override
+   public ST visitCast(mus2Parser.CastContext ctx) {
+        String dtype = ctx.dataType().getText().trim();
+        ST value = visit(ctx.valGet());
+        ST module = null;
+        if (dtype.equals("string")){
+            module = stg.getInstanceOf("cast2String");
+            module.add("content", value);
+        }
+        else if ( (dtype.equals("real") || dtype.equals("angle") || dtype.equals("integer")) && lastValCall_type.equals("text") ){
+            module = stg.getInstanceOf("castString");
+            module.add("content", value);
+            module.add("dtype", dtype);
+
+        }
+        else{
+            module = stg.getInstanceOf("cast");
+            module.add("content", value);
+            module.add("dtype", dtype);
+        }
+        lastValCall_type = null;
+        return module;
    }
 
-   protected STGroup stg = null;
-   protected String withCallContext = null;
 }

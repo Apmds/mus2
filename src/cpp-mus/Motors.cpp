@@ -1,37 +1,30 @@
 #include "Motors.h"
-
 #include "RobSock.h"
 
-Motors::Motors() : current_left_speed(0), current_right_speed(0) {}
+double Motors::current_left_speed = 0.0;
+double Motors::current_right_speed = 0.0;
 
 double Motors::angularSpeedFromRad(double angle_rad)
 {
     return (angle_rad * 0.5) / 16;
 }
 
-void Motors::rotateFromRad(double angle_rad, unsigned int side)
-{
-    double speed = angularSpeedFromRad(angle_rad);
-    Motors::rotateFromRadPerSec(speed, side);
-}
-void Motors::rotateFromRad(double angle_rad)
-{
-    double speed = angularSpeedFromRad(angle_rad);
-    Motors::rotateFromRadPerSec(speed);
-}
-void Motors::rotateFromRadPerSec(double angular_speed, unsigned int side)
+
+void Motors::rotate(double angular_speed, unsigned int side)
 {
     // just twist with 0 linear speed
     if (side == 1)
-        this->twistLeft(angular_speed);
+        twistLeft(angular_speed);
     else
-        this->twistRight(angular_speed);
+        twistRight(angular_speed);
 }
-void Motors::rotateFromRadPerSec(double angular_speed)
-{
 
-    this->twistRight(angular_speed);
+
+void Motors::rotate(angle a, unsigned int side){
+    double speed = angularSpeedFromRad(angle::deg2rad(a.getValue()));
+    Motors::rotate(speed, side);
 }
+
 
 void Motors::setLeftSpeed(double speed)
 {
@@ -73,11 +66,10 @@ void Motors::twist(double linear_speed, double angular_speed){
 
 void Motors::twistLeft(double angular_speed){
     // 0 linear speed so that is no forward/backward movement
-    this->twist(0.0, angular_speed);
+    twist(0.0, angular_speed);
 }
-
 
 void Motors::twistRight(double angular_speed){
     // 0 linear speed so that is no forward/backward movement
-    this->twist(0.0, -angular_speed);
+    twist(0.0, angular_speed);
 }
