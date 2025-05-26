@@ -102,7 +102,7 @@ agent :
     connect with name = "Topo Gigio";
 
     /* store its starting spot */
-    var real start = GPS sense;
+    var point start = GPS sense;
 
     print "Visiting target areas\n";
 
