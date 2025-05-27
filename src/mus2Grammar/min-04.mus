@@ -1,0 +1,27 @@
+behavior b1:
+    input real spd; // Velocidade
+    input integer v1;
+
+    run b1 with spd = 1, v1 = 25;
+    spd := real(spd);
+    wait 50;
+
+    print spd;
+end
+
+behavior b2:
+
+end
+
+agent:
+
+connect with name="Pessoa",     host   = "127.0.0.1";
+    // comentário
+    
+    var integer z = 5 + integer(5.5);
+
+    var string hhhhhhhh = read "h: ";
+    var string str = "bruh" + hhhhhhhh;
+
+    turn finish led on;
+end

@@ -1,0 +1,59 @@
+#include "RobSock.h"
+#include "Motors.h"
+#include "SceneLoader.h"
+#include "musUtils.h"
+
+#include <stdio.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <cmath>
+#include <vector>
+#include <iostream>
+#include <string>
+
+void gotoTarget(double angularSpeed, int rotationTime, double linearSpeed, int aheadTime)
+{
+
+   std::cout << ".. Rotating until facing beacon 0\n";
+
+   Motors::rotate(angularSpeed,1);
+   MusUtils::wait(1);
+
+   Motors::driveMotors();
+   MusUtils::wait(1);
+   MusUtils::wait(rotationTime - 1);
+   std::cout << ".. Driving toward target, hopefully\n";
+
+   Motors::setSpeed(linearSpeed);
+
+   Motors::driveMotors();
+   MusUtils::wait(1);
+   MusUtils::wait(aheadTime - 1);
+   Motors::stop();
+   MusUtils::wait(1);
+}
+
+int main(int argc, char *argv[])
+{
+
+    /* connect to simulator */
+    const char * name = "Topo Gigio";
+    const char * host = "127.0.0.1";
+    if (InitRobot(name, 0, host) == -1)
+    {
+       fprintf(stderr, "Robot \"%s\" fail connecting to simulator @address \"%s\"\n", name, host);
+       exit(1);
+    }
+    MusUtils::wait(1);
+     angle alpha;
+    alpha = GetBeaconSensor(0).beaconDir;
+
+     int n= (int)MusUtils::read("Insert number of units to move forward: ");
+    gotoTarget();
+    Finish();
+    MusUtils::wait(1);
+
+
+    return 0;
+}

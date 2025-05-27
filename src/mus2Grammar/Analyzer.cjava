@@ -64,7 +64,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       currentCreatedBehavior = behaviorSymbol;  // Definir comportamento em criação
       return visit(ctx.behaviorBody());
    }
-
+///////////////////////////////////////////////////////////////////////////////////////////////////////////
    @Override public Boolean visitAgentBody(mus2Parser.AgentBodyContext ctx) {
       // Usar um novo contexto no corpo do comportamento
       symbolTableDown();
@@ -80,7 +80,8 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       symbolTableUp();
       return res;
    }
-
+   
+   
    @Override public Boolean visitBehaviorBody(mus2Parser.BehaviorBodyContext ctx) {
       // Usar um novo contexto no corpo do comportamento
       symbolTableDown();      
@@ -92,20 +93,61 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          
          res = res && result;
       }
-
+      
       symbolTableUp();
       return res;
    }
 
+   /**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation returns the result of calling
+	 * {@link #visitChildren} on {@code ctx}.</p>
+	 */
+	@Override public T visitBody(mus2Parser.BodyContext ctx) { return visitChildren(ctx); }
+
+   /**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation returns the result of calling
+	 * {@link #visitChildren} on {@code ctx}.</p>
+	 */
+	@Override public T visitBodyContent(mus2Parser.BodyContentContext ctx) { return visitChildren(ctx); }
+
+   ///////////////////////////////////////////////////////////////////////////////////////////////////////////
+
    @Override public Boolean visitBodyLine(mus2Parser.BodyLineContext ctx) {
       return visit(ctx.getChild(0));      // Visitar a linha
    }
+
+   /**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation returns the result of calling
+	 * {@link #visitChildren} on {@code ctx}.</p>
+	 */
+	@Override public T visitMoveCall(mus2Parser.MoveCallContext ctx) { return visitChildren(ctx); }
+	/**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation returns the result of calling
+	 * {@link #visitChildren} on {@code ctx}.</p>
+	 */
+	@Override public T visitMoveContent(mus2Parser.MoveContentContext ctx) { return visitChildren(ctx); }
 
    @Override public Boolean visitConnectCall(mus2Parser.ConnectCallContext ctx) {
       // Comportamento atual hardcoded
       currentCalledBehavior = (BehaviorSymbol) symbolTable.getSymbol("connect");
       return visit(ctx.withCall());
    }
+
+   /**
+	 * {@inheritDoc}
+	 *
+	 * <p>The default implementation returns the result of calling
+	 * {@link #visitChildren} on {@code ctx}.</p>
+	 */
+	@Override public T visitDec(mus2Parser.DecContext ctx) { return visitChildren(ctx); } //TODO
 
    @Override public Boolean visitVarDec(mus2Parser.VarDecContext ctx) {
       // Verificar se já foi declarado nexte contexto
@@ -280,7 +322,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
    @Override public Boolean visitTwistCall(mus2Parser.TwistCallContext ctx) {
-      return true;
+      return true; // TODO
    }
 
    @Override public Boolean visitRotateCall(mus2Parser.RotateCallContext ctx) {

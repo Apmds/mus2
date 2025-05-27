@@ -124,7 +124,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
       // get params
       int side = (ctx.LEFT() != null) ? -1 : 1;
-      ST angular_speed = visit(ctx.numExpr());
+      ST angular_speed = visit(ctx.expr());
 
       // fill module
       module.add("side",side);
@@ -166,7 +166,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       if (ctx.EQUALS() != null){
 
          // process and add expr
-         ST content = visit(ctx.anyExpr());
+         ST content = visit(ctx.expr());
          dec.add("content",content);
       }
 
@@ -181,14 +181,10 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       module.add("name",name);
 
       // process content
-      ST content = visit(ctx.anyExpr());
+      ST content = visit(ctx.expr());
       module.add("content",content);
 
       return module;
-   }
-
-   @Override public ST visitExprNum(mus2Parser.ExprNumContext ctx) {
-      return visitChildren(ctx);
    }
 
    @Override public ST visitExprPoint(mus2Parser.ExprPointContext ctx) {
@@ -207,7 +203,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       module.add("name",name);
 
       //index
-      ST i = visit(ctx.numExpr());
+      ST i = visit(ctx.expr());
       module.add("i",i);
 
       return module;
@@ -223,7 +219,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitExprList(mus2Parser.ExprListContext ctx) {
       ArrayList<ST>content = new ArrayList<>();
-      for ( mus2Parser.AnyExprContext c : ctx.anyExpr()){
+      for ( mus2Parser.ExprContext c : ctx.expr()){
          content.add(visit(c));
       }
 
@@ -240,7 +236,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitWaitCall(mus2Parser.WaitCallContext ctx) {
       ST module = stg.getInstanceOf("wait");
-      module.add("duration", visit(ctx.numExpr()));
+      module.add("duration", visit(ctx.expr()));
       return module;
    }
 
@@ -274,10 +270,10 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
             module = stg.getInstanceOf("connect");
             for (mus2Parser.ArgumentContext c : ctx.argument()) {
                if (c.NAME().getText().equals("name")) {
-                  module.add("name", visit(c.anyExpr()));
+                  module.add("name", visit(c.expr()));
                }
                if (c.NAME().getText().equals("host")) {
-                  module.add("host", visit(c.anyExpr()));
+                  module.add("host", visit(c.expr()));
                }
             }
          }
@@ -287,7 +283,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitRotateCall(mus2Parser.RotateCallContext ctx) {
       ST module = stg.getInstanceOf("rotate");
       int side = (ctx.LEFT() != null )? -1 : 1;
-      module.add("expr",visit(ctx.numExpr()));
+      module.add("expr",visit(ctx.expr()));
       module.add("side",side);
 
       return module;
@@ -295,7 +291,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitSpeedCall(mus2Parser.SpeedCallContext ctx) {
       ST module = stg.getInstanceOf("speed");
-      module.add("speed",visit(ctx.numExpr()));
+      module.add("speed",visit(ctx.expr()));
       return module;
    }
 
@@ -316,7 +312,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitBeaconSense(mus2Parser.BeaconSenseContext ctx) {
       ST module = stg.getInstanceOf("beaconSense");
-      module.add("id",visit(ctx.numExpr()));
+      module.add("id",visit(ctx.expr()));
       return module;
    }
 
@@ -339,8 +335,8 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitPointFromExpr(mus2Parser.PointFromExprContext ctx) {
 
       // find x and y
-      ST x = visit(ctx.numExpr(0));
-      ST y = visit(ctx.numExpr(1));
+      ST x = visit(ctx.expr(0));
+      ST y = visit(ctx.expr(1));
 
       // create point
       ST module =  stg.getInstanceOf("point");
@@ -382,7 +378,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitNumExprCast(mus2Parser.NumExprCastContext ctx) {
       String dtype = ctx.dataType().getText().trim();
-      ST value = visit(ctx.anyExpr());
+      ST value = visit(ctx.expr());
       ST module = null;
       if (dtype.equals("string")){
          module = stg.getInstanceOf("cast2String");
@@ -408,7 +404,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitUnarySign(mus2Parser.UnarySignContext ctx) {
-      ST val = visit(ctx.numExpr());
+      ST val = visit(ctx.expr());
 
       ST st = new ST("<sg><val>");
       st.add("sg", ctx.op.getText());
@@ -426,7 +422,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitNumExprParenthesis(mus2Parser.NumExprParenthesisContext ctx) {
       ST module = new ST("(<val>)");
-      module.add("val",visit(ctx.numExpr()) );
+      module.add("val",visit(ctx.expr()) );
       return module;
    }
 
@@ -435,9 +431,9 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       if (lastValCall_type.equals("expr")) {
          lastValCall_type = "num";
       }
-      module.add("op1", ctx.op1.getText());
+      module.add("op1", visit(ctx.op1));
       module.add("op", ctx.op.getText());
-      module.add("op2", ctx.op2.getText());
+      module.add("op2", visit(ctx.op2));
       return module;
    }
 
@@ -466,7 +462,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitNumExprToDegrees(mus2Parser.NumExprToDegreesContext ctx) {
       ST module = stg.getInstanceOf("degrees");
-      module.add("val", visit(ctx.numExpr()));
+      module.add("val", visit(ctx.expr()));
 
       return module;
    }
@@ -479,7 +475,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       String op = ctx.op.getText();
 
       ST module = stg.getInstanceOf("prefix");
-      ST val = visit(ctx.numExpr());
+      ST val = visit(ctx.expr());
       module.add("op",op);
       module.add("val",val);
 
@@ -513,7 +509,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       String op = ctx.op.getText();
 
       ST module = stg.getInstanceOf("postfix");
-      ST val = visit(ctx.numExpr());
+      ST val = visit(ctx.expr());
       module.add("op",op);
       module.add("val",val);
 
@@ -536,9 +532,9 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       if (lastValCall_type.equals("expr")) {
          lastValCall_type = "num";
       }
-      module.add("op1", ctx.op1.getText());
+      module.add("op1", visit(ctx.op1));
+      module.add("op2", visit(ctx.op2));
       module.add("op", ctx.op.getText());
-      module.add("op2", ctx.op2.getText());
       return module;
    }
 
@@ -557,7 +553,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitAtan(mus2Parser.AtanContext ctx) {
-      ST val = visit(ctx.numExpr());
+      ST val = visit(ctx.expr());
       ST module = stg.getInstanceOf("atan");
       module.add("val",val);
       return module;
@@ -652,7 +648,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitPrintCall(mus2Parser.PrintCallContext ctx) {
       ST module = stg.getInstanceOf("printCall");
-      for (mus2Parser.AnyExprContext val : ctx.anyExpr()) {
+      for (mus2Parser.ExprContext val : ctx.expr()) {
          module.add("content", visit(val));
       }
       return module;
@@ -664,7 +660,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitWhileCall(mus2Parser.WhileCallContext ctx) {
-      ST condition = visit(ctx.numExpr());
+      ST condition = visit(ctx.expr());
       ST body = visit(ctx.body());
       ST module = stg.getInstanceOf("while");
       module.add("cond",condition);
@@ -677,7 +673,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       List<ST> parts = new ArrayList<>();
 
       // visit if statement
-      ST cond0 = visit(ctx.numExpr(0));
+      ST cond0 = visit(ctx.expr(0));
       ST body0 = visit(ctx.body(0));
 
       ST ifPart = stg.getInstanceOf("if");
@@ -688,7 +684,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       // visit elif statements
       int num_elifs = ctx.IF().size() -1;
       for ( int i = 0; i < num_elifs; ++i ){
-         ST condei = visit ( ctx.numExpr(i+1));
+         ST condei = visit ( ctx.expr(i+1));
          ST bodyei = visit(ctx.body(i+1));
          ST elif = stg.getInstanceOf("elif");
          elif.add("cond",condei);
@@ -713,7 +709,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitForeachCall(mus2Parser.ForeachCallContext ctx) {
       String varName = ctx.NAME().getText();
-      ST source = visit(ctx.anyExpr());
+      ST source = visit(ctx.expr());
       ST body = visit(ctx.body());
 
       ST module = stg.getInstanceOf("foreach");

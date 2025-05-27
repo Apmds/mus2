@@ -1,4 +1,4 @@
-// Generated from /home/alex/Desktop/Uni/C/Projeto/comp2425-mus2-a1/src/mus2Grammar/mus2Parser.g4 by ANTLR 4.13.1
+// Generated from /home/apmds/Documents/UA/2o_ano/2o_semestre/C/Projeto/comp2425-mus2-a1/src/mus2Grammar/mus2Parser.g4 by ANTLR 4.13.1
 import org.antlr.v4.runtime.atn.*;
 import org.antlr.v4.runtime.dfa.DFA;
 import org.antlr.v4.runtime.*;
@@ -18,29 +18,42 @@ public class mus2Parser extends Parser {
 	public static final int
 		LOAD=1, READ=2, AGENT=3, END=4, COLON=5, SEMICOLON=6, RUN=7, CONNECT=8, 
 		WITH=9, PRINT=10, VAR=11, CONST=12, COMMA=13, BEHAVIOR=14, WAIT=15, ROTATE=16, 
-		LEFT=17, RIGHT=18, AT=19, TURN=20, FINISH=21, LED=22, SPEED=23, STOP=24, 
-		INPUT=25, COMPASS=26, SENSE=27, BEACON=28, TWIST=29, LP=30, RP=31, ON=32, 
-		OFF=33, ANGLE=34, REAL=35, INTEGER=36, STRING=37, SCENE=38, INTEGERV=39, 
-		REALV=40, TEXT=41, NAME=42, ADD=43, SUB=44, MUL=45, DIV=46, EQUALS=47, 
-		ASSIGNOP=48, LINE_COMMENT=49, BLOCK_COMMENT=50, WS=51, ERROR=52;
+		LEFT=17, RIGHT=18, AT=19, TURN=20, FINISH=21, VISITING=22, RETURNING=23, 
+		LED=24, SPEED=25, STOP=26, INPUT=27, COMPASS=28, SENSE=29, BEACON=30, 
+		COUNT=31, TWIST=32, ALIAS=33, WHILE=34, IF=35, ELSE=36, FOREACH=37, IN=38, 
+		TARGET=39, FLOOR=40, GPS=41, INFRARED=42, BUMPER=43, DEGREES=44, LP=45, 
+		RP=46, LPR=47, RPR=48, ON=49, OFF=50, ANGLE=51, REAL=52, INTEGER=53, STRING=54, 
+		SCENE=55, BOOLEAN=56, POINT=57, POSE=58, LISTOF=59, ADD=60, SUB=61, MUL=62, 
+		DIV=63, EQUALS=64, ASSIGNOP=65, PLUSPLUS=66, MINUSMINUS=67, MOD=68, DOT=69, 
+		DISTANCE=70, ATAN=71, SHIFTLEFT=72, SHIFTRIGHT=73, BITWISEAND=74, BITWISEXOR=75, 
+		BITWISEOR=76, LOGICALAND=77, LOGICALOR=78, BOOLEANDIFFERENT=79, LESSTHAN=80, 
+		LESSOREQUALS=81, MORETHAN=82, MOREOREQUALS=83, X=84, Y=85, H=86, POSITION=87, 
+		ID=88, WALLS=89, CORNERS=90, BEACONS=91, TARGETS=92, SPOTS=93, INTEGERV=94, 
+		REALV=95, TEXT=96, NAME=97, BOOLEANV=98, POINTV=99, POSEV=100, LINE_COMMENT=101, 
+		BLOCK_COMMENT=102, WS=103, ERROR=104;
 	public static final int
 		RULE_main = 0, RULE_command = 1, RULE_commandType = 2, RULE_agentBlock = 3, 
-		RULE_behaviorBlock = 4, RULE_agentBody = 5, RULE_behaviorBody = 6, RULE_bodyLine = 7, 
-		RULE_connectCall = 8, RULE_varDec = 9, RULE_varAgn = 10, RULE_waitCall = 11, 
-		RULE_turnCall = 12, RULE_withCall = 13, RULE_twistCall = 14, RULE_rotateCall = 15, 
-		RULE_speedCall = 16, RULE_compassCall = 17, RULE_stopCall = 18, RULE_inputDef = 19, 
-		RULE_beaconCall = 20, RULE_musValue = 21, RULE_musVar = 22, RULE_expr = 23, 
-		RULE_dataType = 24, RULE_argumentValue = 25, RULE_opType = 26, RULE_valGet = 27, 
-		RULE_valueCall = 28, RULE_loadCall = 29, RULE_readCall = 30, RULE_runCall = 31, 
-		RULE_argument = 32, RULE_printCall = 33, RULE_cast = 34;
+		RULE_behaviorBlock = 4, RULE_body = 5, RULE_bodyContent = 6, RULE_bodyLine = 7, 
+		RULE_moveCall = 8, RULE_moveContent = 9, RULE_twistCall = 10, RULE_connectCall = 11, 
+		RULE_dec = 12, RULE_varDec = 13, RULE_varAgn = 14, RULE_waitCall = 15, 
+		RULE_ledCall = 16, RULE_withCall = 17, RULE_rotateCall = 18, RULE_speedCall = 19, 
+		RULE_compassCall = 20, RULE_stopCall = 21, RULE_inputDef = 22, RULE_beaconCall = 23, 
+		RULE_musValue = 24, RULE_point = 25, RULE_pointOperation = 26, RULE_cast = 27, 
+		RULE_expr = 28, RULE_memberAccess = 29, RULE_member = 30, RULE_dataType = 31, 
+		RULE_textExpr = 32, RULE_loadCall = 33, RULE_readCall = 34, RULE_runCall = 35, 
+		RULE_argument = 36, RULE_printCall = 37, RULE_aliasDef = 38, RULE_whileCall = 39, 
+		RULE_ifCall = 40, RULE_foreachCall = 41, RULE_targetCall = 42, RULE_floorCall = 43, 
+		RULE_gpsCall = 44, RULE_infraredCall = 45, RULE_bumperCall = 46;
 	private static String[] makeRuleNames() {
 		return new String[] {
-			"main", "command", "commandType", "agentBlock", "behaviorBlock", "agentBody", 
-			"behaviorBody", "bodyLine", "connectCall", "varDec", "varAgn", "waitCall", 
-			"turnCall", "withCall", "twistCall", "rotateCall", "speedCall", "compassCall", 
-			"stopCall", "inputDef", "beaconCall", "musValue", "musVar", "expr", "dataType", 
-			"argumentValue", "opType", "valGet", "valueCall", "loadCall", "readCall", 
-			"runCall", "argument", "printCall", "cast"
+			"main", "command", "commandType", "agentBlock", "behaviorBlock", "body", 
+			"bodyContent", "bodyLine", "moveCall", "moveContent", "twistCall", "connectCall", 
+			"dec", "varDec", "varAgn", "waitCall", "ledCall", "withCall", "rotateCall", 
+			"speedCall", "compassCall", "stopCall", "inputDef", "beaconCall", "musValue", 
+			"point", "pointOperation", "cast", "expr", "memberAccess", "member", 
+			"dataType", "textExpr", "loadCall", "readCall", "runCall", "argument", 
+			"printCall", "aliasDef", "whileCall", "ifCall", "foreachCall", "targetCall", 
+			"floorCall", "gpsCall", "infraredCall", "bumperCall"
 		};
 	}
 	public static final String[] ruleNames = makeRuleNames();
@@ -50,10 +63,16 @@ public class mus2Parser extends Parser {
 			null, "'load'", "'read'", "'agent'", "'end'", "':'", "';'", "'run'", 
 			"'connect'", "'with'", "'print'", "'var'", "'const'", "','", "'behavior'", 
 			"'wait'", "'rotate'", "'left'", "'right'", "'at'", "'turn'", "'finish'", 
-			"'led'", "'speed'", "'stop'", "'input'", "'compass'", "'sense'", "'beacon'", 
-			"'twist'", "'('", "')'", "'on'", "'off'", "'angle'", "'real'", "'integer'", 
-			"'string'", "'scene'", null, null, null, null, "'+'", "'-'", "'*'", "'/'", 
-			"'='", "':='"
+			"'visiting'", "'returning'", "'led'", "'speed'", "'stop'", "'input'", 
+			"'compass'", "'sense'", "'beacon'", "'count'", "'twist'", "'alias'", 
+			"'while'", "'if'", "'else'", "'for each'", "'in'", "'target'", "'floor'", 
+			"'GPS'", "'infrared'", "'bumper'", "'degrees'", "'('", "')'", "'['", 
+			"']'", "'on'", "'off'", "'angle'", "'real'", "'integer'", "'string'", 
+			"'scene'", "'boolean'", "'point'", "'pose'", "'list of'", "'+'", "'-'", 
+			"'*'", "'/'", "'='", "':='", "'++'", "'--'", "'%'", "'.'", "'<->'", "'atan'", 
+			"'<<'", "'>>'", "'&'", "'^'", "'|'", "'and'", "'or'", "'<>'", "'<'", 
+			"'<='", "'>'", "'>='", "'x'", "'y'", "'h'", "'position'", "'id'", "'walls'", 
+			"'corners'", "'beacons'", "'targets'", "'spots'"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
@@ -61,11 +80,18 @@ public class mus2Parser extends Parser {
 		return new String[] {
 			null, "LOAD", "READ", "AGENT", "END", "COLON", "SEMICOLON", "RUN", "CONNECT", 
 			"WITH", "PRINT", "VAR", "CONST", "COMMA", "BEHAVIOR", "WAIT", "ROTATE", 
-			"LEFT", "RIGHT", "AT", "TURN", "FINISH", "LED", "SPEED", "STOP", "INPUT", 
-			"COMPASS", "SENSE", "BEACON", "TWIST", "LP", "RP", "ON", "OFF", "ANGLE", 
-			"REAL", "INTEGER", "STRING", "SCENE", "INTEGERV", "REALV", "TEXT", "NAME", 
-			"ADD", "SUB", "MUL", "DIV", "EQUALS", "ASSIGNOP", "LINE_COMMENT", "BLOCK_COMMENT", 
-			"WS", "ERROR"
+			"LEFT", "RIGHT", "AT", "TURN", "FINISH", "VISITING", "RETURNING", "LED", 
+			"SPEED", "STOP", "INPUT", "COMPASS", "SENSE", "BEACON", "COUNT", "TWIST", 
+			"ALIAS", "WHILE", "IF", "ELSE", "FOREACH", "IN", "TARGET", "FLOOR", "GPS", 
+			"INFRARED", "BUMPER", "DEGREES", "LP", "RP", "LPR", "RPR", "ON", "OFF", 
+			"ANGLE", "REAL", "INTEGER", "STRING", "SCENE", "BOOLEAN", "POINT", "POSE", 
+			"LISTOF", "ADD", "SUB", "MUL", "DIV", "EQUALS", "ASSIGNOP", "PLUSPLUS", 
+			"MINUSMINUS", "MOD", "DOT", "DISTANCE", "ATAN", "SHIFTLEFT", "SHIFTRIGHT", 
+			"BITWISEAND", "BITWISEXOR", "BITWISEOR", "LOGICALAND", "LOGICALOR", "BOOLEANDIFFERENT", 
+			"LESSTHAN", "LESSOREQUALS", "MORETHAN", "MOREOREQUALS", "X", "Y", "H", 
+			"POSITION", "ID", "WALLS", "CORNERS", "BEACONS", "TARGETS", "SPOTS", 
+			"INTEGERV", "REALV", "TEXT", "NAME", "BOOLEANV", "POINTV", "POSEV", "LINE_COMMENT", 
+			"BLOCK_COMMENT", "WS", "ERROR"
 		};
 	}
 	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
@@ -141,21 +167,21 @@ public class mus2Parser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(73);
+			setState(97);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while (_la==AGENT || _la==BEHAVIOR) {
 				{
 				{
-				setState(70);
+				setState(94);
 				command();
 				}
 				}
-				setState(75);
+				setState(99);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(76);
+			setState(100);
 			match(EOF);
 			}
 		}
@@ -187,7 +213,7 @@ public class mus2Parser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(78);
+			setState(102);
 			commandType();
 			}
 		}
@@ -220,20 +246,20 @@ public class mus2Parser extends Parser {
 		CommandTypeContext _localctx = new CommandTypeContext(_ctx, getState());
 		enterRule(_localctx, 4, RULE_commandType);
 		try {
-			setState(82);
+			setState(106);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case AGENT:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(80);
+				setState(104);
 				agentBlock();
 				}
 				break;
 			case BEHAVIOR:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(81);
+				setState(105);
 				behaviorBlock();
 				}
 				break;
@@ -256,8 +282,8 @@ public class mus2Parser extends Parser {
 	public static class AgentBlockContext extends ParserRuleContext {
 		public TerminalNode AGENT() { return getToken(mus2Parser.AGENT, 0); }
 		public TerminalNode COLON() { return getToken(mus2Parser.COLON, 0); }
-		public AgentBodyContext agentBody() {
-			return getRuleContext(AgentBodyContext.class,0);
+		public BodyContext body() {
+			return getRuleContext(BodyContext.class,0);
 		}
 		public TerminalNode END() { return getToken(mus2Parser.END, 0); }
 		public AgentBlockContext(ParserRuleContext parent, int invokingState) {
@@ -272,13 +298,13 @@ public class mus2Parser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(84);
+			setState(108);
 			match(AGENT);
-			setState(85);
+			setState(109);
 			match(COLON);
-			setState(86);
-			agentBody();
-			setState(87);
+			setState(110);
+			body();
+			setState(111);
 			match(END);
 			}
 		}
@@ -298,10 +324,20 @@ public class mus2Parser extends Parser {
 		public TerminalNode BEHAVIOR() { return getToken(mus2Parser.BEHAVIOR, 0); }
 		public TerminalNode NAME() { return getToken(mus2Parser.NAME, 0); }
 		public TerminalNode COLON() { return getToken(mus2Parser.COLON, 0); }
-		public BehaviorBodyContext behaviorBody() {
-			return getRuleContext(BehaviorBodyContext.class,0);
+		public BodyContext body() {
+			return getRuleContext(BodyContext.class,0);
 		}
 		public TerminalNode END() { return getToken(mus2Parser.END, 0); }
+		public List<InputDefContext> inputDef() {
+			return getRuleContexts(InputDefContext.class);
+		}
+		public InputDefContext inputDef(int i) {
+			return getRuleContext(InputDefContext.class,i);
+		}
+		public List<TerminalNode> SEMICOLON() { return getTokens(mus2Parser.SEMICOLON); }
+		public TerminalNode SEMICOLON(int i) {
+			return getToken(mus2Parser.SEMICOLON, i);
+		}
 		public BehaviorBlockContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -311,18 +347,35 @@ public class mus2Parser extends Parser {
 	public final BehaviorBlockContext behaviorBlock() throws RecognitionException {
 		BehaviorBlockContext _localctx = new BehaviorBlockContext(_ctx, getState());
 		enterRule(_localctx, 8, RULE_behaviorBlock);
+		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(89);
+			setState(113);
 			match(BEHAVIOR);
-			setState(90);
+			setState(114);
 			match(NAME);
-			setState(91);
+			setState(115);
 			match(COLON);
-			setState(92);
-			behaviorBody();
-			setState(93);
+			setState(121);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			while (_la==INPUT) {
+				{
+				{
+				setState(116);
+				inputDef();
+				setState(117);
+				match(SEMICOLON);
+				}
+				}
+				setState(123);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+			}
+			setState(124);
+			body();
+			setState(125);
 			match(END);
 			}
 		}
@@ -338,51 +391,37 @@ public class mus2Parser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class AgentBodyContext extends ParserRuleContext {
-		public List<TerminalNode> SEMICOLON() { return getTokens(mus2Parser.SEMICOLON); }
-		public TerminalNode SEMICOLON(int i) {
-			return getToken(mus2Parser.SEMICOLON, i);
+	public static class BodyContext extends ParserRuleContext {
+		public List<BodyContentContext> bodyContent() {
+			return getRuleContexts(BodyContentContext.class);
 		}
-		public List<BodyLineContext> bodyLine() {
-			return getRuleContexts(BodyLineContext.class);
+		public BodyContentContext bodyContent(int i) {
+			return getRuleContext(BodyContentContext.class,i);
 		}
-		public BodyLineContext bodyLine(int i) {
-			return getRuleContext(BodyLineContext.class,i);
-		}
-		public AgentBodyContext(ParserRuleContext parent, int invokingState) {
+		public BodyContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_agentBody; }
+		@Override public int getRuleIndex() { return RULE_body; }
 	}
 
-	public final AgentBodyContext agentBody() throws RecognitionException {
-		AgentBodyContext _localctx = new AgentBodyContext(_ctx, getState());
-		enterRule(_localctx, 10, RULE_agentBody);
+	public final BodyContext body() throws RecognitionException {
+		BodyContext _localctx = new BodyContext(_ctx, getState());
+		enterRule(_localctx, 10, RULE_body);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(101);
+			setState(130);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 4398643256768L) != 0)) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 201965280640L) != 0) || _la==NAME) {
 				{
 				{
-				setState(96);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 4398643256704L) != 0)) {
-					{
-					setState(95);
-					bodyLine();
-					}
-				}
-
-				setState(98);
-				match(SEMICOLON);
+				setState(127);
+				bodyContent();
 				}
 				}
-				setState(103);
+				setState(132);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
@@ -400,54 +439,79 @@ public class mus2Parser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class BehaviorBodyContext extends ParserRuleContext {
-		public List<TerminalNode> SEMICOLON() { return getTokens(mus2Parser.SEMICOLON); }
-		public TerminalNode SEMICOLON(int i) {
-			return getToken(mus2Parser.SEMICOLON, i);
+	public static class BodyContentContext extends ParserRuleContext {
+		public BodyLineContext bodyLine() {
+			return getRuleContext(BodyLineContext.class,0);
 		}
-		public List<BodyLineContext> bodyLine() {
-			return getRuleContexts(BodyLineContext.class);
+		public TerminalNode SEMICOLON() { return getToken(mus2Parser.SEMICOLON, 0); }
+		public WhileCallContext whileCall() {
+			return getRuleContext(WhileCallContext.class,0);
 		}
-		public BodyLineContext bodyLine(int i) {
-			return getRuleContext(BodyLineContext.class,i);
+		public IfCallContext ifCall() {
+			return getRuleContext(IfCallContext.class,0);
 		}
-		public BehaviorBodyContext(ParserRuleContext parent, int invokingState) {
+		public ForeachCallContext foreachCall() {
+			return getRuleContext(ForeachCallContext.class,0);
+		}
+		public BodyContentContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_behaviorBody; }
+		@Override public int getRuleIndex() { return RULE_bodyContent; }
 	}
 
-	public final BehaviorBodyContext behaviorBody() throws RecognitionException {
-		BehaviorBodyContext _localctx = new BehaviorBodyContext(_ctx, getState());
-		enterRule(_localctx, 12, RULE_behaviorBody);
-		int _la;
+	public final BodyContentContext bodyContent() throws RecognitionException {
+		BodyContentContext _localctx = new BodyContentContext(_ctx, getState());
+		enterRule(_localctx, 12, RULE_bodyContent);
 		try {
-			enterOuterAlt(_localctx, 1);
-			{
-			setState(110);
+			setState(139);
 			_errHandler.sync(this);
-			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & 4398643256768L) != 0)) {
+			switch (_input.LA(1)) {
+			case RUN:
+			case CONNECT:
+			case PRINT:
+			case VAR:
+			case CONST:
+			case WAIT:
+			case ROTATE:
+			case TURN:
+			case SPEED:
+			case STOP:
+			case TWIST:
+			case ALIAS:
+			case NAME:
+				enterOuterAlt(_localctx, 1);
 				{
 				{
-				setState(105);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-				if ((((_la) & ~0x3f) == 0 && ((1L << _la) & 4398643256704L) != 0)) {
-					{
-					setState(104);
-					bodyLine();
-					}
-				}
-
-				setState(107);
+				setState(133);
+				bodyLine();
+				setState(134);
 				match(SEMICOLON);
 				}
 				}
-				setState(112);
-				_errHandler.sync(this);
-				_la = _input.LA(1);
-			}
+				break;
+			case WHILE:
+				enterOuterAlt(_localctx, 2);
+				{
+				setState(136);
+				whileCall();
+				}
+				break;
+			case IF:
+				enterOuterAlt(_localctx, 3);
+				{
+				setState(137);
+				ifCall();
+				}
+				break;
+			case FOREACH:
+				enterOuterAlt(_localctx, 4);
+				{
+				setState(138);
+				foreachCall();
+				}
+				break;
+			default:
+				throw new NoViableAltException(this);
 			}
 		}
 		catch (RecognitionException re) {
@@ -469,20 +533,11 @@ public class mus2Parser extends Parser {
 		public PrintCallContext printCall() {
 			return getRuleContext(PrintCallContext.class,0);
 		}
-		public SpeedCallContext speedCall() {
-			return getRuleContext(SpeedCallContext.class,0);
-		}
 		public WaitCallContext waitCall() {
 			return getRuleContext(WaitCallContext.class,0);
 		}
-		public RotateCallContext rotateCall() {
-			return getRuleContext(RotateCallContext.class,0);
-		}
-		public TurnCallContext turnCall() {
-			return getRuleContext(TurnCallContext.class,0);
-		}
-		public TwistCallContext twistCall() {
-			return getRuleContext(TwistCallContext.class,0);
+		public LedCallContext ledCall() {
+			return getRuleContext(LedCallContext.class,0);
 		}
 		public VarDecContext varDec() {
 			return getRuleContext(VarDecContext.class,0);
@@ -496,8 +551,11 @@ public class mus2Parser extends Parser {
 		public RunCallContext runCall() {
 			return getRuleContext(RunCallContext.class,0);
 		}
-		public InputDefContext inputDef() {
-			return getRuleContext(InputDefContext.class,0);
+		public AliasDefContext aliasDef() {
+			return getRuleContext(AliasDefContext.class,0);
+		}
+		public MoveCallContext moveCall() {
+			return getRuleContext(MoveCallContext.class,0);
 		}
 		public BodyLineContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -509,96 +567,248 @@ public class mus2Parser extends Parser {
 		BodyLineContext _localctx = new BodyLineContext(_ctx, getState());
 		enterRule(_localctx, 14, RULE_bodyLine);
 		try {
-			setState(125);
+			setState(151);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case CONNECT:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(113);
+				setState(141);
 				connectCall();
 				}
 				break;
 			case PRINT:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(114);
+				setState(142);
 				printCall();
 				}
 				break;
-			case SPEED:
+			case WAIT:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(115);
-				speedCall();
-				}
-				break;
-			case WAIT:
-				enterOuterAlt(_localctx, 4);
-				{
-				setState(116);
+				setState(143);
 				waitCall();
 				}
 				break;
-			case ROTATE:
-				enterOuterAlt(_localctx, 5);
-				{
-				setState(117);
-				rotateCall();
-				}
-				break;
 			case TURN:
-				enterOuterAlt(_localctx, 6);
+				enterOuterAlt(_localctx, 4);
 				{
-				setState(118);
-				turnCall();
-				}
-				break;
-			case TWIST:
-				enterOuterAlt(_localctx, 7);
-				{
-				setState(119);
-				twistCall();
+				setState(144);
+				ledCall();
 				}
 				break;
 			case VAR:
 			case CONST:
-				enterOuterAlt(_localctx, 8);
+				enterOuterAlt(_localctx, 5);
 				{
-				setState(120);
+				setState(145);
 				varDec();
 				}
 				break;
 			case NAME:
-				enterOuterAlt(_localctx, 9);
+				enterOuterAlt(_localctx, 6);
 				{
-				setState(121);
+				setState(146);
 				varAgn();
 				}
 				break;
 			case STOP:
-				enterOuterAlt(_localctx, 10);
+				enterOuterAlt(_localctx, 7);
 				{
-				setState(122);
+				setState(147);
 				stopCall();
 				}
 				break;
 			case RUN:
-				enterOuterAlt(_localctx, 11);
+				enterOuterAlt(_localctx, 8);
 				{
-				setState(123);
+				setState(148);
 				runCall();
 				}
 				break;
-			case INPUT:
-				enterOuterAlt(_localctx, 12);
+			case ALIAS:
+				enterOuterAlt(_localctx, 9);
 				{
-				setState(124);
-				inputDef();
+				setState(149);
+				aliasDef();
+				}
+				break;
+			case ROTATE:
+			case SPEED:
+			case TWIST:
+				enterOuterAlt(_localctx, 10);
+				{
+				setState(150);
+				moveCall();
 				}
 				break;
 			default:
 				throw new NoViableAltException(this);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class MoveCallContext extends ParserRuleContext {
+		public List<MoveContentContext> moveContent() {
+			return getRuleContexts(MoveContentContext.class);
+		}
+		public MoveContentContext moveContent(int i) {
+			return getRuleContext(MoveContentContext.class,i);
+		}
+		public List<TerminalNode> ADD() { return getTokens(mus2Parser.ADD); }
+		public TerminalNode ADD(int i) {
+			return getToken(mus2Parser.ADD, i);
+		}
+		public MoveCallContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_moveCall; }
+	}
+
+	public final MoveCallContext moveCall() throws RecognitionException {
+		MoveCallContext _localctx = new MoveCallContext(_ctx, getState());
+		enterRule(_localctx, 16, RULE_moveCall);
+		int _la;
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(153);
+			moveContent();
+			setState(158);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			while (_la==ADD) {
+				{
+				{
+				setState(154);
+				match(ADD);
+				setState(155);
+				moveContent();
+				}
+				}
+				setState(160);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+			}
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class MoveContentContext extends ParserRuleContext {
+		public SpeedCallContext speedCall() {
+			return getRuleContext(SpeedCallContext.class,0);
+		}
+		public RotateCallContext rotateCall() {
+			return getRuleContext(RotateCallContext.class,0);
+		}
+		public TwistCallContext twistCall() {
+			return getRuleContext(TwistCallContext.class,0);
+		}
+		public MoveContentContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_moveContent; }
+	}
+
+	public final MoveContentContext moveContent() throws RecognitionException {
+		MoveContentContext _localctx = new MoveContentContext(_ctx, getState());
+		enterRule(_localctx, 18, RULE_moveContent);
+		try {
+			setState(164);
+			_errHandler.sync(this);
+			switch (_input.LA(1)) {
+			case SPEED:
+				enterOuterAlt(_localctx, 1);
+				{
+				setState(161);
+				speedCall();
+				}
+				break;
+			case ROTATE:
+				enterOuterAlt(_localctx, 2);
+				{
+				setState(162);
+				rotateCall();
+				}
+				break;
+			case TWIST:
+				enterOuterAlt(_localctx, 3);
+				{
+				setState(163);
+				twistCall();
+				}
+				break;
+			default:
+				throw new NoViableAltException(this);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class TwistCallContext extends ParserRuleContext {
+		public TerminalNode TWIST() { return getToken(mus2Parser.TWIST, 0); }
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
+		}
+		public TerminalNode LEFT() { return getToken(mus2Parser.LEFT, 0); }
+		public TerminalNode RIGHT() { return getToken(mus2Parser.RIGHT, 0); }
+		public TwistCallContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_twistCall; }
+	}
+
+	public final TwistCallContext twistCall() throws RecognitionException {
+		TwistCallContext _localctx = new TwistCallContext(_ctx, getState());
+		enterRule(_localctx, 20, RULE_twistCall);
+		int _la;
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(166);
+			match(TWIST);
+			setState(167);
+			_la = _input.LA(1);
+			if ( !(_la==LEFT || _la==RIGHT) ) {
+			_errHandler.recoverInline(this);
+			}
+			else {
+				if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
+				_errHandler.reportMatch(this);
+				consume();
+			}
+			setState(168);
+			expr(0);
 			}
 		}
 		catch (RecognitionException re) {
@@ -626,13 +836,13 @@ public class mus2Parser extends Parser {
 
 	public final ConnectCallContext connectCall() throws RecognitionException {
 		ConnectCallContext _localctx = new ConnectCallContext(_ctx, getState());
-		enterRule(_localctx, 16, RULE_connectCall);
+		enterRule(_localctx, 22, RULE_connectCall);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(127);
+			setState(170);
 			match(CONNECT);
-			setState(128);
+			setState(171);
 			withCall();
 			}
 		}
@@ -648,19 +858,61 @@ public class mus2Parser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class VarDecContext extends ParserRuleContext {
+	public static class DecContext extends ParserRuleContext {
 		public DataTypeContext dataType() {
 			return getRuleContext(DataTypeContext.class,0);
 		}
 		public TerminalNode NAME() { return getToken(mus2Parser.NAME, 0); }
-		public TerminalNode EQUALS() { return getToken(mus2Parser.EQUALS, 0); }
 		public TerminalNode VAR() { return getToken(mus2Parser.VAR, 0); }
 		public TerminalNode CONST() { return getToken(mus2Parser.CONST, 0); }
-		public ValGetContext valGet() {
-			return getRuleContext(ValGetContext.class,0);
+		public DecContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
 		}
-		public CastContext cast() {
-			return getRuleContext(CastContext.class,0);
+		@Override public int getRuleIndex() { return RULE_dec; }
+	}
+
+	public final DecContext dec() throws RecognitionException {
+		DecContext _localctx = new DecContext(_ctx, getState());
+		enterRule(_localctx, 24, RULE_dec);
+		int _la;
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(173);
+			_la = _input.LA(1);
+			if ( !(_la==VAR || _la==CONST) ) {
+			_errHandler.recoverInline(this);
+			}
+			else {
+				if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
+				_errHandler.reportMatch(this);
+				consume();
+			}
+			setState(174);
+			dataType();
+			setState(175);
+			match(NAME);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class VarDecContext extends ParserRuleContext {
+		public DecContext dec() {
+			return getRuleContext(DecContext.class,0);
+		}
+		public TerminalNode EQUALS() { return getToken(mus2Parser.EQUALS, 0); }
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
 		}
 		public VarDecContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -670,83 +922,25 @@ public class mus2Parser extends Parser {
 
 	public final VarDecContext varDec() throws RecognitionException {
 		VarDecContext _localctx = new VarDecContext(_ctx, getState());
-		enterRule(_localctx, 18, RULE_varDec);
+		enterRule(_localctx, 26, RULE_varDec);
 		int _la;
 		try {
-			setState(142);
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(177);
+			dec();
+			setState(180);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,8,_ctx) ) {
-			case 1:
-				enterOuterAlt(_localctx, 1);
+			_la = _input.LA(1);
+			if (_la==EQUALS) {
 				{
-				setState(130);
-				_la = _input.LA(1);
-				if ( !(_la==VAR || _la==CONST) ) {
-				_errHandler.recoverInline(this);
-				}
-				else {
-					if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-					_errHandler.reportMatch(this);
-					consume();
-				}
-				setState(131);
-				dataType();
-				setState(132);
-				match(NAME);
-				setState(133);
+				setState(178);
 				match(EQUALS);
-				setState(136);
-				_errHandler.sync(this);
-				switch (_input.LA(1)) {
-				case LOAD:
-				case READ:
-				case COMPASS:
-				case BEACON:
-				case INTEGERV:
-				case REALV:
-				case TEXT:
-				case NAME:
-				case ADD:
-				case SUB:
-					{
-					setState(134);
-					valGet();
-					}
-					break;
-				case ANGLE:
-				case REAL:
-				case INTEGER:
-				case STRING:
-				case SCENE:
-					{
-					setState(135);
-					cast();
-					}
-					break;
-				default:
-					throw new NoViableAltException(this);
+				setState(179);
+				expr(0);
 				}
-				}
-				break;
-			case 2:
-				enterOuterAlt(_localctx, 2);
-				{
-				setState(138);
-				_la = _input.LA(1);
-				if ( !(_la==VAR || _la==CONST) ) {
-				_errHandler.recoverInline(this);
-				}
-				else {
-					if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-					_errHandler.reportMatch(this);
-					consume();
-				}
-				setState(139);
-				dataType();
-				setState(140);
-				match(NAME);
-				}
-				break;
+			}
+
 			}
 		}
 		catch (RecognitionException re) {
@@ -764,11 +958,8 @@ public class mus2Parser extends Parser {
 	public static class VarAgnContext extends ParserRuleContext {
 		public TerminalNode NAME() { return getToken(mus2Parser.NAME, 0); }
 		public TerminalNode ASSIGNOP() { return getToken(mus2Parser.ASSIGNOP, 0); }
-		public ValGetContext valGet() {
-			return getRuleContext(ValGetContext.class,0);
-		}
-		public CastContext cast() {
-			return getRuleContext(CastContext.class,0);
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
 		}
 		public VarAgnContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -778,45 +969,16 @@ public class mus2Parser extends Parser {
 
 	public final VarAgnContext varAgn() throws RecognitionException {
 		VarAgnContext _localctx = new VarAgnContext(_ctx, getState());
-		enterRule(_localctx, 20, RULE_varAgn);
+		enterRule(_localctx, 28, RULE_varAgn);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(144);
+			setState(182);
 			match(NAME);
-			setState(145);
+			setState(183);
 			match(ASSIGNOP);
-			setState(148);
-			_errHandler.sync(this);
-			switch (_input.LA(1)) {
-			case LOAD:
-			case READ:
-			case COMPASS:
-			case BEACON:
-			case INTEGERV:
-			case REALV:
-			case TEXT:
-			case NAME:
-			case ADD:
-			case SUB:
-				{
-				setState(146);
-				valGet();
-				}
-				break;
-			case ANGLE:
-			case REAL:
-			case INTEGER:
-			case STRING:
-			case SCENE:
-				{
-				setState(147);
-				cast();
-				}
-				break;
-			default:
-				throw new NoViableAltException(this);
-			}
+			setState(184);
+			expr(0);
 			}
 		}
 		catch (RecognitionException re) {
@@ -844,13 +1006,13 @@ public class mus2Parser extends Parser {
 
 	public final WaitCallContext waitCall() throws RecognitionException {
 		WaitCallContext _localctx = new WaitCallContext(_ctx, getState());
-		enterRule(_localctx, 22, RULE_waitCall);
+		enterRule(_localctx, 30, RULE_waitCall);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(150);
+			setState(186);
 			match(WAIT);
-			setState(151);
+			setState(187);
 			expr(0);
 			}
 		}
@@ -866,66 +1028,90 @@ public class mus2Parser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class TurnCallContext extends ParserRuleContext {
-		public TurnCallContext(ParserRuleContext parent, int invokingState) {
+	public static class LedCallContext extends ParserRuleContext {
+		public LedCallContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_turnCall; }
+		@Override public int getRuleIndex() { return RULE_ledCall; }
 	 
-		public TurnCallContext() { }
-		public void copyFrom(TurnCallContext ctx) {
+		public LedCallContext() { }
+		public void copyFrom(LedCallContext ctx) {
 			super.copyFrom(ctx);
 		}
 	}
 	@SuppressWarnings("CheckReturnValue")
-	public static class TurnFinishLedOnContext extends TurnCallContext {
+	public static class TurnLedOffContext extends LedCallContext {
+		public Token led;
 		public TerminalNode TURN() { return getToken(mus2Parser.TURN, 0); }
-		public TerminalNode FINISH() { return getToken(mus2Parser.FINISH, 0); }
-		public TerminalNode LED() { return getToken(mus2Parser.LED, 0); }
-		public TerminalNode ON() { return getToken(mus2Parser.ON, 0); }
-		public TurnFinishLedOnContext(TurnCallContext ctx) { copyFrom(ctx); }
-	}
-	@SuppressWarnings("CheckReturnValue")
-	public static class TurnFinishLedOffContext extends TurnCallContext {
-		public TerminalNode TURN() { return getToken(mus2Parser.TURN, 0); }
-		public TerminalNode FINISH() { return getToken(mus2Parser.FINISH, 0); }
 		public TerminalNode LED() { return getToken(mus2Parser.LED, 0); }
 		public TerminalNode OFF() { return getToken(mus2Parser.OFF, 0); }
-		public TurnFinishLedOffContext(TurnCallContext ctx) { copyFrom(ctx); }
+		public TerminalNode VISITING() { return getToken(mus2Parser.VISITING, 0); }
+		public TerminalNode RETURNING() { return getToken(mus2Parser.RETURNING, 0); }
+		public TurnLedOffContext(LedCallContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class TurnLedOnContext extends LedCallContext {
+		public Token led;
+		public TerminalNode TURN() { return getToken(mus2Parser.TURN, 0); }
+		public TerminalNode LED() { return getToken(mus2Parser.LED, 0); }
+		public TerminalNode ON() { return getToken(mus2Parser.ON, 0); }
+		public TerminalNode FINISH() { return getToken(mus2Parser.FINISH, 0); }
+		public TerminalNode VISITING() { return getToken(mus2Parser.VISITING, 0); }
+		public TerminalNode RETURNING() { return getToken(mus2Parser.RETURNING, 0); }
+		public TurnLedOnContext(LedCallContext ctx) { copyFrom(ctx); }
 	}
 
-	public final TurnCallContext turnCall() throws RecognitionException {
-		TurnCallContext _localctx = new TurnCallContext(_ctx, getState());
-		enterRule(_localctx, 24, RULE_turnCall);
+	public final LedCallContext ledCall() throws RecognitionException {
+		LedCallContext _localctx = new LedCallContext(_ctx, getState());
+		enterRule(_localctx, 32, RULE_ledCall);
+		int _la;
 		try {
-			setState(161);
+			setState(197);
 			_errHandler.sync(this);
-			switch ( getInterpreter().adaptivePredict(_input,10,_ctx) ) {
+			switch ( getInterpreter().adaptivePredict(_input,9,_ctx) ) {
 			case 1:
-				_localctx = new TurnFinishLedOnContext(_localctx);
+				_localctx = new TurnLedOnContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(153);
+				setState(189);
 				match(TURN);
-				setState(154);
-				match(FINISH);
-				setState(155);
+				setState(190);
+				((TurnLedOnContext)_localctx).led = _input.LT(1);
+				_la = _input.LA(1);
+				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & 14680064L) != 0)) ) {
+					((TurnLedOnContext)_localctx).led = (Token)_errHandler.recoverInline(this);
+				}
+				else {
+					if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
+					_errHandler.reportMatch(this);
+					consume();
+				}
+				setState(191);
 				match(LED);
-				setState(156);
+				setState(192);
 				match(ON);
 				}
 				break;
 			case 2:
-				_localctx = new TurnFinishLedOffContext(_localctx);
+				_localctx = new TurnLedOffContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(157);
+				setState(193);
 				match(TURN);
-				setState(158);
-				match(FINISH);
-				setState(159);
+				setState(194);
+				((TurnLedOffContext)_localctx).led = _input.LT(1);
+				_la = _input.LA(1);
+				if ( !(_la==VISITING || _la==RETURNING) ) {
+					((TurnLedOffContext)_localctx).led = (Token)_errHandler.recoverInline(this);
+				}
+				else {
+					if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
+					_errHandler.reportMatch(this);
+					consume();
+				}
+				setState(195);
 				match(LED);
-				setState(160);
+				setState(196);
 				match(OFF);
 				}
 				break;
@@ -963,76 +1149,33 @@ public class mus2Parser extends Parser {
 
 	public final WithCallContext withCall() throws RecognitionException {
 		WithCallContext _localctx = new WithCallContext(_ctx, getState());
-		enterRule(_localctx, 26, RULE_withCall);
+		enterRule(_localctx, 34, RULE_withCall);
 		try {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(163);
+			setState(199);
 			match(WITH);
-			setState(169);
+			setState(205);
 			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,11,_ctx);
+			_alt = getInterpreter().adaptivePredict(_input,10,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					{
 					{
-					setState(164);
+					setState(200);
 					argument();
-					setState(165);
+					setState(201);
 					match(COMMA);
 					}
 					} 
 				}
-				setState(171);
+				setState(207);
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,11,_ctx);
+				_alt = getInterpreter().adaptivePredict(_input,10,_ctx);
 			}
-			setState(172);
+			setState(208);
 			argument();
-			}
-		}
-		catch (RecognitionException re) {
-			_localctx.exception = re;
-			_errHandler.reportError(this, re);
-			_errHandler.recover(this, re);
-		}
-		finally {
-			exitRule();
-		}
-		return _localctx;
-	}
-
-	@SuppressWarnings("CheckReturnValue")
-	public static class TwistCallContext extends ParserRuleContext {
-		public TerminalNode TWIST() { return getToken(mus2Parser.TWIST, 0); }
-		public TerminalNode LEFT() { return getToken(mus2Parser.LEFT, 0); }
-		public TerminalNode RIGHT() { return getToken(mus2Parser.RIGHT, 0); }
-		public TwistCallContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_twistCall; }
-	}
-
-	public final TwistCallContext twistCall() throws RecognitionException {
-		TwistCallContext _localctx = new TwistCallContext(_ctx, getState());
-		enterRule(_localctx, 28, RULE_twistCall);
-		int _la;
-		try {
-			enterOuterAlt(_localctx, 1);
-			{
-			setState(174);
-			match(TWIST);
-			setState(175);
-			_la = _input.LA(1);
-			if ( !(_la==LEFT || _la==RIGHT) ) {
-			_errHandler.recoverInline(this);
-			}
-			else {
-				if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-				_errHandler.reportMatch(this);
-				consume();
-			}
 			}
 		}
 		catch (RecognitionException re) {
@@ -1063,19 +1206,19 @@ public class mus2Parser extends Parser {
 
 	public final RotateCallContext rotateCall() throws RecognitionException {
 		RotateCallContext _localctx = new RotateCallContext(_ctx, getState());
-		enterRule(_localctx, 30, RULE_rotateCall);
+		enterRule(_localctx, 36, RULE_rotateCall);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(177);
+			setState(210);
 			match(ROTATE);
-			setState(179);
+			setState(212);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==LEFT || _la==RIGHT) {
 				{
-				setState(178);
+				setState(211);
 				_la = _input.LA(1);
 				if ( !(_la==LEFT || _la==RIGHT) ) {
 				_errHandler.recoverInline(this);
@@ -1088,9 +1231,9 @@ public class mus2Parser extends Parser {
 				}
 			}
 
-			setState(181);
+			setState(214);
 			match(AT);
-			setState(182);
+			setState(215);
 			expr(0);
 			}
 		}
@@ -1120,15 +1263,15 @@ public class mus2Parser extends Parser {
 
 	public final SpeedCallContext speedCall() throws RecognitionException {
 		SpeedCallContext _localctx = new SpeedCallContext(_ctx, getState());
-		enterRule(_localctx, 32, RULE_speedCall);
+		enterRule(_localctx, 38, RULE_speedCall);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(184);
+			setState(217);
 			match(SPEED);
-			setState(185);
+			setState(218);
 			match(AT);
-			setState(186);
+			setState(219);
 			expr(0);
 			}
 		}
@@ -1146,9 +1289,7 @@ public class mus2Parser extends Parser {
 	@SuppressWarnings("CheckReturnValue")
 	public static class CompassCallContext extends ParserRuleContext {
 		public TerminalNode COMPASS() { return getToken(mus2Parser.COMPASS, 0); }
-		public MusVarContext musVar() {
-			return getRuleContext(MusVarContext.class,0);
-		}
+		public TerminalNode SENSE() { return getToken(mus2Parser.SENSE, 0); }
 		public CompassCallContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -1157,14 +1298,14 @@ public class mus2Parser extends Parser {
 
 	public final CompassCallContext compassCall() throws RecognitionException {
 		CompassCallContext _localctx = new CompassCallContext(_ctx, getState());
-		enterRule(_localctx, 34, RULE_compassCall);
+		enterRule(_localctx, 40, RULE_compassCall);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(188);
+			setState(221);
 			match(COMPASS);
-			setState(189);
-			musVar();
+			setState(222);
+			match(SENSE);
 			}
 		}
 		catch (RecognitionException re) {
@@ -1189,11 +1330,11 @@ public class mus2Parser extends Parser {
 
 	public final StopCallContext stopCall() throws RecognitionException {
 		StopCallContext _localctx = new StopCallContext(_ctx, getState());
-		enterRule(_localctx, 36, RULE_stopCall);
+		enterRule(_localctx, 42, RULE_stopCall);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(191);
+			setState(224);
 			match(STOP);
 			}
 		}
@@ -1223,15 +1364,15 @@ public class mus2Parser extends Parser {
 
 	public final InputDefContext inputDef() throws RecognitionException {
 		InputDefContext _localctx = new InputDefContext(_ctx, getState());
-		enterRule(_localctx, 38, RULE_inputDef);
+		enterRule(_localctx, 44, RULE_inputDef);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(193);
+			setState(226);
 			match(INPUT);
-			setState(194);
+			setState(227);
 			dataType();
-			setState(195);
+			setState(228);
 			match(NAME);
 			}
 		}
@@ -1248,29 +1389,61 @@ public class mus2Parser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class BeaconCallContext extends ParserRuleContext {
-		public TerminalNode BEACON() { return getToken(mus2Parser.BEACON, 0); }
-		public TerminalNode INTEGERV() { return getToken(mus2Parser.INTEGERV, 0); }
-		public MusVarContext musVar() {
-			return getRuleContext(MusVarContext.class,0);
-		}
 		public BeaconCallContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_beaconCall; }
+	 
+		public BeaconCallContext() { }
+		public void copyFrom(BeaconCallContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class BeaconCountContext extends BeaconCallContext {
+		public TerminalNode BEACON() { return getToken(mus2Parser.BEACON, 0); }
+		public TerminalNode COUNT() { return getToken(mus2Parser.COUNT, 0); }
+		public BeaconCountContext(BeaconCallContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class BeaconSenseContext extends BeaconCallContext {
+		public TerminalNode BEACON() { return getToken(mus2Parser.BEACON, 0); }
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
+		}
+		public TerminalNode SENSE() { return getToken(mus2Parser.SENSE, 0); }
+		public BeaconSenseContext(BeaconCallContext ctx) { copyFrom(ctx); }
 	}
 
 	public final BeaconCallContext beaconCall() throws RecognitionException {
 		BeaconCallContext _localctx = new BeaconCallContext(_ctx, getState());
-		enterRule(_localctx, 40, RULE_beaconCall);
+		enterRule(_localctx, 46, RULE_beaconCall);
 		try {
-			enterOuterAlt(_localctx, 1);
-			{
-			setState(197);
-			match(BEACON);
-			setState(198);
-			match(INTEGERV);
-			setState(199);
-			musVar();
+			setState(236);
+			_errHandler.sync(this);
+			switch ( getInterpreter().adaptivePredict(_input,12,_ctx) ) {
+			case 1:
+				_localctx = new BeaconSenseContext(_localctx);
+				enterOuterAlt(_localctx, 1);
+				{
+				setState(230);
+				match(BEACON);
+				setState(231);
+				expr(0);
+				setState(232);
+				match(SENSE);
+				}
+				break;
+			case 2:
+				_localctx = new BeaconCountContext(_localctx);
+				enterOuterAlt(_localctx, 2);
+				{
+				setState(234);
+				match(BEACON);
+				setState(235);
+				match(COUNT);
+				}
+				break;
 			}
 		}
 		catch (RecognitionException re) {
@@ -1292,6 +1465,21 @@ public class mus2Parser extends Parser {
 		public BeaconCallContext beaconCall() {
 			return getRuleContext(BeaconCallContext.class,0);
 		}
+		public TargetCallContext targetCall() {
+			return getRuleContext(TargetCallContext.class,0);
+		}
+		public FloorCallContext floorCall() {
+			return getRuleContext(FloorCallContext.class,0);
+		}
+		public GpsCallContext gpsCall() {
+			return getRuleContext(GpsCallContext.class,0);
+		}
+		public InfraredCallContext infraredCall() {
+			return getRuleContext(InfraredCallContext.class,0);
+		}
+		public BumperCallContext bumperCall() {
+			return getRuleContext(BumperCallContext.class,0);
+		}
 		public MusValueContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
@@ -1300,23 +1488,58 @@ public class mus2Parser extends Parser {
 
 	public final MusValueContext musValue() throws RecognitionException {
 		MusValueContext _localctx = new MusValueContext(_ctx, getState());
-		enterRule(_localctx, 42, RULE_musValue);
+		enterRule(_localctx, 48, RULE_musValue);
 		try {
-			setState(203);
+			setState(245);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case COMPASS:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(201);
+				setState(238);
 				compassCall();
 				}
 				break;
 			case BEACON:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(202);
+				setState(239);
 				beaconCall();
+				}
+				break;
+			case TARGET:
+				enterOuterAlt(_localctx, 3);
+				{
+				setState(240);
+				targetCall();
+				}
+				break;
+			case FLOOR:
+				enterOuterAlt(_localctx, 4);
+				{
+				setState(241);
+				floorCall();
+				}
+				break;
+			case GPS:
+				enterOuterAlt(_localctx, 5);
+				{
+				setState(242);
+				gpsCall();
+				}
+				break;
+			case INFRARED:
+				enterOuterAlt(_localctx, 6);
+				{
+				setState(243);
+				infraredCall();
+				}
+				break;
+			case BUMPER:
+				enterOuterAlt(_localctx, 7);
+				{
+				setState(244);
+				bumperCall();
 				}
 				break;
 			default:
@@ -1335,32 +1558,214 @@ public class mus2Parser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class MusVarContext extends ParserRuleContext {
-		public MusVarContext(ParserRuleContext parent, int invokingState) {
+	public static class PointContext extends ParserRuleContext {
+		public PointContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_musVar; }
+		@Override public int getRuleIndex() { return RULE_point; }
 	 
-		public MusVarContext() { }
-		public void copyFrom(MusVarContext ctx) {
+		public PointContext() { }
+		public void copyFrom(PointContext ctx) {
 			super.copyFrom(ctx);
 		}
 	}
 	@SuppressWarnings("CheckReturnValue")
-	public static class MusVarSenseContext extends MusVarContext {
-		public TerminalNode SENSE() { return getToken(mus2Parser.SENSE, 0); }
-		public MusVarSenseContext(MusVarContext ctx) { copyFrom(ctx); }
+	public static class PointFromMemberAccessContext extends PointContext {
+		public MemberAccessContext memberAccess() {
+			return getRuleContext(MemberAccessContext.class,0);
+		}
+		public PointFromMemberAccessContext(PointContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class PointVarContext extends PointContext {
+		public TerminalNode NAME() { return getToken(mus2Parser.NAME, 0); }
+		public PointVarContext(PointContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class PointFromExprContext extends PointContext {
+		public TerminalNode LP() { return getToken(mus2Parser.LP, 0); }
+		public List<ExprContext> expr() {
+			return getRuleContexts(ExprContext.class);
+		}
+		public ExprContext expr(int i) {
+			return getRuleContext(ExprContext.class,i);
+		}
+		public TerminalNode COMMA() { return getToken(mus2Parser.COMMA, 0); }
+		public TerminalNode RP() { return getToken(mus2Parser.RP, 0); }
+		public PointFromExprContext(PointContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class PointDirectContext extends PointContext {
+		public TerminalNode POINTV() { return getToken(mus2Parser.POINTV, 0); }
+		public PointDirectContext(PointContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class PointGpsContext extends PointContext {
+		public GpsCallContext gpsCall() {
+			return getRuleContext(GpsCallContext.class,0);
+		}
+		public PointGpsContext(PointContext ctx) { copyFrom(ctx); }
 	}
 
-	public final MusVarContext musVar() throws RecognitionException {
-		MusVarContext _localctx = new MusVarContext(_ctx, getState());
-		enterRule(_localctx, 44, RULE_musVar);
+	public final PointContext point() throws RecognitionException {
+		PointContext _localctx = new PointContext(_ctx, getState());
+		enterRule(_localctx, 50, RULE_point);
 		try {
-			_localctx = new MusVarSenseContext(_localctx);
+			setState(257);
+			_errHandler.sync(this);
+			switch ( getInterpreter().adaptivePredict(_input,14,_ctx) ) {
+			case 1:
+				_localctx = new PointVarContext(_localctx);
+				enterOuterAlt(_localctx, 1);
+				{
+				setState(247);
+				match(NAME);
+				}
+				break;
+			case 2:
+				_localctx = new PointFromMemberAccessContext(_localctx);
+				enterOuterAlt(_localctx, 2);
+				{
+				setState(248);
+				memberAccess();
+				}
+				break;
+			case 3:
+				_localctx = new PointFromExprContext(_localctx);
+				enterOuterAlt(_localctx, 3);
+				{
+				setState(249);
+				match(LP);
+				setState(250);
+				expr(0);
+				setState(251);
+				match(COMMA);
+				setState(252);
+				expr(0);
+				setState(253);
+				match(RP);
+				}
+				break;
+			case 4:
+				_localctx = new PointDirectContext(_localctx);
+				enterOuterAlt(_localctx, 4);
+				{
+				setState(255);
+				match(POINTV);
+				}
+				break;
+			case 5:
+				_localctx = new PointGpsContext(_localctx);
+				enterOuterAlt(_localctx, 5);
+				{
+				setState(256);
+				gpsCall();
+				}
+				break;
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class PointOperationContext extends ParserRuleContext {
+		public PointOperationContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_pointOperation; }
+	 
+		public PointOperationContext() { }
+		public void copyFrom(PointOperationContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class PointDistanceContext extends PointOperationContext {
+		public Token op;
+		public List<PointContext> point() {
+			return getRuleContexts(PointContext.class);
+		}
+		public PointContext point(int i) {
+			return getRuleContext(PointContext.class,i);
+		}
+		public TerminalNode DISTANCE() { return getToken(mus2Parser.DISTANCE, 0); }
+		public PointDistanceContext(PointOperationContext ctx) { copyFrom(ctx); }
+	}
+
+	public final PointOperationContext pointOperation() throws RecognitionException {
+		PointOperationContext _localctx = new PointOperationContext(_ctx, getState());
+		enterRule(_localctx, 52, RULE_pointOperation);
+		try {
+			_localctx = new PointDistanceContext(_localctx);
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(205);
-			match(SENSE);
+			setState(259);
+			point();
+			setState(260);
+			((PointDistanceContext)_localctx).op = match(DISTANCE);
+			setState(261);
+			point();
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class CastContext extends ParserRuleContext {
+		public CastContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_cast; }
+	 
+		public CastContext() { }
+		public void copyFrom(CastContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class NumExprCastContext extends CastContext {
+		public DataTypeContext dataType() {
+			return getRuleContext(DataTypeContext.class,0);
+		}
+		public TerminalNode LP() { return getToken(mus2Parser.LP, 0); }
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
+		}
+		public TerminalNode RP() { return getToken(mus2Parser.RP, 0); }
+		public NumExprCastContext(CastContext ctx) { copyFrom(ctx); }
+	}
+
+	public final CastContext cast() throws RecognitionException {
+		CastContext _localctx = new CastContext(_ctx, getState());
+		enterRule(_localctx, 54, RULE_cast);
+		try {
+			_localctx = new NumExprCastContext(_localctx);
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(263);
+			dataType();
+			setState(264);
+			match(LP);
+			setState(265);
+			expr(0);
+			setState(266);
+			match(RP);
 			}
 		}
 		catch (RecognitionException re) {
@@ -1387,7 +1792,61 @@ public class mus2Parser extends Parser {
 		}
 	}
 	@SuppressWarnings("CheckReturnValue")
-	public static class ExprAddSubContext extends ExprContext {
+	public static class NumExprBoolContext extends ExprContext {
+		public TerminalNode BOOLEANV() { return getToken(mus2Parser.BOOLEANV, 0); }
+		public NumExprBoolContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class NumExprParenthesisContext extends ExprContext {
+		public TerminalNode LP() { return getToken(mus2Parser.LP, 0); }
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
+		}
+		public TerminalNode RP() { return getToken(mus2Parser.RP, 0); }
+		public NumExprParenthesisContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ExprListElementContext extends ExprContext {
+		public TerminalNode NAME() { return getToken(mus2Parser.NAME, 0); }
+		public TerminalNode LPR() { return getToken(mus2Parser.LPR, 0); }
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
+		}
+		public TerminalNode RPR() { return getToken(mus2Parser.RPR, 0); }
+		public ExprListElementContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class NumExprToDegreesContext extends ExprContext {
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
+		}
+		public TerminalNode DEGREES() { return getToken(mus2Parser.DEGREES, 0); }
+		public NumExprToDegreesContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class PrefixContext extends ExprContext {
+		public Token op;
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
+		}
+		public TerminalNode PLUSPLUS() { return getToken(mus2Parser.PLUSPLUS, 0); }
+		public TerminalNode MINUSMINUS() { return getToken(mus2Parser.MINUSMINUS, 0); }
+		public PrefixContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ExprTextContext extends ExprContext {
+		public TextExprContext textExpr() {
+			return getRuleContext(TextExprContext.class,0);
+		}
+		public ExprTextContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class NumExprIntContext extends ExprContext {
+		public TerminalNode INTEGERV() { return getToken(mus2Parser.INTEGERV, 0); }
+		public NumExprIntContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class LogicalOrContext extends ExprContext {
 		public ExprContext op1;
 		public Token op;
 		public ExprContext op2;
@@ -1397,17 +1856,25 @@ public class mus2Parser extends Parser {
 		public ExprContext expr(int i) {
 			return getRuleContext(ExprContext.class,i);
 		}
-		public TerminalNode ADD() { return getToken(mus2Parser.ADD, 0); }
-		public TerminalNode SUB() { return getToken(mus2Parser.SUB, 0); }
-		public ExprAddSubContext(ExprContext ctx) { copyFrom(ctx); }
+		public TerminalNode LOGICALOR() { return getToken(mus2Parser.LOGICALOR, 0); }
+		public LogicalOrContext(ExprContext ctx) { copyFrom(ctx); }
 	}
 	@SuppressWarnings("CheckReturnValue")
-	public static class ExprNameContext extends ExprContext {
-		public TerminalNode NAME() { return getToken(mus2Parser.NAME, 0); }
-		public ExprNameContext(ExprContext ctx) { copyFrom(ctx); }
+	public static class NumExprOpPointContext extends ExprContext {
+		public PointOperationContext pointOperation() {
+			return getRuleContext(PointOperationContext.class,0);
+		}
+		public NumExprOpPointContext(ExprContext ctx) { copyFrom(ctx); }
 	}
 	@SuppressWarnings("CheckReturnValue")
-	public static class ExprMultDivContext extends ExprContext {
+	public static class ExprCastContext extends ExprContext {
+		public CastContext cast() {
+			return getRuleContext(CastContext.class,0);
+		}
+		public ExprCastContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class MultDivModContext extends ExprContext {
 		public ExprContext op1;
 		public Token op;
 		public ExprContext op2;
@@ -1419,17 +1886,202 @@ public class mus2Parser extends Parser {
 		}
 		public TerminalNode DIV() { return getToken(mus2Parser.DIV, 0); }
 		public TerminalNode MUL() { return getToken(mus2Parser.MUL, 0); }
-		public ExprMultDivContext(ExprContext ctx) { copyFrom(ctx); }
+		public TerminalNode MOD() { return getToken(mus2Parser.MOD, 0); }
+		public MultDivModContext(ExprContext ctx) { copyFrom(ctx); }
 	}
 	@SuppressWarnings("CheckReturnValue")
-	public static class ExprArgumentValueContext extends ExprContext {
+	public static class LogicalAndContext extends ExprContext {
+		public ExprContext op1;
 		public Token op;
-		public OpTypeContext opType() {
-			return getRuleContext(OpTypeContext.class,0);
+		public ExprContext op2;
+		public List<ExprContext> expr() {
+			return getRuleContexts(ExprContext.class);
+		}
+		public ExprContext expr(int i) {
+			return getRuleContext(ExprContext.class,i);
+		}
+		public TerminalNode LOGICALAND() { return getToken(mus2Parser.LOGICALAND, 0); }
+		public LogicalAndContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ExprLoadSceneContext extends ExprContext {
+		public LoadCallContext loadCall() {
+			return getRuleContext(LoadCallContext.class,0);
+		}
+		public ExprLoadSceneContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ExprMemberContext extends ExprContext {
+		public MemberAccessContext memberAccess() {
+			return getRuleContext(MemberAccessContext.class,0);
+		}
+		public ExprMemberContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class AtanContext extends ExprContext {
+		public TerminalNode ATAN() { return getToken(mus2Parser.ATAN, 0); }
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
+		}
+		public AtanContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class UnarySignContext extends ExprContext {
+		public Token op;
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
 		}
 		public TerminalNode ADD() { return getToken(mus2Parser.ADD, 0); }
 		public TerminalNode SUB() { return getToken(mus2Parser.SUB, 0); }
-		public ExprArgumentValueContext(ExprContext ctx) { copyFrom(ctx); }
+		public UnarySignContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class BitOrContext extends ExprContext {
+		public ExprContext op1;
+		public Token op;
+		public ExprContext op2;
+		public List<ExprContext> expr() {
+			return getRuleContexts(ExprContext.class);
+		}
+		public ExprContext expr(int i) {
+			return getRuleContext(ExprContext.class,i);
+		}
+		public TerminalNode BITWISEOR() { return getToken(mus2Parser.BITWISEOR, 0); }
+		public BitOrContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class AddSubContext extends ExprContext {
+		public ExprContext op1;
+		public Token op;
+		public ExprContext op2;
+		public List<ExprContext> expr() {
+			return getRuleContexts(ExprContext.class);
+		}
+		public ExprContext expr(int i) {
+			return getRuleContext(ExprContext.class,i);
+		}
+		public TerminalNode ADD() { return getToken(mus2Parser.ADD, 0); }
+		public TerminalNode SUB() { return getToken(mus2Parser.SUB, 0); }
+		public AddSubContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class BitShiftContext extends ExprContext {
+		public ExprContext op1;
+		public Token op;
+		public ExprContext op2;
+		public List<ExprContext> expr() {
+			return getRuleContexts(ExprContext.class);
+		}
+		public ExprContext expr(int i) {
+			return getRuleContext(ExprContext.class,i);
+		}
+		public TerminalNode SHIFTLEFT() { return getToken(mus2Parser.SHIFTLEFT, 0); }
+		public TerminalNode SHIFTRIGHT() { return getToken(mus2Parser.SHIFTRIGHT, 0); }
+		public BitShiftContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ExprPointContext extends ExprContext {
+		public PointContext point() {
+			return getRuleContext(PointContext.class,0);
+		}
+		public ExprPointContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class RelationalContext extends ExprContext {
+		public ExprContext op1;
+		public Token op;
+		public ExprContext op2;
+		public List<ExprContext> expr() {
+			return getRuleContexts(ExprContext.class);
+		}
+		public ExprContext expr(int i) {
+			return getRuleContext(ExprContext.class,i);
+		}
+		public TerminalNode LESSTHAN() { return getToken(mus2Parser.LESSTHAN, 0); }
+		public TerminalNode MORETHAN() { return getToken(mus2Parser.MORETHAN, 0); }
+		public TerminalNode LESSOREQUALS() { return getToken(mus2Parser.LESSOREQUALS, 0); }
+		public TerminalNode MOREOREQUALS() { return getToken(mus2Parser.MOREOREQUALS, 0); }
+		public TerminalNode BOOLEANDIFFERENT() { return getToken(mus2Parser.BOOLEANDIFFERENT, 0); }
+		public TerminalNode EQUALS() { return getToken(mus2Parser.EQUALS, 0); }
+		public RelationalContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class NumFromMusContext extends ExprContext {
+		public MusValueContext musValue() {
+			return getRuleContext(MusValueContext.class,0);
+		}
+		public NumFromMusContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class NumFromMemberAccessContext extends ExprContext {
+		public MemberAccessContext memberAccess() {
+			return getRuleContext(MemberAccessContext.class,0);
+		}
+		public NumFromMemberAccessContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class NumExprNameContext extends ExprContext {
+		public TerminalNode NAME() { return getToken(mus2Parser.NAME, 0); }
+		public NumExprNameContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class NumExprRealContext extends ExprContext {
+		public TerminalNode REALV() { return getToken(mus2Parser.REALV, 0); }
+		public NumExprRealContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class PostfixContext extends ExprContext {
+		public Token op;
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
+		}
+		public TerminalNode MINUSMINUS() { return getToken(mus2Parser.MINUSMINUS, 0); }
+		public TerminalNode PLUSPLUS() { return getToken(mus2Parser.PLUSPLUS, 0); }
+		public PostfixContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class BitXorContext extends ExprContext {
+		public ExprContext op1;
+		public Token op;
+		public ExprContext op2;
+		public List<ExprContext> expr() {
+			return getRuleContexts(ExprContext.class);
+		}
+		public ExprContext expr(int i) {
+			return getRuleContext(ExprContext.class,i);
+		}
+		public TerminalNode BITWISEXOR() { return getToken(mus2Parser.BITWISEXOR, 0); }
+		public BitXorContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class ExprListContext extends ExprContext {
+		public TerminalNode LPR() { return getToken(mus2Parser.LPR, 0); }
+		public List<ExprContext> expr() {
+			return getRuleContexts(ExprContext.class);
+		}
+		public ExprContext expr(int i) {
+			return getRuleContext(ExprContext.class,i);
+		}
+		public TerminalNode RPR() { return getToken(mus2Parser.RPR, 0); }
+		public List<TerminalNode> COMMA() { return getTokens(mus2Parser.COMMA); }
+		public TerminalNode COMMA(int i) {
+			return getToken(mus2Parser.COMMA, i);
+		}
+		public ExprListContext(ExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class BitAndContext extends ExprContext {
+		public ExprContext op1;
+		public Token op;
+		public ExprContext op2;
+		public List<ExprContext> expr() {
+			return getRuleContexts(ExprContext.class);
+		}
+		public ExprContext expr(int i) {
+			return getRuleContext(ExprContext.class,i);
+		}
+		public TerminalNode BITWISEAND() { return getToken(mus2Parser.BITWISEAND, 0); }
+		public BitAndContext(ExprContext ctx) { copyFrom(ctx); }
 	}
 
 	public final ExprContext expr() throws RecognitionException {
@@ -1441,122 +2093,443 @@ public class mus2Parser extends Parser {
 		int _parentState = getState();
 		ExprContext _localctx = new ExprContext(_ctx, _parentState);
 		ExprContext _prevctx = _localctx;
-		int _startState = 46;
-		enterRecursionRule(_localctx, 46, RULE_expr, _p);
+		int _startState = 56;
+		enterRecursionRule(_localctx, 56, RULE_expr, _p);
 		int _la;
 		try {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(212);
+			setState(307);
 			_errHandler.sync(this);
-			switch (_input.LA(1)) {
-			case NAME:
+			switch ( getInterpreter().adaptivePredict(_input,16,_ctx) ) {
+			case 1:
 				{
-				_localctx = new ExprNameContext(_localctx);
+				_localctx = new NumExprParenthesisContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
 
-				setState(208);
-				match(NAME);
+				setState(269);
+				match(LP);
+				setState(270);
+				expr(0);
+				setState(271);
+				match(RP);
 				}
 				break;
-			case INTEGERV:
-			case REALV:
+			case 2:
 				{
-				_localctx = new ExprArgumentValueContext(_localctx);
+				_localctx = new PrefixContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(209);
-				opType();
-				}
-				break;
-			case ADD:
-			case SUB:
-				{
-				_localctx = new ExprArgumentValueContext(_localctx);
-				_ctx = _localctx;
-				_prevctx = _localctx;
-				setState(210);
-				((ExprArgumentValueContext)_localctx).op = _input.LT(1);
+				setState(273);
+				((PrefixContext)_localctx).op = _input.LT(1);
 				_la = _input.LA(1);
-				if ( !(_la==ADD || _la==SUB) ) {
-					((ExprArgumentValueContext)_localctx).op = (Token)_errHandler.recoverInline(this);
+				if ( !(_la==PLUSPLUS || _la==MINUSMINUS) ) {
+					((PrefixContext)_localctx).op = (Token)_errHandler.recoverInline(this);
 				}
 				else {
 					if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
 					_errHandler.reportMatch(this);
 					consume();
 				}
-				setState(211);
-				opType();
+				setState(274);
+				expr(28);
 				}
 				break;
-			default:
-				throw new NoViableAltException(this);
+			case 3:
+				{
+				_localctx = new UnarySignContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(275);
+				((UnarySignContext)_localctx).op = _input.LT(1);
+				_la = _input.LA(1);
+				if ( !(_la==ADD || _la==SUB) ) {
+					((UnarySignContext)_localctx).op = (Token)_errHandler.recoverInline(this);
+				}
+				else {
+					if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
+					_errHandler.reportMatch(this);
+					consume();
+				}
+				setState(276);
+				expr(27);
+				}
+				break;
+			case 4:
+				{
+				_localctx = new AtanContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(277);
+				match(ATAN);
+				setState(278);
+				expr(25);
+				}
+				break;
+			case 5:
+				{
+				_localctx = new NumExprOpPointContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(279);
+				pointOperation();
+				}
+				break;
+			case 6:
+				{
+				_localctx = new NumFromMemberAccessContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(280);
+				memberAccess();
+				}
+				break;
+			case 7:
+				{
+				_localctx = new NumFromMusContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(281);
+				musValue();
+				}
+				break;
+			case 8:
+				{
+				_localctx = new NumExprNameContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(282);
+				match(NAME);
+				}
+				break;
+			case 9:
+				{
+				_localctx = new NumExprBoolContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(283);
+				match(BOOLEANV);
+				}
+				break;
+			case 10:
+				{
+				_localctx = new NumExprRealContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(284);
+				match(REALV);
+				}
+				break;
+			case 11:
+				{
+				_localctx = new NumExprIntContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(285);
+				match(INTEGERV);
+				}
+				break;
+			case 12:
+				{
+				_localctx = new ExprPointContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(286);
+				point();
+				}
+				break;
+			case 13:
+				{
+				_localctx = new ExprMemberContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(287);
+				memberAccess();
+				}
+				break;
+			case 14:
+				{
+				_localctx = new ExprListElementContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(288);
+				match(NAME);
+				{
+				setState(289);
+				match(LPR);
+				setState(290);
+				expr(0);
+				setState(291);
+				match(RPR);
+				}
+				}
+				break;
+			case 15:
+				{
+				_localctx = new ExprTextContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(293);
+				textExpr();
+				}
+				break;
+			case 16:
+				{
+				_localctx = new ExprLoadSceneContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(294);
+				loadCall();
+				}
+				break;
+			case 17:
+				{
+				_localctx = new ExprListContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(295);
+				match(LPR);
+				setState(296);
+				expr(0);
+				setState(301);
+				_errHandler.sync(this);
+				_la = _input.LA(1);
+				while (_la==COMMA) {
+					{
+					{
+					setState(297);
+					match(COMMA);
+					setState(298);
+					expr(0);
+					}
+					}
+					setState(303);
+					_errHandler.sync(this);
+					_la = _input.LA(1);
+				}
+				setState(304);
+				match(RPR);
+				}
+				break;
+			case 18:
+				{
+				_localctx = new ExprCastContext(_localctx);
+				_ctx = _localctx;
+				_prevctx = _localctx;
+				setState(306);
+				cast();
+				}
+				break;
 			}
 			_ctx.stop = _input.LT(-1);
-			setState(222);
+			setState(345);
 			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,16,_ctx);
+			_alt = getInterpreter().adaptivePredict(_input,19,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
 				if ( _alt==1 ) {
 					if ( _parseListeners!=null ) triggerExitRuleEvent();
 					_prevctx = _localctx;
 					{
-					setState(220);
+					setState(343);
 					_errHandler.sync(this);
-					switch ( getInterpreter().adaptivePredict(_input,15,_ctx) ) {
+					switch ( getInterpreter().adaptivePredict(_input,18,_ctx) ) {
 					case 1:
 						{
-						_localctx = new ExprMultDivContext(new ExprContext(_parentctx, _parentState));
-						((ExprMultDivContext)_localctx).op1 = _prevctx;
+						_localctx = new MultDivModContext(new ExprContext(_parentctx, _parentState));
+						((MultDivModContext)_localctx).op1 = _prevctx;
 						pushNewRecursionContext(_localctx, _startState, RULE_expr);
-						setState(214);
-						if (!(precpred(_ctx, 2))) throw new FailedPredicateException(this, "precpred(_ctx, 2)");
-						setState(215);
-						((ExprMultDivContext)_localctx).op = _input.LT(1);
+						setState(309);
+						if (!(precpred(_ctx, 16))) throw new FailedPredicateException(this, "precpred(_ctx, 16)");
+						setState(310);
+						((MultDivModContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
-						if ( !(_la==MUL || _la==DIV) ) {
-							((ExprMultDivContext)_localctx).op = (Token)_errHandler.recoverInline(this);
+						if ( !(((((_la - 62)) & ~0x3f) == 0 && ((1L << (_la - 62)) & 67L) != 0)) ) {
+							((MultDivModContext)_localctx).op = (Token)_errHandler.recoverInline(this);
 						}
 						else {
 							if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(216);
-						((ExprMultDivContext)_localctx).op2 = expr(3);
+						setState(311);
+						((MultDivModContext)_localctx).op2 = expr(17);
 						}
 						break;
 					case 2:
 						{
-						_localctx = new ExprAddSubContext(new ExprContext(_parentctx, _parentState));
-						((ExprAddSubContext)_localctx).op1 = _prevctx;
+						_localctx = new AddSubContext(new ExprContext(_parentctx, _parentState));
+						((AddSubContext)_localctx).op1 = _prevctx;
 						pushNewRecursionContext(_localctx, _startState, RULE_expr);
-						setState(217);
-						if (!(precpred(_ctx, 1))) throw new FailedPredicateException(this, "precpred(_ctx, 1)");
-						setState(218);
-						((ExprAddSubContext)_localctx).op = _input.LT(1);
+						setState(312);
+						if (!(precpred(_ctx, 15))) throw new FailedPredicateException(this, "precpred(_ctx, 15)");
+						setState(313);
+						((AddSubContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
 						if ( !(_la==ADD || _la==SUB) ) {
-							((ExprAddSubContext)_localctx).op = (Token)_errHandler.recoverInline(this);
+							((AddSubContext)_localctx).op = (Token)_errHandler.recoverInline(this);
 						}
 						else {
 							if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(219);
-						((ExprAddSubContext)_localctx).op2 = expr(2);
+						setState(314);
+						((AddSubContext)_localctx).op2 = expr(16);
+						}
+						break;
+					case 3:
+						{
+						_localctx = new BitShiftContext(new ExprContext(_parentctx, _parentState));
+						((BitShiftContext)_localctx).op1 = _prevctx;
+						pushNewRecursionContext(_localctx, _startState, RULE_expr);
+						setState(315);
+						if (!(precpred(_ctx, 14))) throw new FailedPredicateException(this, "precpred(_ctx, 14)");
+						setState(316);
+						((BitShiftContext)_localctx).op = _input.LT(1);
+						_la = _input.LA(1);
+						if ( !(_la==SHIFTLEFT || _la==SHIFTRIGHT) ) {
+							((BitShiftContext)_localctx).op = (Token)_errHandler.recoverInline(this);
+						}
+						else {
+							if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
+							_errHandler.reportMatch(this);
+							consume();
+						}
+						setState(317);
+						((BitShiftContext)_localctx).op2 = expr(15);
+						}
+						break;
+					case 4:
+						{
+						_localctx = new BitAndContext(new ExprContext(_parentctx, _parentState));
+						((BitAndContext)_localctx).op1 = _prevctx;
+						pushNewRecursionContext(_localctx, _startState, RULE_expr);
+						setState(318);
+						if (!(precpred(_ctx, 13))) throw new FailedPredicateException(this, "precpred(_ctx, 13)");
+						setState(319);
+						((BitAndContext)_localctx).op = match(BITWISEAND);
+						setState(320);
+						((BitAndContext)_localctx).op2 = expr(14);
+						}
+						break;
+					case 5:
+						{
+						_localctx = new BitXorContext(new ExprContext(_parentctx, _parentState));
+						((BitXorContext)_localctx).op1 = _prevctx;
+						pushNewRecursionContext(_localctx, _startState, RULE_expr);
+						setState(321);
+						if (!(precpred(_ctx, 12))) throw new FailedPredicateException(this, "precpred(_ctx, 12)");
+						setState(322);
+						((BitXorContext)_localctx).op = match(BITWISEXOR);
+						setState(323);
+						((BitXorContext)_localctx).op2 = expr(13);
+						}
+						break;
+					case 6:
+						{
+						_localctx = new BitOrContext(new ExprContext(_parentctx, _parentState));
+						((BitOrContext)_localctx).op1 = _prevctx;
+						pushNewRecursionContext(_localctx, _startState, RULE_expr);
+						setState(324);
+						if (!(precpred(_ctx, 11))) throw new FailedPredicateException(this, "precpred(_ctx, 11)");
+						setState(325);
+						((BitOrContext)_localctx).op = match(BITWISEOR);
+						setState(326);
+						((BitOrContext)_localctx).op2 = expr(12);
+						}
+						break;
+					case 7:
+						{
+						_localctx = new RelationalContext(new ExprContext(_parentctx, _parentState));
+						((RelationalContext)_localctx).op1 = _prevctx;
+						pushNewRecursionContext(_localctx, _startState, RULE_expr);
+						setState(327);
+						if (!(precpred(_ctx, 10))) throw new FailedPredicateException(this, "precpred(_ctx, 10)");
+						setState(328);
+						((RelationalContext)_localctx).op = _input.LT(1);
+						_la = _input.LA(1);
+						if ( !(((((_la - 64)) & ~0x3f) == 0 && ((1L << (_la - 64)) & 1015809L) != 0)) ) {
+							((RelationalContext)_localctx).op = (Token)_errHandler.recoverInline(this);
+						}
+						else {
+							if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
+							_errHandler.reportMatch(this);
+							consume();
+						}
+						setState(329);
+						((RelationalContext)_localctx).op2 = expr(11);
+						}
+						break;
+					case 8:
+						{
+						_localctx = new LogicalAndContext(new ExprContext(_parentctx, _parentState));
+						((LogicalAndContext)_localctx).op1 = _prevctx;
+						pushNewRecursionContext(_localctx, _startState, RULE_expr);
+						setState(330);
+						if (!(precpred(_ctx, 9))) throw new FailedPredicateException(this, "precpred(_ctx, 9)");
+						setState(331);
+						((LogicalAndContext)_localctx).op = match(LOGICALAND);
+						setState(332);
+						((LogicalAndContext)_localctx).op2 = expr(10);
+						}
+						break;
+					case 9:
+						{
+						_localctx = new LogicalOrContext(new ExprContext(_parentctx, _parentState));
+						((LogicalOrContext)_localctx).op1 = _prevctx;
+						pushNewRecursionContext(_localctx, _startState, RULE_expr);
+						setState(333);
+						if (!(precpred(_ctx, 8))) throw new FailedPredicateException(this, "precpred(_ctx, 8)");
+						setState(334);
+						((LogicalOrContext)_localctx).op = match(LOGICALOR);
+						setState(335);
+						((LogicalOrContext)_localctx).op2 = expr(9);
+						}
+						break;
+					case 10:
+						{
+						_localctx = new PostfixContext(new ExprContext(_parentctx, _parentState));
+						pushNewRecursionContext(_localctx, _startState, RULE_expr);
+						setState(336);
+						if (!(precpred(_ctx, 26))) throw new FailedPredicateException(this, "precpred(_ctx, 26)");
+						setState(339);
+						_errHandler.sync(this);
+						switch (_input.LA(1)) {
+						case PLUSPLUS:
+							{
+							setState(337);
+							((PostfixContext)_localctx).op = match(PLUSPLUS);
+							}
+							break;
+						case MINUSMINUS:
+							{
+							setState(338);
+							match(MINUSMINUS);
+							}
+							break;
+						default:
+							throw new NoViableAltException(this);
+						}
+						}
+						break;
+					case 11:
+						{
+						_localctx = new NumExprToDegreesContext(new ExprContext(_parentctx, _parentState));
+						pushNewRecursionContext(_localctx, _startState, RULE_expr);
+						setState(341);
+						if (!(precpred(_ctx, 24))) throw new FailedPredicateException(this, "precpred(_ctx, 24)");
+						setState(342);
+						match(DEGREES);
 						}
 						break;
 					}
 					} 
 				}
-				setState(224);
+				setState(347);
 				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,16,_ctx);
+				_alt = getInterpreter().adaptivePredict(_input,19,_ctx);
 			}
 			}
 		}
@@ -1567,6 +2540,103 @@ public class mus2Parser extends Parser {
 		}
 		finally {
 			unrollRecursionContexts(_parentctx);
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class MemberAccessContext extends ParserRuleContext {
+		public TerminalNode NAME() { return getToken(mus2Parser.NAME, 0); }
+		public TerminalNode DOT() { return getToken(mus2Parser.DOT, 0); }
+		public MemberContext member() {
+			return getRuleContext(MemberContext.class,0);
+		}
+		public MemberAccessContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_memberAccess; }
+	}
+
+	public final MemberAccessContext memberAccess() throws RecognitionException {
+		MemberAccessContext _localctx = new MemberAccessContext(_ctx, getState());
+		enterRule(_localctx, 58, RULE_memberAccess);
+		try {
+			setState(352);
+			_errHandler.sync(this);
+			switch ( getInterpreter().adaptivePredict(_input,20,_ctx) ) {
+			case 1:
+				enterOuterAlt(_localctx, 1);
+				{
+				}
+				break;
+			case 2:
+				enterOuterAlt(_localctx, 2);
+				{
+				setState(349);
+				match(NAME);
+				setState(350);
+				match(DOT);
+				setState(351);
+				member();
+				}
+				break;
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class MemberContext extends ParserRuleContext {
+		public TerminalNode X() { return getToken(mus2Parser.X, 0); }
+		public TerminalNode Y() { return getToken(mus2Parser.Y, 0); }
+		public TerminalNode H() { return getToken(mus2Parser.H, 0); }
+		public TerminalNode POSITION() { return getToken(mus2Parser.POSITION, 0); }
+		public TerminalNode ID() { return getToken(mus2Parser.ID, 0); }
+		public TerminalNode WALLS() { return getToken(mus2Parser.WALLS, 0); }
+		public TerminalNode CORNERS() { return getToken(mus2Parser.CORNERS, 0); }
+		public TerminalNode BEACONS() { return getToken(mus2Parser.BEACONS, 0); }
+		public TerminalNode TARGETS() { return getToken(mus2Parser.TARGETS, 0); }
+		public TerminalNode SPOTS() { return getToken(mus2Parser.SPOTS, 0); }
+		public MemberContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_member; }
+	}
+
+	public final MemberContext member() throws RecognitionException {
+		MemberContext _localctx = new MemberContext(_ctx, getState());
+		enterRule(_localctx, 60, RULE_member);
+		int _la;
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(354);
+			_la = _input.LA(1);
+			if ( !(((((_la - 84)) & ~0x3f) == 0 && ((1L << (_la - 84)) & 1023L) != 0)) ) {
+			_errHandler.recoverInline(this);
+			}
+			else {
+				if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
+				_errHandler.reportMatch(this);
+				consume();
+			}
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
 		}
 		return _localctx;
 	}
@@ -1599,9 +2669,27 @@ public class mus2Parser extends Parser {
 		public StringTypeContext(DataTypeContext ctx) { copyFrom(ctx); }
 	}
 	@SuppressWarnings("CheckReturnValue")
+	public static class ListTypeContext extends DataTypeContext {
+		public TerminalNode LISTOF() { return getToken(mus2Parser.LISTOF, 0); }
+		public DataTypeContext dataType() {
+			return getRuleContext(DataTypeContext.class,0);
+		}
+		public ListTypeContext(DataTypeContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
 	public static class AngleTypeContext extends DataTypeContext {
 		public TerminalNode ANGLE() { return getToken(mus2Parser.ANGLE, 0); }
 		public AngleTypeContext(DataTypeContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class BooleanTypeContext extends DataTypeContext {
+		public TerminalNode BOOLEAN() { return getToken(mus2Parser.BOOLEAN, 0); }
+		public BooleanTypeContext(DataTypeContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class PointTypeContext extends DataTypeContext {
+		public TerminalNode POINT() { return getToken(mus2Parser.POINT, 0); }
+		public PointTypeContext(DataTypeContext ctx) { copyFrom(ctx); }
 	}
 	@SuppressWarnings("CheckReturnValue")
 	public static class RealTypeContext extends DataTypeContext {
@@ -1611,16 +2699,16 @@ public class mus2Parser extends Parser {
 
 	public final DataTypeContext dataType() throws RecognitionException {
 		DataTypeContext _localctx = new DataTypeContext(_ctx, getState());
-		enterRule(_localctx, 48, RULE_dataType);
+		enterRule(_localctx, 62, RULE_dataType);
 		try {
-			setState(230);
+			setState(365);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case ANGLE:
 				_localctx = new AngleTypeContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(225);
+				setState(356);
 				match(ANGLE);
 				}
 				break;
@@ -1628,7 +2716,7 @@ public class mus2Parser extends Parser {
 				_localctx = new RealTypeContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(226);
+				setState(357);
 				match(REAL);
 				}
 				break;
@@ -1636,7 +2724,7 @@ public class mus2Parser extends Parser {
 				_localctx = new IntegerTypeContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(227);
+				setState(358);
 				match(INTEGER);
 				}
 				break;
@@ -1644,7 +2732,7 @@ public class mus2Parser extends Parser {
 				_localctx = new StringTypeContext(_localctx);
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(228);
+				setState(359);
 				match(STRING);
 				}
 				break;
@@ -1652,57 +2740,34 @@ public class mus2Parser extends Parser {
 				_localctx = new SceneTypeContext(_localctx);
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(229);
+				setState(360);
 				match(SCENE);
 				}
 				break;
-			default:
-				throw new NoViableAltException(this);
-			}
-		}
-		catch (RecognitionException re) {
-			_localctx.exception = re;
-			_errHandler.reportError(this, re);
-			_errHandler.recover(this, re);
-		}
-		finally {
-			exitRule();
-		}
-		return _localctx;
-	}
-
-	@SuppressWarnings("CheckReturnValue")
-	public static class ArgumentValueContext extends ParserRuleContext {
-		public OpTypeContext opType() {
-			return getRuleContext(OpTypeContext.class,0);
-		}
-		public TerminalNode TEXT() { return getToken(mus2Parser.TEXT, 0); }
-		public ArgumentValueContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_argumentValue; }
-	}
-
-	public final ArgumentValueContext argumentValue() throws RecognitionException {
-		ArgumentValueContext _localctx = new ArgumentValueContext(_ctx, getState());
-		enterRule(_localctx, 50, RULE_argumentValue);
-		try {
-			setState(234);
-			_errHandler.sync(this);
-			switch (_input.LA(1)) {
-			case INTEGERV:
-			case REALV:
-				enterOuterAlt(_localctx, 1);
+			case BOOLEAN:
+				_localctx = new BooleanTypeContext(_localctx);
+				enterOuterAlt(_localctx, 6);
 				{
-				setState(232);
-				opType();
+				setState(361);
+				match(BOOLEAN);
 				}
 				break;
-			case TEXT:
-				enterOuterAlt(_localctx, 2);
+			case POINT:
+				_localctx = new PointTypeContext(_localctx);
+				enterOuterAlt(_localctx, 7);
 				{
-				setState(233);
-				match(TEXT);
+				setState(362);
+				match(POINT);
+				}
+				break;
+			case LISTOF:
+				_localctx = new ListTypeContext(_localctx);
+				enterOuterAlt(_localctx, 8);
+				{
+				setState(363);
+				match(LISTOF);
+				setState(364);
+				dataType();
 				}
 				break;
 			default:
@@ -1721,191 +2786,51 @@ public class mus2Parser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class OpTypeContext extends ParserRuleContext {
-		public TerminalNode REALV() { return getToken(mus2Parser.REALV, 0); }
-		public TerminalNode INTEGERV() { return getToken(mus2Parser.INTEGERV, 0); }
-		public OpTypeContext(ParserRuleContext parent, int invokingState) {
+	public static class TextExprContext extends ParserRuleContext {
+		public TextExprContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_opType; }
-	}
-
-	public final OpTypeContext opType() throws RecognitionException {
-		OpTypeContext _localctx = new OpTypeContext(_ctx, getState());
-		enterRule(_localctx, 52, RULE_opType);
-		int _la;
-		try {
-			enterOuterAlt(_localctx, 1);
-			{
-			setState(236);
-			_la = _input.LA(1);
-			if ( !(_la==INTEGERV || _la==REALV) ) {
-			_errHandler.recoverInline(this);
-			}
-			else {
-				if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-				_errHandler.reportMatch(this);
-				consume();
-			}
-			}
-		}
-		catch (RecognitionException re) {
-			_localctx.exception = re;
-			_errHandler.reportError(this, re);
-			_errHandler.recover(this, re);
-		}
-		finally {
-			exitRule();
-		}
-		return _localctx;
-	}
-
-	@SuppressWarnings("CheckReturnValue")
-	public static class ValGetContext extends ParserRuleContext {
-		public ValGetContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_valGet; }
+		@Override public int getRuleIndex() { return RULE_textExpr; }
 	 
-		public ValGetContext() { }
-		public void copyFrom(ValGetContext ctx) {
+		public TextExprContext() { }
+		public void copyFrom(TextExprContext ctx) {
 			super.copyFrom(ctx);
 		}
 	}
 	@SuppressWarnings("CheckReturnValue")
-	public static class ValGetTextContext extends ValGetContext {
-		public TerminalNode TEXT() { return getToken(mus2Parser.TEXT, 0); }
-		public ValGetTextContext(ValGetContext ctx) { copyFrom(ctx); }
-	}
-	@SuppressWarnings("CheckReturnValue")
-	public static class ValGetMusValueContext extends ValGetContext {
-		public MusValueContext musValue() {
-			return getRuleContext(MusValueContext.class,0);
-		}
-		public ValGetMusValueContext(ValGetContext ctx) { copyFrom(ctx); }
-	}
-	@SuppressWarnings("CheckReturnValue")
-	public static class ValGetLoadContext extends ValGetContext {
-		public LoadCallContext loadCall() {
-			return getRuleContext(LoadCallContext.class,0);
-		}
-		public ValGetLoadContext(ValGetContext ctx) { copyFrom(ctx); }
-	}
-	@SuppressWarnings("CheckReturnValue")
-	public static class ValGetExprContext extends ValGetContext {
-		public ExprContext expr() {
-			return getRuleContext(ExprContext.class,0);
-		}
-		public ValGetExprContext(ValGetContext ctx) { copyFrom(ctx); }
-	}
-	@SuppressWarnings("CheckReturnValue")
-	public static class ValGetReadContext extends ValGetContext {
+	public static class TextReadContext extends TextExprContext {
 		public ReadCallContext readCall() {
 			return getRuleContext(ReadCallContext.class,0);
 		}
-		public ValGetReadContext(ValGetContext ctx) { copyFrom(ctx); }
+		public TextReadContext(TextExprContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class TextDirectContext extends TextExprContext {
+		public TerminalNode TEXT() { return getToken(mus2Parser.TEXT, 0); }
+		public TextDirectContext(TextExprContext ctx) { copyFrom(ctx); }
 	}
 
-	public final ValGetContext valGet() throws RecognitionException {
-		ValGetContext _localctx = new ValGetContext(_ctx, getState());
-		enterRule(_localctx, 54, RULE_valGet);
+	public final TextExprContext textExpr() throws RecognitionException {
+		TextExprContext _localctx = new TextExprContext(_ctx, getState());
+		enterRule(_localctx, 64, RULE_textExpr);
 		try {
-			setState(243);
+			setState(369);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
-			case COMPASS:
-			case BEACON:
-				_localctx = new ValGetMusValueContext(_localctx);
+			case READ:
+				_localctx = new TextReadContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(238);
-				musValue();
-				}
-				break;
-			case READ:
-				_localctx = new ValGetReadContext(_localctx);
-				enterOuterAlt(_localctx, 2);
-				{
-				setState(239);
+				setState(367);
 				readCall();
-				}
-				break;
-			case LOAD:
-				_localctx = new ValGetLoadContext(_localctx);
-				enterOuterAlt(_localctx, 3);
-				{
-				setState(240);
-				loadCall();
-				}
-				break;
-			case INTEGERV:
-			case REALV:
-			case NAME:
-			case ADD:
-			case SUB:
-				_localctx = new ValGetExprContext(_localctx);
-				enterOuterAlt(_localctx, 4);
-				{
-				setState(241);
-				expr(0);
 				}
 				break;
 			case TEXT:
-				_localctx = new ValGetTextContext(_localctx);
-				enterOuterAlt(_localctx, 5);
-				{
-				setState(242);
-				match(TEXT);
-				}
-				break;
-			default:
-				throw new NoViableAltException(this);
-			}
-		}
-		catch (RecognitionException re) {
-			_localctx.exception = re;
-			_errHandler.reportError(this, re);
-			_errHandler.recover(this, re);
-		}
-		finally {
-			exitRule();
-		}
-		return _localctx;
-	}
-
-	@SuppressWarnings("CheckReturnValue")
-	public static class ValueCallContext extends ParserRuleContext {
-		public LoadCallContext loadCall() {
-			return getRuleContext(LoadCallContext.class,0);
-		}
-		public ReadCallContext readCall() {
-			return getRuleContext(ReadCallContext.class,0);
-		}
-		public ValueCallContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_valueCall; }
-	}
-
-	public final ValueCallContext valueCall() throws RecognitionException {
-		ValueCallContext _localctx = new ValueCallContext(_ctx, getState());
-		enterRule(_localctx, 56, RULE_valueCall);
-		try {
-			setState(247);
-			_errHandler.sync(this);
-			switch (_input.LA(1)) {
-			case LOAD:
-				enterOuterAlt(_localctx, 1);
-				{
-				setState(245);
-				loadCall();
-				}
-				break;
-			case READ:
+				_localctx = new TextDirectContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(246);
-				readCall();
+				setState(368);
+				match(TEXT);
 				}
 				break;
 			default:
@@ -1936,14 +2861,14 @@ public class mus2Parser extends Parser {
 
 	public final LoadCallContext loadCall() throws RecognitionException {
 		LoadCallContext _localctx = new LoadCallContext(_ctx, getState());
-		enterRule(_localctx, 58, RULE_loadCall);
+		enterRule(_localctx, 66, RULE_loadCall);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(249);
+			setState(371);
 			match(LOAD);
-			setState(250);
+			setState(372);
 			_la = _input.LA(1);
 			if ( !(_la==TEXT || _la==NAME) ) {
 			_errHandler.recoverInline(this);
@@ -1979,14 +2904,14 @@ public class mus2Parser extends Parser {
 
 	public final ReadCallContext readCall() throws RecognitionException {
 		ReadCallContext _localctx = new ReadCallContext(_ctx, getState());
-		enterRule(_localctx, 60, RULE_readCall);
+		enterRule(_localctx, 68, RULE_readCall);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(252);
+			setState(374);
 			match(READ);
-			setState(253);
+			setState(375);
 			_la = _input.LA(1);
 			if ( !(_la==TEXT || _la==NAME) ) {
 			_errHandler.recoverInline(this);
@@ -2024,21 +2949,21 @@ public class mus2Parser extends Parser {
 
 	public final RunCallContext runCall() throws RecognitionException {
 		RunCallContext _localctx = new RunCallContext(_ctx, getState());
-		enterRule(_localctx, 62, RULE_runCall);
+		enterRule(_localctx, 70, RULE_runCall);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(255);
+			setState(377);
 			match(RUN);
-			setState(256);
+			setState(378);
 			match(NAME);
-			setState(258);
+			setState(380);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			if (_la==WITH) {
 				{
-				setState(257);
+				setState(379);
 				withCall();
 				}
 			}
@@ -2060,8 +2985,8 @@ public class mus2Parser extends Parser {
 	public static class ArgumentContext extends ParserRuleContext {
 		public TerminalNode NAME() { return getToken(mus2Parser.NAME, 0); }
 		public TerminalNode EQUALS() { return getToken(mus2Parser.EQUALS, 0); }
-		public ValGetContext valGet() {
-			return getRuleContext(ValGetContext.class,0);
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
 		}
 		public ArgumentContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
@@ -2071,16 +2996,16 @@ public class mus2Parser extends Parser {
 
 	public final ArgumentContext argument() throws RecognitionException {
 		ArgumentContext _localctx = new ArgumentContext(_ctx, getState());
-		enterRule(_localctx, 64, RULE_argument);
+		enterRule(_localctx, 72, RULE_argument);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(260);
+			setState(382);
 			match(NAME);
-			setState(261);
+			setState(383);
 			match(EQUALS);
-			setState(262);
-			valGet();
+			setState(384);
+			expr(0);
 			}
 		}
 		catch (RecognitionException re) {
@@ -2097,11 +3022,11 @@ public class mus2Parser extends Parser {
 	@SuppressWarnings("CheckReturnValue")
 	public static class PrintCallContext extends ParserRuleContext {
 		public TerminalNode PRINT() { return getToken(mus2Parser.PRINT, 0); }
-		public List<ValGetContext> valGet() {
-			return getRuleContexts(ValGetContext.class);
+		public List<ExprContext> expr() {
+			return getRuleContexts(ExprContext.class);
 		}
-		public ValGetContext valGet(int i) {
-			return getRuleContext(ValGetContext.class,i);
+		public ExprContext expr(int i) {
+			return getRuleContext(ExprContext.class,i);
 		}
 		public List<TerminalNode> COMMA() { return getTokens(mus2Parser.COMMA); }
 		public TerminalNode COMMA(int i) {
@@ -2115,28 +3040,34 @@ public class mus2Parser extends Parser {
 
 	public final PrintCallContext printCall() throws RecognitionException {
 		PrintCallContext _localctx = new PrintCallContext(_ctx, getState());
-		enterRule(_localctx, 66, RULE_printCall);
+		enterRule(_localctx, 74, RULE_printCall);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(264);
+			setState(386);
 			match(PRINT);
-			setState(265);
-			valGet();
-			setState(270);
+			{
+			setState(387);
+			expr(0);
+			}
+			setState(392);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
 			while (_la==COMMA) {
 				{
 				{
-				setState(266);
+				{
+				setState(388);
 				match(COMMA);
-				setState(267);
-				valGet();
+				}
+				{
+				setState(389);
+				expr(0);
 				}
 				}
-				setState(272);
+				}
+				setState(394);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
@@ -2154,35 +3085,441 @@ public class mus2Parser extends Parser {
 	}
 
 	@SuppressWarnings("CheckReturnValue")
-	public static class CastContext extends ParserRuleContext {
+	public static class AliasDefContext extends ParserRuleContext {
+		public TerminalNode ALIAS() { return getToken(mus2Parser.ALIAS, 0); }
 		public DataTypeContext dataType() {
 			return getRuleContext(DataTypeContext.class,0);
 		}
-		public TerminalNode LP() { return getToken(mus2Parser.LP, 0); }
-		public ValGetContext valGet() {
-			return getRuleContext(ValGetContext.class,0);
+		public TerminalNode NAME() { return getToken(mus2Parser.NAME, 0); }
+		public TerminalNode EQUALS() { return getToken(mus2Parser.EQUALS, 0); }
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
 		}
-		public TerminalNode RP() { return getToken(mus2Parser.RP, 0); }
-		public CastContext(ParserRuleContext parent, int invokingState) {
+		public AliasDefContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
-		@Override public int getRuleIndex() { return RULE_cast; }
+		@Override public int getRuleIndex() { return RULE_aliasDef; }
 	}
 
-	public final CastContext cast() throws RecognitionException {
-		CastContext _localctx = new CastContext(_ctx, getState());
-		enterRule(_localctx, 68, RULE_cast);
+	public final AliasDefContext aliasDef() throws RecognitionException {
+		AliasDefContext _localctx = new AliasDefContext(_ctx, getState());
+		enterRule(_localctx, 76, RULE_aliasDef);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(273);
+			setState(395);
+			match(ALIAS);
+			setState(396);
 			dataType();
-			setState(274);
-			match(LP);
-			setState(275);
-			valGet();
-			setState(276);
-			match(RP);
+			setState(397);
+			match(NAME);
+			setState(398);
+			match(EQUALS);
+			setState(399);
+			expr(0);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class WhileCallContext extends ParserRuleContext {
+		public TerminalNode WHILE() { return getToken(mus2Parser.WHILE, 0); }
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
+		}
+		public TerminalNode COLON() { return getToken(mus2Parser.COLON, 0); }
+		public BodyContext body() {
+			return getRuleContext(BodyContext.class,0);
+		}
+		public TerminalNode END() { return getToken(mus2Parser.END, 0); }
+		public WhileCallContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_whileCall; }
+	}
+
+	public final WhileCallContext whileCall() throws RecognitionException {
+		WhileCallContext _localctx = new WhileCallContext(_ctx, getState());
+		enterRule(_localctx, 78, RULE_whileCall);
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(401);
+			match(WHILE);
+			setState(402);
+			expr(0);
+			setState(403);
+			match(COLON);
+			setState(404);
+			body();
+			setState(405);
+			match(END);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class IfCallContext extends ParserRuleContext {
+		public List<TerminalNode> IF() { return getTokens(mus2Parser.IF); }
+		public TerminalNode IF(int i) {
+			return getToken(mus2Parser.IF, i);
+		}
+		public List<ExprContext> expr() {
+			return getRuleContexts(ExprContext.class);
+		}
+		public ExprContext expr(int i) {
+			return getRuleContext(ExprContext.class,i);
+		}
+		public List<TerminalNode> COLON() { return getTokens(mus2Parser.COLON); }
+		public TerminalNode COLON(int i) {
+			return getToken(mus2Parser.COLON, i);
+		}
+		public List<BodyContext> body() {
+			return getRuleContexts(BodyContext.class);
+		}
+		public BodyContext body(int i) {
+			return getRuleContext(BodyContext.class,i);
+		}
+		public TerminalNode END() { return getToken(mus2Parser.END, 0); }
+		public List<TerminalNode> ELSE() { return getTokens(mus2Parser.ELSE); }
+		public TerminalNode ELSE(int i) {
+			return getToken(mus2Parser.ELSE, i);
+		}
+		public IfCallContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_ifCall; }
+	}
+
+	public final IfCallContext ifCall() throws RecognitionException {
+		IfCallContext _localctx = new IfCallContext(_ctx, getState());
+		enterRule(_localctx, 80, RULE_ifCall);
+		int _la;
+		try {
+			int _alt;
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(407);
+			match(IF);
+			setState(408);
+			expr(0);
+			setState(409);
+			match(COLON);
+			setState(410);
+			body();
+			setState(419);
+			_errHandler.sync(this);
+			_alt = getInterpreter().adaptivePredict(_input,25,_ctx);
+			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
+				if ( _alt==1 ) {
+					{
+					{
+					setState(411);
+					match(ELSE);
+					setState(412);
+					match(IF);
+					setState(413);
+					expr(0);
+					setState(414);
+					match(COLON);
+					setState(415);
+					body();
+					}
+					} 
+				}
+				setState(421);
+				_errHandler.sync(this);
+				_alt = getInterpreter().adaptivePredict(_input,25,_ctx);
+			}
+			setState(424);
+			_errHandler.sync(this);
+			_la = _input.LA(1);
+			if (_la==ELSE) {
+				{
+				setState(422);
+				match(ELSE);
+				setState(423);
+				body();
+				}
+			}
+
+			setState(426);
+			match(END);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class ForeachCallContext extends ParserRuleContext {
+		public TerminalNode FOREACH() { return getToken(mus2Parser.FOREACH, 0); }
+		public TerminalNode NAME() { return getToken(mus2Parser.NAME, 0); }
+		public TerminalNode IN() { return getToken(mus2Parser.IN, 0); }
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
+		}
+		public TerminalNode COLON() { return getToken(mus2Parser.COLON, 0); }
+		public BodyContext body() {
+			return getRuleContext(BodyContext.class,0);
+		}
+		public TerminalNode END() { return getToken(mus2Parser.END, 0); }
+		public ForeachCallContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_foreachCall; }
+	}
+
+	public final ForeachCallContext foreachCall() throws RecognitionException {
+		ForeachCallContext _localctx = new ForeachCallContext(_ctx, getState());
+		enterRule(_localctx, 82, RULE_foreachCall);
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(428);
+			match(FOREACH);
+			setState(429);
+			match(NAME);
+			setState(430);
+			match(IN);
+			setState(431);
+			expr(0);
+			setState(432);
+			match(COLON);
+			setState(433);
+			body();
+			setState(434);
+			match(END);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class TargetCallContext extends ParserRuleContext {
+		public TargetCallContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_targetCall; }
+	 
+		public TargetCallContext() { }
+		public void copyFrom(TargetCallContext ctx) {
+			super.copyFrom(ctx);
+		}
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class TargetCountContext extends TargetCallContext {
+		public TerminalNode TARGET() { return getToken(mus2Parser.TARGET, 0); }
+		public TerminalNode COUNT() { return getToken(mus2Parser.COUNT, 0); }
+		public TargetCountContext(TargetCallContext ctx) { copyFrom(ctx); }
+	}
+	@SuppressWarnings("CheckReturnValue")
+	public static class TargetSenseContext extends TargetCallContext {
+		public TerminalNode TARGET() { return getToken(mus2Parser.TARGET, 0); }
+		public TerminalNode INTEGERV() { return getToken(mus2Parser.INTEGERV, 0); }
+		public TerminalNode SENSE() { return getToken(mus2Parser.SENSE, 0); }
+		public TargetSenseContext(TargetCallContext ctx) { copyFrom(ctx); }
+	}
+
+	public final TargetCallContext targetCall() throws RecognitionException {
+		TargetCallContext _localctx = new TargetCallContext(_ctx, getState());
+		enterRule(_localctx, 84, RULE_targetCall);
+		try {
+			setState(441);
+			_errHandler.sync(this);
+			switch ( getInterpreter().adaptivePredict(_input,27,_ctx) ) {
+			case 1:
+				_localctx = new TargetSenseContext(_localctx);
+				enterOuterAlt(_localctx, 1);
+				{
+				setState(436);
+				match(TARGET);
+				setState(437);
+				match(INTEGERV);
+				setState(438);
+				match(SENSE);
+				}
+				break;
+			case 2:
+				_localctx = new TargetCountContext(_localctx);
+				enterOuterAlt(_localctx, 2);
+				{
+				setState(439);
+				match(TARGET);
+				setState(440);
+				match(COUNT);
+				}
+				break;
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class FloorCallContext extends ParserRuleContext {
+		public TerminalNode FLOOR() { return getToken(mus2Parser.FLOOR, 0); }
+		public TerminalNode SENSE() { return getToken(mus2Parser.SENSE, 0); }
+		public FloorCallContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_floorCall; }
+	}
+
+	public final FloorCallContext floorCall() throws RecognitionException {
+		FloorCallContext _localctx = new FloorCallContext(_ctx, getState());
+		enterRule(_localctx, 86, RULE_floorCall);
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(443);
+			match(FLOOR);
+			setState(444);
+			match(SENSE);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class GpsCallContext extends ParserRuleContext {
+		public TerminalNode GPS() { return getToken(mus2Parser.GPS, 0); }
+		public TerminalNode SENSE() { return getToken(mus2Parser.SENSE, 0); }
+		public GpsCallContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_gpsCall; }
+	}
+
+	public final GpsCallContext gpsCall() throws RecognitionException {
+		GpsCallContext _localctx = new GpsCallContext(_ctx, getState());
+		enterRule(_localctx, 88, RULE_gpsCall);
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(446);
+			match(GPS);
+			setState(447);
+			match(SENSE);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class InfraredCallContext extends ParserRuleContext {
+		public TerminalNode INFRARED() { return getToken(mus2Parser.INFRARED, 0); }
+		public ExprContext expr() {
+			return getRuleContext(ExprContext.class,0);
+		}
+		public TerminalNode SENSE() { return getToken(mus2Parser.SENSE, 0); }
+		public InfraredCallContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_infraredCall; }
+	}
+
+	public final InfraredCallContext infraredCall() throws RecognitionException {
+		InfraredCallContext _localctx = new InfraredCallContext(_ctx, getState());
+		enterRule(_localctx, 90, RULE_infraredCall);
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(449);
+			match(INFRARED);
+			setState(450);
+			expr(0);
+			setState(451);
+			match(SENSE);
+			}
+		}
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
+	}
+
+	@SuppressWarnings("CheckReturnValue")
+	public static class BumperCallContext extends ParserRuleContext {
+		public TerminalNode BUMPER() { return getToken(mus2Parser.BUMPER, 0); }
+		public TerminalNode SENSE() { return getToken(mus2Parser.SENSE, 0); }
+		public BumperCallContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_bumperCall; }
+	}
+
+	public final BumperCallContext bumperCall() throws RecognitionException {
+		BumperCallContext _localctx = new BumperCallContext(_ctx, getState());
+		enterRule(_localctx, 92, RULE_bumperCall);
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(453);
+			match(BUMPER);
+			setState(454);
+			match(SENSE);
 			}
 		}
 		catch (RecognitionException re) {
@@ -2198,7 +3535,7 @@ public class mus2Parser extends Parser {
 
 	public boolean sempred(RuleContext _localctx, int ruleIndex, int predIndex) {
 		switch (ruleIndex) {
-		case 23:
+		case 28:
 			return expr_sempred((ExprContext)_localctx, predIndex);
 		}
 		return true;
@@ -2206,15 +3543,33 @@ public class mus2Parser extends Parser {
 	private boolean expr_sempred(ExprContext _localctx, int predIndex) {
 		switch (predIndex) {
 		case 0:
-			return precpred(_ctx, 2);
+			return precpred(_ctx, 16);
 		case 1:
-			return precpred(_ctx, 1);
+			return precpred(_ctx, 15);
+		case 2:
+			return precpred(_ctx, 14);
+		case 3:
+			return precpred(_ctx, 13);
+		case 4:
+			return precpred(_ctx, 12);
+		case 5:
+			return precpred(_ctx, 11);
+		case 6:
+			return precpred(_ctx, 10);
+		case 7:
+			return precpred(_ctx, 9);
+		case 8:
+			return precpred(_ctx, 8);
+		case 9:
+			return precpred(_ctx, 26);
+		case 10:
+			return precpred(_ctx, 24);
 		}
 		return true;
 	}
 
 	public static final String _serializedATN =
-		"\u0004\u00014\u0117\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
+		"\u0004\u0001h\u01c9\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
 		"\u0002\u0007\u0002\u0002\u0003\u0007\u0003\u0002\u0004\u0007\u0004\u0002"+
 		"\u0005\u0007\u0005\u0002\u0006\u0007\u0006\u0002\u0007\u0007\u0007\u0002"+
 		"\b\u0007\b\u0002\t\u0007\t\u0002\n\u0007\n\u0002\u000b\u0007\u000b\u0002"+
@@ -2224,166 +3579,289 @@ public class mus2Parser extends Parser {
 		"\u0002\u0016\u0007\u0016\u0002\u0017\u0007\u0017\u0002\u0018\u0007\u0018"+
 		"\u0002\u0019\u0007\u0019\u0002\u001a\u0007\u001a\u0002\u001b\u0007\u001b"+
 		"\u0002\u001c\u0007\u001c\u0002\u001d\u0007\u001d\u0002\u001e\u0007\u001e"+
-		"\u0002\u001f\u0007\u001f\u0002 \u0007 \u0002!\u0007!\u0002\"\u0007\"\u0001"+
-		"\u0000\u0005\u0000H\b\u0000\n\u0000\f\u0000K\t\u0000\u0001\u0000\u0001"+
-		"\u0000\u0001\u0001\u0001\u0001\u0001\u0002\u0001\u0002\u0003\u0002S\b"+
-		"\u0002\u0001\u0003\u0001\u0003\u0001\u0003\u0001\u0003\u0001\u0003\u0001"+
-		"\u0004\u0001\u0004\u0001\u0004\u0001\u0004\u0001\u0004\u0001\u0004\u0001"+
-		"\u0005\u0003\u0005a\b\u0005\u0001\u0005\u0005\u0005d\b\u0005\n\u0005\f"+
-		"\u0005g\t\u0005\u0001\u0006\u0003\u0006j\b\u0006\u0001\u0006\u0005\u0006"+
-		"m\b\u0006\n\u0006\f\u0006p\t\u0006\u0001\u0007\u0001\u0007\u0001\u0007"+
-		"\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007"+
-		"\u0001\u0007\u0001\u0007\u0001\u0007\u0003\u0007~\b\u0007\u0001\b\u0001"+
-		"\b\u0001\b\u0001\t\u0001\t\u0001\t\u0001\t\u0001\t\u0001\t\u0003\t\u0089"+
-		"\b\t\u0001\t\u0001\t\u0001\t\u0001\t\u0003\t\u008f\b\t\u0001\n\u0001\n"+
-		"\u0001\n\u0001\n\u0003\n\u0095\b\n\u0001\u000b\u0001\u000b\u0001\u000b"+
-		"\u0001\f\u0001\f\u0001\f\u0001\f\u0001\f\u0001\f\u0001\f\u0001\f\u0003"+
-		"\f\u00a2\b\f\u0001\r\u0001\r\u0001\r\u0001\r\u0005\r\u00a8\b\r\n\r\f\r"+
-		"\u00ab\t\r\u0001\r\u0001\r\u0001\u000e\u0001\u000e\u0001\u000e\u0001\u000f"+
-		"\u0001\u000f\u0003\u000f\u00b4\b\u000f\u0001\u000f\u0001\u000f\u0001\u000f"+
-		"\u0001\u0010\u0001\u0010\u0001\u0010\u0001\u0010\u0001\u0011\u0001\u0011"+
-		"\u0001\u0011\u0001\u0012\u0001\u0012\u0001\u0013\u0001\u0013\u0001\u0013"+
-		"\u0001\u0013\u0001\u0014\u0001\u0014\u0001\u0014\u0001\u0014\u0001\u0015"+
-		"\u0001\u0015\u0003\u0015\u00cc\b\u0015\u0001\u0016\u0001\u0016\u0001\u0017"+
-		"\u0001\u0017\u0001\u0017\u0001\u0017\u0001\u0017\u0003\u0017\u00d5\b\u0017"+
-		"\u0001\u0017\u0001\u0017\u0001\u0017\u0001\u0017\u0001\u0017\u0001\u0017"+
-		"\u0005\u0017\u00dd\b\u0017\n\u0017\f\u0017\u00e0\t\u0017\u0001\u0018\u0001"+
-		"\u0018\u0001\u0018\u0001\u0018\u0001\u0018\u0003\u0018\u00e7\b\u0018\u0001"+
-		"\u0019\u0001\u0019\u0003\u0019\u00eb\b\u0019\u0001\u001a\u0001\u001a\u0001"+
-		"\u001b\u0001\u001b\u0001\u001b\u0001\u001b\u0001\u001b\u0003\u001b\u00f4"+
-		"\b\u001b\u0001\u001c\u0001\u001c\u0003\u001c\u00f8\b\u001c\u0001\u001d"+
-		"\u0001\u001d\u0001\u001d\u0001\u001e\u0001\u001e\u0001\u001e\u0001\u001f"+
-		"\u0001\u001f\u0001\u001f\u0003\u001f\u0103\b\u001f\u0001 \u0001 \u0001"+
-		" \u0001 \u0001!\u0001!\u0001!\u0001!\u0005!\u010d\b!\n!\f!\u0110\t!\u0001"+
-		"\"\u0001\"\u0001\"\u0001\"\u0001\"\u0001\"\u0000\u0001.#\u0000\u0002\u0004"+
-		"\u0006\b\n\f\u000e\u0010\u0012\u0014\u0016\u0018\u001a\u001c\u001e \""+
-		"$&(*,.02468:<>@BD\u0000\u0006\u0001\u0000\u000b\f\u0001\u0000\u0011\u0012"+
-		"\u0001\u0000+,\u0001\u0000-.\u0001\u0000\'(\u0001\u0000)*\u011b\u0000"+
-		"I\u0001\u0000\u0000\u0000\u0002N\u0001\u0000\u0000\u0000\u0004R\u0001"+
-		"\u0000\u0000\u0000\u0006T\u0001\u0000\u0000\u0000\bY\u0001\u0000\u0000"+
-		"\u0000\ne\u0001\u0000\u0000\u0000\fn\u0001\u0000\u0000\u0000\u000e}\u0001"+
-		"\u0000\u0000\u0000\u0010\u007f\u0001\u0000\u0000\u0000\u0012\u008e\u0001"+
-		"\u0000\u0000\u0000\u0014\u0090\u0001\u0000\u0000\u0000\u0016\u0096\u0001"+
-		"\u0000\u0000\u0000\u0018\u00a1\u0001\u0000\u0000\u0000\u001a\u00a3\u0001"+
-		"\u0000\u0000\u0000\u001c\u00ae\u0001\u0000\u0000\u0000\u001e\u00b1\u0001"+
-		"\u0000\u0000\u0000 \u00b8\u0001\u0000\u0000\u0000\"\u00bc\u0001\u0000"+
-		"\u0000\u0000$\u00bf\u0001\u0000\u0000\u0000&\u00c1\u0001\u0000\u0000\u0000"+
-		"(\u00c5\u0001\u0000\u0000\u0000*\u00cb\u0001\u0000\u0000\u0000,\u00cd"+
-		"\u0001\u0000\u0000\u0000.\u00d4\u0001\u0000\u0000\u00000\u00e6\u0001\u0000"+
-		"\u0000\u00002\u00ea\u0001\u0000\u0000\u00004\u00ec\u0001\u0000\u0000\u0000"+
-		"6\u00f3\u0001\u0000\u0000\u00008\u00f7\u0001\u0000\u0000\u0000:\u00f9"+
-		"\u0001\u0000\u0000\u0000<\u00fc\u0001\u0000\u0000\u0000>\u00ff\u0001\u0000"+
-		"\u0000\u0000@\u0104\u0001\u0000\u0000\u0000B\u0108\u0001\u0000\u0000\u0000"+
-		"D\u0111\u0001\u0000\u0000\u0000FH\u0003\u0002\u0001\u0000GF\u0001\u0000"+
-		"\u0000\u0000HK\u0001\u0000\u0000\u0000IG\u0001\u0000\u0000\u0000IJ\u0001"+
-		"\u0000\u0000\u0000JL\u0001\u0000\u0000\u0000KI\u0001\u0000\u0000\u0000"+
-		"LM\u0005\u0000\u0000\u0001M\u0001\u0001\u0000\u0000\u0000NO\u0003\u0004"+
-		"\u0002\u0000O\u0003\u0001\u0000\u0000\u0000PS\u0003\u0006\u0003\u0000"+
-		"QS\u0003\b\u0004\u0000RP\u0001\u0000\u0000\u0000RQ\u0001\u0000\u0000\u0000"+
-		"S\u0005\u0001\u0000\u0000\u0000TU\u0005\u0003\u0000\u0000UV\u0005\u0005"+
-		"\u0000\u0000VW\u0003\n\u0005\u0000WX\u0005\u0004\u0000\u0000X\u0007\u0001"+
-		"\u0000\u0000\u0000YZ\u0005\u000e\u0000\u0000Z[\u0005*\u0000\u0000[\\\u0005"+
-		"\u0005\u0000\u0000\\]\u0003\f\u0006\u0000]^\u0005\u0004\u0000\u0000^\t"+
-		"\u0001\u0000\u0000\u0000_a\u0003\u000e\u0007\u0000`_\u0001\u0000\u0000"+
-		"\u0000`a\u0001\u0000\u0000\u0000ab\u0001\u0000\u0000\u0000bd\u0005\u0006"+
-		"\u0000\u0000c`\u0001\u0000\u0000\u0000dg\u0001\u0000\u0000\u0000ec\u0001"+
-		"\u0000\u0000\u0000ef\u0001\u0000\u0000\u0000f\u000b\u0001\u0000\u0000"+
-		"\u0000ge\u0001\u0000\u0000\u0000hj\u0003\u000e\u0007\u0000ih\u0001\u0000"+
-		"\u0000\u0000ij\u0001\u0000\u0000\u0000jk\u0001\u0000\u0000\u0000km\u0005"+
-		"\u0006\u0000\u0000li\u0001\u0000\u0000\u0000mp\u0001\u0000\u0000\u0000"+
-		"nl\u0001\u0000\u0000\u0000no\u0001\u0000\u0000\u0000o\r\u0001\u0000\u0000"+
-		"\u0000pn\u0001\u0000\u0000\u0000q~\u0003\u0010\b\u0000r~\u0003B!\u0000"+
-		"s~\u0003 \u0010\u0000t~\u0003\u0016\u000b\u0000u~\u0003\u001e\u000f\u0000"+
-		"v~\u0003\u0018\f\u0000w~\u0003\u001c\u000e\u0000x~\u0003\u0012\t\u0000"+
-		"y~\u0003\u0014\n\u0000z~\u0003$\u0012\u0000{~\u0003>\u001f\u0000|~\u0003"+
-		"&\u0013\u0000}q\u0001\u0000\u0000\u0000}r\u0001\u0000\u0000\u0000}s\u0001"+
-		"\u0000\u0000\u0000}t\u0001\u0000\u0000\u0000}u\u0001\u0000\u0000\u0000"+
-		"}v\u0001\u0000\u0000\u0000}w\u0001\u0000\u0000\u0000}x\u0001\u0000\u0000"+
-		"\u0000}y\u0001\u0000\u0000\u0000}z\u0001\u0000\u0000\u0000}{\u0001\u0000"+
-		"\u0000\u0000}|\u0001\u0000\u0000\u0000~\u000f\u0001\u0000\u0000\u0000"+
-		"\u007f\u0080\u0005\b\u0000\u0000\u0080\u0081\u0003\u001a\r\u0000\u0081"+
-		"\u0011\u0001\u0000\u0000\u0000\u0082\u0083\u0007\u0000\u0000\u0000\u0083"+
-		"\u0084\u00030\u0018\u0000\u0084\u0085\u0005*\u0000\u0000\u0085\u0088\u0005"+
-		"/\u0000\u0000\u0086\u0089\u00036\u001b\u0000\u0087\u0089\u0003D\"\u0000"+
-		"\u0088\u0086\u0001\u0000\u0000\u0000\u0088\u0087\u0001\u0000\u0000\u0000"+
-		"\u0089\u008f\u0001\u0000\u0000\u0000\u008a\u008b\u0007\u0000\u0000\u0000"+
-		"\u008b\u008c\u00030\u0018\u0000\u008c\u008d\u0005*\u0000\u0000\u008d\u008f"+
-		"\u0001\u0000\u0000\u0000\u008e\u0082\u0001\u0000\u0000\u0000\u008e\u008a"+
-		"\u0001\u0000\u0000\u0000\u008f\u0013\u0001\u0000\u0000\u0000\u0090\u0091"+
-		"\u0005*\u0000\u0000\u0091\u0094\u00050\u0000\u0000\u0092\u0095\u00036"+
-		"\u001b\u0000\u0093\u0095\u0003D\"\u0000\u0094\u0092\u0001\u0000\u0000"+
-		"\u0000\u0094\u0093\u0001\u0000\u0000\u0000\u0095\u0015\u0001\u0000\u0000"+
-		"\u0000\u0096\u0097\u0005\u000f\u0000\u0000\u0097\u0098\u0003.\u0017\u0000"+
-		"\u0098\u0017\u0001\u0000\u0000\u0000\u0099\u009a\u0005\u0014\u0000\u0000"+
-		"\u009a\u009b\u0005\u0015\u0000\u0000\u009b\u009c\u0005\u0016\u0000\u0000"+
-		"\u009c\u00a2\u0005 \u0000\u0000\u009d\u009e\u0005\u0014\u0000\u0000\u009e"+
-		"\u009f\u0005\u0015\u0000\u0000\u009f\u00a0\u0005\u0016\u0000\u0000\u00a0"+
-		"\u00a2\u0005!\u0000\u0000\u00a1\u0099\u0001\u0000\u0000\u0000\u00a1\u009d"+
-		"\u0001\u0000\u0000\u0000\u00a2\u0019\u0001\u0000\u0000\u0000\u00a3\u00a9"+
-		"\u0005\t\u0000\u0000\u00a4\u00a5\u0003@ \u0000\u00a5\u00a6\u0005\r\u0000"+
-		"\u0000\u00a6\u00a8\u0001\u0000\u0000\u0000\u00a7\u00a4\u0001\u0000\u0000"+
-		"\u0000\u00a8\u00ab\u0001\u0000\u0000\u0000\u00a9\u00a7\u0001\u0000\u0000"+
-		"\u0000\u00a9\u00aa\u0001\u0000\u0000\u0000\u00aa\u00ac\u0001\u0000\u0000"+
-		"\u0000\u00ab\u00a9\u0001\u0000\u0000\u0000\u00ac\u00ad\u0003@ \u0000\u00ad"+
-		"\u001b\u0001\u0000\u0000\u0000\u00ae\u00af\u0005\u001d\u0000\u0000\u00af"+
-		"\u00b0\u0007\u0001\u0000\u0000\u00b0\u001d\u0001\u0000\u0000\u0000\u00b1"+
-		"\u00b3\u0005\u0010\u0000\u0000\u00b2\u00b4\u0007\u0001\u0000\u0000\u00b3"+
-		"\u00b2\u0001\u0000\u0000\u0000\u00b3\u00b4\u0001\u0000\u0000\u0000\u00b4"+
-		"\u00b5\u0001\u0000\u0000\u0000\u00b5\u00b6\u0005\u0013\u0000\u0000\u00b6"+
-		"\u00b7\u0003.\u0017\u0000\u00b7\u001f\u0001\u0000\u0000\u0000\u00b8\u00b9"+
-		"\u0005\u0017\u0000\u0000\u00b9\u00ba\u0005\u0013\u0000\u0000\u00ba\u00bb"+
-		"\u0003.\u0017\u0000\u00bb!\u0001\u0000\u0000\u0000\u00bc\u00bd\u0005\u001a"+
-		"\u0000\u0000\u00bd\u00be\u0003,\u0016\u0000\u00be#\u0001\u0000\u0000\u0000"+
-		"\u00bf\u00c0\u0005\u0018\u0000\u0000\u00c0%\u0001\u0000\u0000\u0000\u00c1"+
-		"\u00c2\u0005\u0019\u0000\u0000\u00c2\u00c3\u00030\u0018\u0000\u00c3\u00c4"+
-		"\u0005*\u0000\u0000\u00c4\'\u0001\u0000\u0000\u0000\u00c5\u00c6\u0005"+
-		"\u001c\u0000\u0000\u00c6\u00c7\u0005\'\u0000\u0000\u00c7\u00c8\u0003,"+
-		"\u0016\u0000\u00c8)\u0001\u0000\u0000\u0000\u00c9\u00cc\u0003\"\u0011"+
-		"\u0000\u00ca\u00cc\u0003(\u0014\u0000\u00cb\u00c9\u0001\u0000\u0000\u0000"+
-		"\u00cb\u00ca\u0001\u0000\u0000\u0000\u00cc+\u0001\u0000\u0000\u0000\u00cd"+
-		"\u00ce\u0005\u001b\u0000\u0000\u00ce-\u0001\u0000\u0000\u0000\u00cf\u00d0"+
-		"\u0006\u0017\uffff\uffff\u0000\u00d0\u00d5\u0005*\u0000\u0000\u00d1\u00d5"+
-		"\u00034\u001a\u0000\u00d2\u00d3\u0007\u0002\u0000\u0000\u00d3\u00d5\u0003"+
-		"4\u001a\u0000\u00d4\u00cf\u0001\u0000\u0000\u0000\u00d4\u00d1\u0001\u0000"+
-		"\u0000\u0000\u00d4\u00d2\u0001\u0000\u0000\u0000\u00d5\u00de\u0001\u0000"+
-		"\u0000\u0000\u00d6\u00d7\n\u0002\u0000\u0000\u00d7\u00d8\u0007\u0003\u0000"+
-		"\u0000\u00d8\u00dd\u0003.\u0017\u0003\u00d9\u00da\n\u0001\u0000\u0000"+
-		"\u00da\u00db\u0007\u0002\u0000\u0000\u00db\u00dd\u0003.\u0017\u0002\u00dc"+
-		"\u00d6\u0001\u0000\u0000\u0000\u00dc\u00d9\u0001\u0000\u0000\u0000\u00dd"+
-		"\u00e0\u0001\u0000\u0000\u0000\u00de\u00dc\u0001\u0000\u0000\u0000\u00de"+
-		"\u00df\u0001\u0000\u0000\u0000\u00df/\u0001\u0000\u0000\u0000\u00e0\u00de"+
-		"\u0001\u0000\u0000\u0000\u00e1\u00e7\u0005\"\u0000\u0000\u00e2\u00e7\u0005"+
-		"#\u0000\u0000\u00e3\u00e7\u0005$\u0000\u0000\u00e4\u00e7\u0005%\u0000"+
-		"\u0000\u00e5\u00e7\u0005&\u0000\u0000\u00e6\u00e1\u0001\u0000\u0000\u0000"+
-		"\u00e6\u00e2\u0001\u0000\u0000\u0000\u00e6\u00e3\u0001\u0000\u0000\u0000"+
-		"\u00e6\u00e4\u0001\u0000\u0000\u0000\u00e6\u00e5\u0001\u0000\u0000\u0000"+
-		"\u00e71\u0001\u0000\u0000\u0000\u00e8\u00eb\u00034\u001a\u0000\u00e9\u00eb"+
-		"\u0005)\u0000\u0000\u00ea\u00e8\u0001\u0000\u0000\u0000\u00ea\u00e9\u0001"+
-		"\u0000\u0000\u0000\u00eb3\u0001\u0000\u0000\u0000\u00ec\u00ed\u0007\u0004"+
-		"\u0000\u0000\u00ed5\u0001\u0000\u0000\u0000\u00ee\u00f4\u0003*\u0015\u0000"+
-		"\u00ef\u00f4\u0003<\u001e\u0000\u00f0\u00f4\u0003:\u001d\u0000\u00f1\u00f4"+
-		"\u0003.\u0017\u0000\u00f2\u00f4\u0005)\u0000\u0000\u00f3\u00ee\u0001\u0000"+
-		"\u0000\u0000\u00f3\u00ef\u0001\u0000\u0000\u0000\u00f3\u00f0\u0001\u0000"+
-		"\u0000\u0000\u00f3\u00f1\u0001\u0000\u0000\u0000\u00f3\u00f2\u0001\u0000"+
-		"\u0000\u0000\u00f47\u0001\u0000\u0000\u0000\u00f5\u00f8\u0003:\u001d\u0000"+
-		"\u00f6\u00f8\u0003<\u001e\u0000\u00f7\u00f5\u0001\u0000\u0000\u0000\u00f7"+
-		"\u00f6\u0001\u0000\u0000\u0000\u00f89\u0001\u0000\u0000\u0000\u00f9\u00fa"+
-		"\u0005\u0001\u0000\u0000\u00fa\u00fb\u0007\u0005\u0000\u0000\u00fb;\u0001"+
-		"\u0000\u0000\u0000\u00fc\u00fd\u0005\u0002\u0000\u0000\u00fd\u00fe\u0007"+
-		"\u0005\u0000\u0000\u00fe=\u0001\u0000\u0000\u0000\u00ff\u0100\u0005\u0007"+
-		"\u0000\u0000\u0100\u0102\u0005*\u0000\u0000\u0101\u0103\u0003\u001a\r"+
-		"\u0000\u0102\u0101\u0001\u0000\u0000\u0000\u0102\u0103\u0001\u0000\u0000"+
-		"\u0000\u0103?\u0001\u0000\u0000\u0000\u0104\u0105\u0005*\u0000\u0000\u0105"+
-		"\u0106\u0005/\u0000\u0000\u0106\u0107\u00036\u001b\u0000\u0107A\u0001"+
-		"\u0000\u0000\u0000\u0108\u0109\u0005\n\u0000\u0000\u0109\u010e\u00036"+
-		"\u001b\u0000\u010a\u010b\u0005\r\u0000\u0000\u010b\u010d\u00036\u001b"+
-		"\u0000\u010c\u010a\u0001\u0000\u0000\u0000\u010d\u0110\u0001\u0000\u0000"+
-		"\u0000\u010e\u010c\u0001\u0000\u0000\u0000\u010e\u010f\u0001\u0000\u0000"+
-		"\u0000\u010fC\u0001\u0000\u0000\u0000\u0110\u010e\u0001\u0000\u0000\u0000"+
-		"\u0111\u0112\u00030\u0018\u0000\u0112\u0113\u0005\u001e\u0000\u0000\u0113"+
-		"\u0114\u00036\u001b\u0000\u0114\u0115\u0005\u001f\u0000\u0000\u0115E\u0001"+
-		"\u0000\u0000\u0000\u0017IR`ein}\u0088\u008e\u0094\u00a1\u00a9\u00b3\u00cb"+
-		"\u00d4\u00dc\u00de\u00e6\u00ea\u00f3\u00f7\u0102\u010e";
+		"\u0002\u001f\u0007\u001f\u0002 \u0007 \u0002!\u0007!\u0002\"\u0007\"\u0002"+
+		"#\u0007#\u0002$\u0007$\u0002%\u0007%\u0002&\u0007&\u0002\'\u0007\'\u0002"+
+		"(\u0007(\u0002)\u0007)\u0002*\u0007*\u0002+\u0007+\u0002,\u0007,\u0002"+
+		"-\u0007-\u0002.\u0007.\u0001\u0000\u0005\u0000`\b\u0000\n\u0000\f\u0000"+
+		"c\t\u0000\u0001\u0000\u0001\u0000\u0001\u0001\u0001\u0001\u0001\u0002"+
+		"\u0001\u0002\u0003\u0002k\b\u0002\u0001\u0003\u0001\u0003\u0001\u0003"+
+		"\u0001\u0003\u0001\u0003\u0001\u0004\u0001\u0004\u0001\u0004\u0001\u0004"+
+		"\u0001\u0004\u0001\u0004\u0005\u0004x\b\u0004\n\u0004\f\u0004{\t\u0004"+
+		"\u0001\u0004\u0001\u0004\u0001\u0004\u0001\u0005\u0005\u0005\u0081\b\u0005"+
+		"\n\u0005\f\u0005\u0084\t\u0005\u0001\u0006\u0001\u0006\u0001\u0006\u0001"+
+		"\u0006\u0001\u0006\u0001\u0006\u0003\u0006\u008c\b\u0006\u0001\u0007\u0001"+
+		"\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001\u0007\u0001"+
+		"\u0007\u0001\u0007\u0001\u0007\u0003\u0007\u0098\b\u0007\u0001\b\u0001"+
+		"\b\u0001\b\u0005\b\u009d\b\b\n\b\f\b\u00a0\t\b\u0001\t\u0001\t\u0001\t"+
+		"\u0003\t\u00a5\b\t\u0001\n\u0001\n\u0001\n\u0001\n\u0001\u000b\u0001\u000b"+
+		"\u0001\u000b\u0001\f\u0001\f\u0001\f\u0001\f\u0001\r\u0001\r\u0001\r\u0003"+
+		"\r\u00b5\b\r\u0001\u000e\u0001\u000e\u0001\u000e\u0001\u000e\u0001\u000f"+
+		"\u0001\u000f\u0001\u000f\u0001\u0010\u0001\u0010\u0001\u0010\u0001\u0010"+
+		"\u0001\u0010\u0001\u0010\u0001\u0010\u0001\u0010\u0003\u0010\u00c6\b\u0010"+
+		"\u0001\u0011\u0001\u0011\u0001\u0011\u0001\u0011\u0005\u0011\u00cc\b\u0011"+
+		"\n\u0011\f\u0011\u00cf\t\u0011\u0001\u0011\u0001\u0011\u0001\u0012\u0001"+
+		"\u0012\u0003\u0012\u00d5\b\u0012\u0001\u0012\u0001\u0012\u0001\u0012\u0001"+
+		"\u0013\u0001\u0013\u0001\u0013\u0001\u0013\u0001\u0014\u0001\u0014\u0001"+
+		"\u0014\u0001\u0015\u0001\u0015\u0001\u0016\u0001\u0016\u0001\u0016\u0001"+
+		"\u0016\u0001\u0017\u0001\u0017\u0001\u0017\u0001\u0017\u0001\u0017\u0001"+
+		"\u0017\u0003\u0017\u00ed\b\u0017\u0001\u0018\u0001\u0018\u0001\u0018\u0001"+
+		"\u0018\u0001\u0018\u0001\u0018\u0001\u0018\u0003\u0018\u00f6\b\u0018\u0001"+
+		"\u0019\u0001\u0019\u0001\u0019\u0001\u0019\u0001\u0019\u0001\u0019\u0001"+
+		"\u0019\u0001\u0019\u0001\u0019\u0001\u0019\u0003\u0019\u0102\b\u0019\u0001"+
+		"\u001a\u0001\u001a\u0001\u001a\u0001\u001a\u0001\u001b\u0001\u001b\u0001"+
+		"\u001b\u0001\u001b\u0001\u001b\u0001\u001c\u0001\u001c\u0001\u001c\u0001"+
+		"\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001"+
+		"\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001"+
+		"\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001"+
+		"\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001"+
+		"\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0005\u001c\u012c\b\u001c\n"+
+		"\u001c\f\u001c\u012f\t\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0003"+
+		"\u001c\u0134\b\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001"+
+		"\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001"+
+		"\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001"+
+		"\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001"+
+		"\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001\u001c\u0001"+
+		"\u001c\u0001\u001c\u0003\u001c\u0154\b\u001c\u0001\u001c\u0001\u001c\u0005"+
+		"\u001c\u0158\b\u001c\n\u001c\f\u001c\u015b\t\u001c\u0001\u001d\u0001\u001d"+
+		"\u0001\u001d\u0001\u001d\u0003\u001d\u0161\b\u001d\u0001\u001e\u0001\u001e"+
+		"\u0001\u001f\u0001\u001f\u0001\u001f\u0001\u001f\u0001\u001f\u0001\u001f"+
+		"\u0001\u001f\u0001\u001f\u0001\u001f\u0003\u001f\u016e\b\u001f\u0001 "+
+		"\u0001 \u0003 \u0172\b \u0001!\u0001!\u0001!\u0001\"\u0001\"\u0001\"\u0001"+
+		"#\u0001#\u0001#\u0003#\u017d\b#\u0001$\u0001$\u0001$\u0001$\u0001%\u0001"+
+		"%\u0001%\u0001%\u0005%\u0187\b%\n%\f%\u018a\t%\u0001&\u0001&\u0001&\u0001"+
+		"&\u0001&\u0001&\u0001\'\u0001\'\u0001\'\u0001\'\u0001\'\u0001\'\u0001"+
+		"(\u0001(\u0001(\u0001(\u0001(\u0001(\u0001(\u0001(\u0001(\u0001(\u0005"+
+		"(\u01a2\b(\n(\f(\u01a5\t(\u0001(\u0001(\u0003(\u01a9\b(\u0001(\u0001("+
+		"\u0001)\u0001)\u0001)\u0001)\u0001)\u0001)\u0001)\u0001)\u0001*\u0001"+
+		"*\u0001*\u0001*\u0001*\u0003*\u01ba\b*\u0001+\u0001+\u0001+\u0001,\u0001"+
+		",\u0001,\u0001-\u0001-\u0001-\u0001-\u0001.\u0001.\u0001.\u0001.\u0000"+
+		"\u00018/\u0000\u0002\u0004\u0006\b\n\f\u000e\u0010\u0012\u0014\u0016\u0018"+
+		"\u001a\u001c\u001e \"$&(*,.02468:<>@BDFHJLNPRTVXZ\\\u0000\u000b\u0001"+
+		"\u0000\u0011\u0012\u0001\u0000\u000b\f\u0001\u0000\u0015\u0017\u0001\u0000"+
+		"\u0016\u0017\u0001\u0000BC\u0001\u0000<=\u0002\u0000>?DD\u0001\u0000H"+
+		"I\u0002\u0000@@OS\u0001\u0000T]\u0001\u0000`a\u01e7\u0000a\u0001\u0000"+
+		"\u0000\u0000\u0002f\u0001\u0000\u0000\u0000\u0004j\u0001\u0000\u0000\u0000"+
+		"\u0006l\u0001\u0000\u0000\u0000\bq\u0001\u0000\u0000\u0000\n\u0082\u0001"+
+		"\u0000\u0000\u0000\f\u008b\u0001\u0000\u0000\u0000\u000e\u0097\u0001\u0000"+
+		"\u0000\u0000\u0010\u0099\u0001\u0000\u0000\u0000\u0012\u00a4\u0001\u0000"+
+		"\u0000\u0000\u0014\u00a6\u0001\u0000\u0000\u0000\u0016\u00aa\u0001\u0000"+
+		"\u0000\u0000\u0018\u00ad\u0001\u0000\u0000\u0000\u001a\u00b1\u0001\u0000"+
+		"\u0000\u0000\u001c\u00b6\u0001\u0000\u0000\u0000\u001e\u00ba\u0001\u0000"+
+		"\u0000\u0000 \u00c5\u0001\u0000\u0000\u0000\"\u00c7\u0001\u0000\u0000"+
+		"\u0000$\u00d2\u0001\u0000\u0000\u0000&\u00d9\u0001\u0000\u0000\u0000("+
+		"\u00dd\u0001\u0000\u0000\u0000*\u00e0\u0001\u0000\u0000\u0000,\u00e2\u0001"+
+		"\u0000\u0000\u0000.\u00ec\u0001\u0000\u0000\u00000\u00f5\u0001\u0000\u0000"+
+		"\u00002\u0101\u0001\u0000\u0000\u00004\u0103\u0001\u0000\u0000\u00006"+
+		"\u0107\u0001\u0000\u0000\u00008\u0133\u0001\u0000\u0000\u0000:\u0160\u0001"+
+		"\u0000\u0000\u0000<\u0162\u0001\u0000\u0000\u0000>\u016d\u0001\u0000\u0000"+
+		"\u0000@\u0171\u0001\u0000\u0000\u0000B\u0173\u0001\u0000\u0000\u0000D"+
+		"\u0176\u0001\u0000\u0000\u0000F\u0179\u0001\u0000\u0000\u0000H\u017e\u0001"+
+		"\u0000\u0000\u0000J\u0182\u0001\u0000\u0000\u0000L\u018b\u0001\u0000\u0000"+
+		"\u0000N\u0191\u0001\u0000\u0000\u0000P\u0197\u0001\u0000\u0000\u0000R"+
+		"\u01ac\u0001\u0000\u0000\u0000T\u01b9\u0001\u0000\u0000\u0000V\u01bb\u0001"+
+		"\u0000\u0000\u0000X\u01be\u0001\u0000\u0000\u0000Z\u01c1\u0001\u0000\u0000"+
+		"\u0000\\\u01c5\u0001\u0000\u0000\u0000^`\u0003\u0002\u0001\u0000_^\u0001"+
+		"\u0000\u0000\u0000`c\u0001\u0000\u0000\u0000a_\u0001\u0000\u0000\u0000"+
+		"ab\u0001\u0000\u0000\u0000bd\u0001\u0000\u0000\u0000ca\u0001\u0000\u0000"+
+		"\u0000de\u0005\u0000\u0000\u0001e\u0001\u0001\u0000\u0000\u0000fg\u0003"+
+		"\u0004\u0002\u0000g\u0003\u0001\u0000\u0000\u0000hk\u0003\u0006\u0003"+
+		"\u0000ik\u0003\b\u0004\u0000jh\u0001\u0000\u0000\u0000ji\u0001\u0000\u0000"+
+		"\u0000k\u0005\u0001\u0000\u0000\u0000lm\u0005\u0003\u0000\u0000mn\u0005"+
+		"\u0005\u0000\u0000no\u0003\n\u0005\u0000op\u0005\u0004\u0000\u0000p\u0007"+
+		"\u0001\u0000\u0000\u0000qr\u0005\u000e\u0000\u0000rs\u0005a\u0000\u0000"+
+		"sy\u0005\u0005\u0000\u0000tu\u0003,\u0016\u0000uv\u0005\u0006\u0000\u0000"+
+		"vx\u0001\u0000\u0000\u0000wt\u0001\u0000\u0000\u0000x{\u0001\u0000\u0000"+
+		"\u0000yw\u0001\u0000\u0000\u0000yz\u0001\u0000\u0000\u0000z|\u0001\u0000"+
+		"\u0000\u0000{y\u0001\u0000\u0000\u0000|}\u0003\n\u0005\u0000}~\u0005\u0004"+
+		"\u0000\u0000~\t\u0001\u0000\u0000\u0000\u007f\u0081\u0003\f\u0006\u0000"+
+		"\u0080\u007f\u0001\u0000\u0000\u0000\u0081\u0084\u0001\u0000\u0000\u0000"+
+		"\u0082\u0080\u0001\u0000\u0000\u0000\u0082\u0083\u0001\u0000\u0000\u0000"+
+		"\u0083\u000b\u0001\u0000\u0000\u0000\u0084\u0082\u0001\u0000\u0000\u0000"+
+		"\u0085\u0086\u0003\u000e\u0007\u0000\u0086\u0087\u0005\u0006\u0000\u0000"+
+		"\u0087\u008c\u0001\u0000\u0000\u0000\u0088\u008c\u0003N\'\u0000\u0089"+
+		"\u008c\u0003P(\u0000\u008a\u008c\u0003R)\u0000\u008b\u0085\u0001\u0000"+
+		"\u0000\u0000\u008b\u0088\u0001\u0000\u0000\u0000\u008b\u0089\u0001\u0000"+
+		"\u0000\u0000\u008b\u008a\u0001\u0000\u0000\u0000\u008c\r\u0001\u0000\u0000"+
+		"\u0000\u008d\u0098\u0003\u0016\u000b\u0000\u008e\u0098\u0003J%\u0000\u008f"+
+		"\u0098\u0003\u001e\u000f\u0000\u0090\u0098\u0003 \u0010\u0000\u0091\u0098"+
+		"\u0003\u001a\r\u0000\u0092\u0098\u0003\u001c\u000e\u0000\u0093\u0098\u0003"+
+		"*\u0015\u0000\u0094\u0098\u0003F#\u0000\u0095\u0098\u0003L&\u0000\u0096"+
+		"\u0098\u0003\u0010\b\u0000\u0097\u008d\u0001\u0000\u0000\u0000\u0097\u008e"+
+		"\u0001\u0000\u0000\u0000\u0097\u008f\u0001\u0000\u0000\u0000\u0097\u0090"+
+		"\u0001\u0000\u0000\u0000\u0097\u0091\u0001\u0000\u0000\u0000\u0097\u0092"+
+		"\u0001\u0000\u0000\u0000\u0097\u0093\u0001\u0000\u0000\u0000\u0097\u0094"+
+		"\u0001\u0000\u0000\u0000\u0097\u0095\u0001\u0000\u0000\u0000\u0097\u0096"+
+		"\u0001\u0000\u0000\u0000\u0098\u000f\u0001\u0000\u0000\u0000\u0099\u009e"+
+		"\u0003\u0012\t\u0000\u009a\u009b\u0005<\u0000\u0000\u009b\u009d\u0003"+
+		"\u0012\t\u0000\u009c\u009a\u0001\u0000\u0000\u0000\u009d\u00a0\u0001\u0000"+
+		"\u0000\u0000\u009e\u009c\u0001\u0000\u0000\u0000\u009e\u009f\u0001\u0000"+
+		"\u0000\u0000\u009f\u0011\u0001\u0000\u0000\u0000\u00a0\u009e\u0001\u0000"+
+		"\u0000\u0000\u00a1\u00a5\u0003&\u0013\u0000\u00a2\u00a5\u0003$\u0012\u0000"+
+		"\u00a3\u00a5\u0003\u0014\n\u0000\u00a4\u00a1\u0001\u0000\u0000\u0000\u00a4"+
+		"\u00a2\u0001\u0000\u0000\u0000\u00a4\u00a3\u0001\u0000\u0000\u0000\u00a5"+
+		"\u0013\u0001\u0000\u0000\u0000\u00a6\u00a7\u0005 \u0000\u0000\u00a7\u00a8"+
+		"\u0007\u0000\u0000\u0000\u00a8\u00a9\u00038\u001c\u0000\u00a9\u0015\u0001"+
+		"\u0000\u0000\u0000\u00aa\u00ab\u0005\b\u0000\u0000\u00ab\u00ac\u0003\""+
+		"\u0011\u0000\u00ac\u0017\u0001\u0000\u0000\u0000\u00ad\u00ae\u0007\u0001"+
+		"\u0000\u0000\u00ae\u00af\u0003>\u001f\u0000\u00af\u00b0\u0005a\u0000\u0000"+
+		"\u00b0\u0019\u0001\u0000\u0000\u0000\u00b1\u00b4\u0003\u0018\f\u0000\u00b2"+
+		"\u00b3\u0005@\u0000\u0000\u00b3\u00b5\u00038\u001c\u0000\u00b4\u00b2\u0001"+
+		"\u0000\u0000\u0000\u00b4\u00b5\u0001\u0000\u0000\u0000\u00b5\u001b\u0001"+
+		"\u0000\u0000\u0000\u00b6\u00b7\u0005a\u0000\u0000\u00b7\u00b8\u0005A\u0000"+
+		"\u0000\u00b8\u00b9\u00038\u001c\u0000\u00b9\u001d\u0001\u0000\u0000\u0000"+
+		"\u00ba\u00bb\u0005\u000f\u0000\u0000\u00bb\u00bc\u00038\u001c\u0000\u00bc"+
+		"\u001f\u0001\u0000\u0000\u0000\u00bd\u00be\u0005\u0014\u0000\u0000\u00be"+
+		"\u00bf\u0007\u0002\u0000\u0000\u00bf\u00c0\u0005\u0018\u0000\u0000\u00c0"+
+		"\u00c6\u00051\u0000\u0000\u00c1\u00c2\u0005\u0014\u0000\u0000\u00c2\u00c3"+
+		"\u0007\u0003\u0000\u0000\u00c3\u00c4\u0005\u0018\u0000\u0000\u00c4\u00c6"+
+		"\u00052\u0000\u0000\u00c5\u00bd\u0001\u0000\u0000\u0000\u00c5\u00c1\u0001"+
+		"\u0000\u0000\u0000\u00c6!\u0001\u0000\u0000\u0000\u00c7\u00cd\u0005\t"+
+		"\u0000\u0000\u00c8\u00c9\u0003H$\u0000\u00c9\u00ca\u0005\r\u0000\u0000"+
+		"\u00ca\u00cc\u0001\u0000\u0000\u0000\u00cb\u00c8\u0001\u0000\u0000\u0000"+
+		"\u00cc\u00cf\u0001\u0000\u0000\u0000\u00cd\u00cb\u0001\u0000\u0000\u0000"+
+		"\u00cd\u00ce\u0001\u0000\u0000\u0000\u00ce\u00d0\u0001\u0000\u0000\u0000"+
+		"\u00cf\u00cd\u0001\u0000\u0000\u0000\u00d0\u00d1\u0003H$\u0000\u00d1#"+
+		"\u0001\u0000\u0000\u0000\u00d2\u00d4\u0005\u0010\u0000\u0000\u00d3\u00d5"+
+		"\u0007\u0000\u0000\u0000\u00d4\u00d3\u0001\u0000\u0000\u0000\u00d4\u00d5"+
+		"\u0001\u0000\u0000\u0000\u00d5\u00d6\u0001\u0000\u0000\u0000\u00d6\u00d7"+
+		"\u0005\u0013\u0000\u0000\u00d7\u00d8\u00038\u001c\u0000\u00d8%\u0001\u0000"+
+		"\u0000\u0000\u00d9\u00da\u0005\u0019\u0000\u0000\u00da\u00db\u0005\u0013"+
+		"\u0000\u0000\u00db\u00dc\u00038\u001c\u0000\u00dc\'\u0001\u0000\u0000"+
+		"\u0000\u00dd\u00de\u0005\u001c\u0000\u0000\u00de\u00df\u0005\u001d\u0000"+
+		"\u0000\u00df)\u0001\u0000\u0000\u0000\u00e0\u00e1\u0005\u001a\u0000\u0000"+
+		"\u00e1+\u0001\u0000\u0000\u0000\u00e2\u00e3\u0005\u001b\u0000\u0000\u00e3"+
+		"\u00e4\u0003>\u001f\u0000\u00e4\u00e5\u0005a\u0000\u0000\u00e5-\u0001"+
+		"\u0000\u0000\u0000\u00e6\u00e7\u0005\u001e\u0000\u0000\u00e7\u00e8\u0003"+
+		"8\u001c\u0000\u00e8\u00e9\u0005\u001d\u0000\u0000\u00e9\u00ed\u0001\u0000"+
+		"\u0000\u0000\u00ea\u00eb\u0005\u001e\u0000\u0000\u00eb\u00ed\u0005\u001f"+
+		"\u0000\u0000\u00ec\u00e6\u0001\u0000\u0000\u0000\u00ec\u00ea\u0001\u0000"+
+		"\u0000\u0000\u00ed/\u0001\u0000\u0000\u0000\u00ee\u00f6\u0003(\u0014\u0000"+
+		"\u00ef\u00f6\u0003.\u0017\u0000\u00f0\u00f6\u0003T*\u0000\u00f1\u00f6"+
+		"\u0003V+\u0000\u00f2\u00f6\u0003X,\u0000\u00f3\u00f6\u0003Z-\u0000\u00f4"+
+		"\u00f6\u0003\\.\u0000\u00f5\u00ee\u0001\u0000\u0000\u0000\u00f5\u00ef"+
+		"\u0001\u0000\u0000\u0000\u00f5\u00f0\u0001\u0000\u0000\u0000\u00f5\u00f1"+
+		"\u0001\u0000\u0000\u0000\u00f5\u00f2\u0001\u0000\u0000\u0000\u00f5\u00f3"+
+		"\u0001\u0000\u0000\u0000\u00f5\u00f4\u0001\u0000\u0000\u0000\u00f61\u0001"+
+		"\u0000\u0000\u0000\u00f7\u0102\u0005a\u0000\u0000\u00f8\u0102\u0003:\u001d"+
+		"\u0000\u00f9\u00fa\u0005-\u0000\u0000\u00fa\u00fb\u00038\u001c\u0000\u00fb"+
+		"\u00fc\u0005\r\u0000\u0000\u00fc\u00fd\u00038\u001c\u0000\u00fd\u00fe"+
+		"\u0005.\u0000\u0000\u00fe\u0102\u0001\u0000\u0000\u0000\u00ff\u0102\u0005"+
+		"c\u0000\u0000\u0100\u0102\u0003X,\u0000\u0101\u00f7\u0001\u0000\u0000"+
+		"\u0000\u0101\u00f8\u0001\u0000\u0000\u0000\u0101\u00f9\u0001\u0000\u0000"+
+		"\u0000\u0101\u00ff\u0001\u0000\u0000\u0000\u0101\u0100\u0001\u0000\u0000"+
+		"\u0000\u01023\u0001\u0000\u0000\u0000\u0103\u0104\u00032\u0019\u0000\u0104"+
+		"\u0105\u0005F\u0000\u0000\u0105\u0106\u00032\u0019\u0000\u01065\u0001"+
+		"\u0000\u0000\u0000\u0107\u0108\u0003>\u001f\u0000\u0108\u0109\u0005-\u0000"+
+		"\u0000\u0109\u010a\u00038\u001c\u0000\u010a\u010b\u0005.\u0000\u0000\u010b"+
+		"7\u0001\u0000\u0000\u0000\u010c\u010d\u0006\u001c\uffff\uffff\u0000\u010d"+
+		"\u010e\u0005-\u0000\u0000\u010e\u010f\u00038\u001c\u0000\u010f\u0110\u0005"+
+		".\u0000\u0000\u0110\u0134\u0001\u0000\u0000\u0000\u0111\u0112\u0007\u0004"+
+		"\u0000\u0000\u0112\u0134\u00038\u001c\u001c\u0113\u0114\u0007\u0005\u0000"+
+		"\u0000\u0114\u0134\u00038\u001c\u001b\u0115\u0116\u0005G\u0000\u0000\u0116"+
+		"\u0134\u00038\u001c\u0019\u0117\u0134\u00034\u001a\u0000\u0118\u0134\u0003"+
+		":\u001d\u0000\u0119\u0134\u00030\u0018\u0000\u011a\u0134\u0005a\u0000"+
+		"\u0000\u011b\u0134\u0005b\u0000\u0000\u011c\u0134\u0005_\u0000\u0000\u011d"+
+		"\u0134\u0005^\u0000\u0000\u011e\u0134\u00032\u0019\u0000\u011f\u0134\u0003"+
+		":\u001d\u0000\u0120\u0121\u0005a\u0000\u0000\u0121\u0122\u0005/\u0000"+
+		"\u0000\u0122\u0123\u00038\u001c\u0000\u0123\u0124\u00050\u0000\u0000\u0124"+
+		"\u0134\u0001\u0000\u0000\u0000\u0125\u0134\u0003@ \u0000\u0126\u0134\u0003"+
+		"B!\u0000\u0127\u0128\u0005/\u0000\u0000\u0128\u012d\u00038\u001c\u0000"+
+		"\u0129\u012a\u0005\r\u0000\u0000\u012a\u012c\u00038\u001c\u0000\u012b"+
+		"\u0129\u0001\u0000\u0000\u0000\u012c\u012f\u0001\u0000\u0000\u0000\u012d"+
+		"\u012b\u0001\u0000\u0000\u0000\u012d\u012e\u0001\u0000\u0000\u0000\u012e"+
+		"\u0130\u0001\u0000\u0000\u0000\u012f\u012d\u0001\u0000\u0000\u0000\u0130"+
+		"\u0131\u00050\u0000\u0000\u0131\u0134\u0001\u0000\u0000\u0000\u0132\u0134"+
+		"\u00036\u001b\u0000\u0133\u010c\u0001\u0000\u0000\u0000\u0133\u0111\u0001"+
+		"\u0000\u0000\u0000\u0133\u0113\u0001\u0000\u0000\u0000\u0133\u0115\u0001"+
+		"\u0000\u0000\u0000\u0133\u0117\u0001\u0000\u0000\u0000\u0133\u0118\u0001"+
+		"\u0000\u0000\u0000\u0133\u0119\u0001\u0000\u0000\u0000\u0133\u011a\u0001"+
+		"\u0000\u0000\u0000\u0133\u011b\u0001\u0000\u0000\u0000\u0133\u011c\u0001"+
+		"\u0000\u0000\u0000\u0133\u011d\u0001\u0000\u0000\u0000\u0133\u011e\u0001"+
+		"\u0000\u0000\u0000\u0133\u011f\u0001\u0000\u0000\u0000\u0133\u0120\u0001"+
+		"\u0000\u0000\u0000\u0133\u0125\u0001\u0000\u0000\u0000\u0133\u0126\u0001"+
+		"\u0000\u0000\u0000\u0133\u0127\u0001\u0000\u0000\u0000\u0133\u0132\u0001"+
+		"\u0000\u0000\u0000\u0134\u0159\u0001\u0000\u0000\u0000\u0135\u0136\n\u0010"+
+		"\u0000\u0000\u0136\u0137\u0007\u0006\u0000\u0000\u0137\u0158\u00038\u001c"+
+		"\u0011\u0138\u0139\n\u000f\u0000\u0000\u0139\u013a\u0007\u0005\u0000\u0000"+
+		"\u013a\u0158\u00038\u001c\u0010\u013b\u013c\n\u000e\u0000\u0000\u013c"+
+		"\u013d\u0007\u0007\u0000\u0000\u013d\u0158\u00038\u001c\u000f\u013e\u013f"+
+		"\n\r\u0000\u0000\u013f\u0140\u0005J\u0000\u0000\u0140\u0158\u00038\u001c"+
+		"\u000e\u0141\u0142\n\f\u0000\u0000\u0142\u0143\u0005K\u0000\u0000\u0143"+
+		"\u0158\u00038\u001c\r\u0144\u0145\n\u000b\u0000\u0000\u0145\u0146\u0005"+
+		"L\u0000\u0000\u0146\u0158\u00038\u001c\f\u0147\u0148\n\n\u0000\u0000\u0148"+
+		"\u0149\u0007\b\u0000\u0000\u0149\u0158\u00038\u001c\u000b\u014a\u014b"+
+		"\n\t\u0000\u0000\u014b\u014c\u0005M\u0000\u0000\u014c\u0158\u00038\u001c"+
+		"\n\u014d\u014e\n\b\u0000\u0000\u014e\u014f\u0005N\u0000\u0000\u014f\u0158"+
+		"\u00038\u001c\t\u0150\u0153\n\u001a\u0000\u0000\u0151\u0154\u0005B\u0000"+
+		"\u0000\u0152\u0154\u0005C\u0000\u0000\u0153\u0151\u0001\u0000\u0000\u0000"+
+		"\u0153\u0152\u0001\u0000\u0000\u0000\u0154\u0158\u0001\u0000\u0000\u0000"+
+		"\u0155\u0156\n\u0018\u0000\u0000\u0156\u0158\u0005,\u0000\u0000\u0157"+
+		"\u0135\u0001\u0000\u0000\u0000\u0157\u0138\u0001\u0000\u0000\u0000\u0157"+
+		"\u013b\u0001\u0000\u0000\u0000\u0157\u013e\u0001\u0000\u0000\u0000\u0157"+
+		"\u0141\u0001\u0000\u0000\u0000\u0157\u0144\u0001\u0000\u0000\u0000\u0157"+
+		"\u0147\u0001\u0000\u0000\u0000\u0157\u014a\u0001\u0000\u0000\u0000\u0157"+
+		"\u014d\u0001\u0000\u0000\u0000\u0157\u0150\u0001\u0000\u0000\u0000\u0157"+
+		"\u0155\u0001\u0000\u0000\u0000\u0158\u015b\u0001\u0000\u0000\u0000\u0159"+
+		"\u0157\u0001\u0000\u0000\u0000\u0159\u015a\u0001\u0000\u0000\u0000\u015a"+
+		"9\u0001\u0000\u0000\u0000\u015b\u0159\u0001\u0000\u0000\u0000\u015c\u0161"+
+		"\u0001\u0000\u0000\u0000\u015d\u015e\u0005a\u0000\u0000\u015e\u015f\u0005"+
+		"E\u0000\u0000\u015f\u0161\u0003<\u001e\u0000\u0160\u015c\u0001\u0000\u0000"+
+		"\u0000\u0160\u015d\u0001\u0000\u0000\u0000\u0161;\u0001\u0000\u0000\u0000"+
+		"\u0162\u0163\u0007\t\u0000\u0000\u0163=\u0001\u0000\u0000\u0000\u0164"+
+		"\u016e\u00053\u0000\u0000\u0165\u016e\u00054\u0000\u0000\u0166\u016e\u0005"+
+		"5\u0000\u0000\u0167\u016e\u00056\u0000\u0000\u0168\u016e\u00057\u0000"+
+		"\u0000\u0169\u016e\u00058\u0000\u0000\u016a\u016e\u00059\u0000\u0000\u016b"+
+		"\u016c\u0005;\u0000\u0000\u016c\u016e\u0003>\u001f\u0000\u016d\u0164\u0001"+
+		"\u0000\u0000\u0000\u016d\u0165\u0001\u0000\u0000\u0000\u016d\u0166\u0001"+
+		"\u0000\u0000\u0000\u016d\u0167\u0001\u0000\u0000\u0000\u016d\u0168\u0001"+
+		"\u0000\u0000\u0000\u016d\u0169\u0001\u0000\u0000\u0000\u016d\u016a\u0001"+
+		"\u0000\u0000\u0000\u016d\u016b\u0001\u0000\u0000\u0000\u016e?\u0001\u0000"+
+		"\u0000\u0000\u016f\u0172\u0003D\"\u0000\u0170\u0172\u0005`\u0000\u0000"+
+		"\u0171\u016f\u0001\u0000\u0000\u0000\u0171\u0170\u0001\u0000\u0000\u0000"+
+		"\u0172A\u0001\u0000\u0000\u0000\u0173\u0174\u0005\u0001\u0000\u0000\u0174"+
+		"\u0175\u0007\n\u0000\u0000\u0175C\u0001\u0000\u0000\u0000\u0176\u0177"+
+		"\u0005\u0002\u0000\u0000\u0177\u0178\u0007\n\u0000\u0000\u0178E\u0001"+
+		"\u0000\u0000\u0000\u0179\u017a\u0005\u0007\u0000\u0000\u017a\u017c\u0005"+
+		"a\u0000\u0000\u017b\u017d\u0003\"\u0011\u0000\u017c\u017b\u0001\u0000"+
+		"\u0000\u0000\u017c\u017d\u0001\u0000\u0000\u0000\u017dG\u0001\u0000\u0000"+
+		"\u0000\u017e\u017f\u0005a\u0000\u0000\u017f\u0180\u0005@\u0000\u0000\u0180"+
+		"\u0181\u00038\u001c\u0000\u0181I\u0001\u0000\u0000\u0000\u0182\u0183\u0005"+
+		"\n\u0000\u0000\u0183\u0188\u00038\u001c\u0000\u0184\u0185\u0005\r\u0000"+
+		"\u0000\u0185\u0187\u00038\u001c\u0000\u0186\u0184\u0001\u0000\u0000\u0000"+
+		"\u0187\u018a\u0001\u0000\u0000\u0000\u0188\u0186\u0001\u0000\u0000\u0000"+
+		"\u0188\u0189\u0001\u0000\u0000\u0000\u0189K\u0001\u0000\u0000\u0000\u018a"+
+		"\u0188\u0001\u0000\u0000\u0000\u018b\u018c\u0005!\u0000\u0000\u018c\u018d"+
+		"\u0003>\u001f\u0000\u018d\u018e\u0005a\u0000\u0000\u018e\u018f\u0005@"+
+		"\u0000\u0000\u018f\u0190\u00038\u001c\u0000\u0190M\u0001\u0000\u0000\u0000"+
+		"\u0191\u0192\u0005\"\u0000\u0000\u0192\u0193\u00038\u001c\u0000\u0193"+
+		"\u0194\u0005\u0005\u0000\u0000\u0194\u0195\u0003\n\u0005\u0000\u0195\u0196"+
+		"\u0005\u0004\u0000\u0000\u0196O\u0001\u0000\u0000\u0000\u0197\u0198\u0005"+
+		"#\u0000\u0000\u0198\u0199\u00038\u001c\u0000\u0199\u019a\u0005\u0005\u0000"+
+		"\u0000\u019a\u01a3\u0003\n\u0005\u0000\u019b\u019c\u0005$\u0000\u0000"+
+		"\u019c\u019d\u0005#\u0000\u0000\u019d\u019e\u00038\u001c\u0000\u019e\u019f"+
+		"\u0005\u0005\u0000\u0000\u019f\u01a0\u0003\n\u0005\u0000\u01a0\u01a2\u0001"+
+		"\u0000\u0000\u0000\u01a1\u019b\u0001\u0000\u0000\u0000\u01a2\u01a5\u0001"+
+		"\u0000\u0000\u0000\u01a3\u01a1\u0001\u0000\u0000\u0000\u01a3\u01a4\u0001"+
+		"\u0000\u0000\u0000\u01a4\u01a8\u0001\u0000\u0000\u0000\u01a5\u01a3\u0001"+
+		"\u0000\u0000\u0000\u01a6\u01a7\u0005$\u0000\u0000\u01a7\u01a9\u0003\n"+
+		"\u0005\u0000\u01a8\u01a6\u0001\u0000\u0000\u0000\u01a8\u01a9\u0001\u0000"+
+		"\u0000\u0000\u01a9\u01aa\u0001\u0000\u0000\u0000\u01aa\u01ab\u0005\u0004"+
+		"\u0000\u0000\u01abQ\u0001\u0000\u0000\u0000\u01ac\u01ad\u0005%\u0000\u0000"+
+		"\u01ad\u01ae\u0005a\u0000\u0000\u01ae\u01af\u0005&\u0000\u0000\u01af\u01b0"+
+		"\u00038\u001c\u0000\u01b0\u01b1\u0005\u0005\u0000\u0000\u01b1\u01b2\u0003"+
+		"\n\u0005\u0000\u01b2\u01b3\u0005\u0004\u0000\u0000\u01b3S\u0001\u0000"+
+		"\u0000\u0000\u01b4\u01b5\u0005\'\u0000\u0000\u01b5\u01b6\u0005^\u0000"+
+		"\u0000\u01b6\u01ba\u0005\u001d\u0000\u0000\u01b7\u01b8\u0005\'\u0000\u0000"+
+		"\u01b8\u01ba\u0005\u001f\u0000\u0000\u01b9\u01b4\u0001\u0000\u0000\u0000"+
+		"\u01b9\u01b7\u0001\u0000\u0000\u0000\u01baU\u0001\u0000\u0000\u0000\u01bb"+
+		"\u01bc\u0005(\u0000\u0000\u01bc\u01bd\u0005\u001d\u0000\u0000\u01bdW\u0001"+
+		"\u0000\u0000\u0000\u01be\u01bf\u0005)\u0000\u0000\u01bf\u01c0\u0005\u001d"+
+		"\u0000\u0000\u01c0Y\u0001\u0000\u0000\u0000\u01c1\u01c2\u0005*\u0000\u0000"+
+		"\u01c2\u01c3\u00038\u001c\u0000\u01c3\u01c4\u0005\u001d\u0000\u0000\u01c4"+
+		"[\u0001\u0000\u0000\u0000\u01c5\u01c6\u0005+\u0000\u0000\u01c6\u01c7\u0005"+
+		"\u001d\u0000\u0000\u01c7]\u0001\u0000\u0000\u0000\u001cajy\u0082\u008b"+
+		"\u0097\u009e\u00a4\u00b4\u00c5\u00cd\u00d4\u00ec\u00f5\u0101\u012d\u0133"+
+		"\u0153\u0157\u0159\u0160\u016d\u0171\u017c\u0188\u01a3\u01a8\u01b9";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {
