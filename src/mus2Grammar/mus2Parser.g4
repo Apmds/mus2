@@ -91,6 +91,10 @@ ledCall:
     | TURN led=(VISITING|RETURNING) LED OFF  #TurnLedOff
     ;
 
+ledStateCall:
+      led=(FINISH|VISITING|RETURNING) LED SENSE     #LedSense
+    ;
+
 withCall:
 	WITH (argument COMMA)* argument // CHANGE :
 	;
@@ -113,7 +117,7 @@ stopCall:
     ;
 
 inputDef:
-    INPUT dataType NAME
+    INPUT dataType NAME (EQUALS expr)?
     ;
 
 beaconCall:
@@ -129,14 +133,22 @@ musValue:
     |   gpsCall
     |   infraredCall
     |   bumperCall
+    |   ledStateCall
     ;
 
 point:
         NAME                            #PointVar
     |   memberAccess                    #PointFromMemberAccess
-    |   LP expr COMMA expr RP     #PointFromExpr
+    |   LP expr COMMA expr RP           #PointFromExpr
     |   POINTV                          #PointDirect
     |   gpsCall                         #PointGps
+    ;
+
+pose:
+        NAME                            #PoseVar
+    |   memberAccess                    #PoseFromMemberAccess
+    |   LP expr COMMA expr COMMA expr RP #PoseFromExpr
+    |   POSEV                           #PoseDirect
     ;
 
 pointOperation:
@@ -163,6 +175,7 @@ expr
     | INTEGERV                                              #NumExprInt
     | op1=expr op=('/'|'*'|'%') op2=expr                    #MultDivMod
     | op1=expr op=('+'|'-') op2=expr                        #AddSub
+    | textExpr op='+' textExpr                              #StringConcat
     | op1=expr op=('<<'|'>>') op2=expr                      #BitShift
     | op1=expr op='&' op2=expr                              #BitAnd
     | op1=expr op='^' op2=expr                              #BitXor
@@ -171,16 +184,18 @@ expr
     | op1=expr op='and' op2=expr                            #LogicalAnd
     | op1=expr op='or' op2=expr                             #LogicalOr
     | point                                                 #ExprPoint
+    | pose                                                  #ExprPose
     | memberAccess                                          #ExprMember
     | NAME (LPR expr RPR)                                   #ExprListElement
     | textExpr                                              #ExprText
     | loadCall                                              #ExprLoadScene
     | LPR  expr (COMMA expr)* RPR                           #ExprList
     | cast                                                  #ExprCast
+    | sceneElement                                          #ExprSceneElement
     ;
 
 memberAccess:
-    | NAME '.' member
+    NAME DOT member
 ;
 
 member:
@@ -196,6 +211,10 @@ member:
   | SPOTS
   ;
 
+sceneElement:
+    NAME DOT member LPR expr RPR
+  ;
+
 dataType:
       ANGLE             #AngleType
     | REAL              #RealType
@@ -204,6 +223,7 @@ dataType:
     | SCENE             #SceneType
     | BOOLEAN           #BooleanType
     | POINT             #PointType
+    | POSE              #PoseType
     | LISTOF dataType   #ListType
     ;
 
@@ -266,6 +286,11 @@ infraredCall:
     
 bumperCall: 
     BUMPER SENSE;
+
+// Scene iteration support
+sceneIteration:
+    NAME DOT (WALLS | CORNERS | BEACONS | TARGETS | SPOTS)
+    ;
 
 
 
