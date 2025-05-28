@@ -10,6 +10,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    private Type integerType = new IntegerType();
    private Type realType = new RealType();
    private Type angleType = new AngleType();
+   private Type booleanType = new BooleanType();
 
    private SymbolTable symbolTable = new SymbolTable();
    private ParseTreeProperty<Type> type = new ParseTreeProperty<>();
@@ -17,6 +18,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    private ParseTreeProperty<InputSymbol<?>> inputSymbol = new ParseTreeProperty<>();  // Usado para obter os inputs de um behavior
    private BehaviorSymbol currentCalledBehavior;   // Comportamento que está a ser chamado atualmente (usado em connectCall e runCall)
    private BehaviorSymbol currentCreatedBehavior;   // Comportamento que está a ser definido atualmente (usado em behaviorBlock e inputDef)
+   private Symbol<?> currentCreatedIdentifier;   // Identificador que está a ser definido atualmente
 
    @Override public Boolean visitMain(mus2Parser.MainContext ctx) {
       // Criar comportamento "connect" predefinido
@@ -49,7 +51,14 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       BehaviorSymbol behaviorSymbol = new BehaviorSymbol("agent");
       symbolTable.put("agent", behaviorSymbol);
       currentCreatedBehavior = behaviorSymbol;  // Definir comportamento em criação
-      return visit(ctx.agentBody());
+      
+      // Usar um novo contexto no corpo do comportamento
+      symbolTableDown();
+      boolean res = visit(ctx.body());
+      // Sair do contexto do comportamento
+      symbolTableUp();
+      
+      return res;
    }
 
    @Override public Boolean visitBehaviorBlock(mus2Parser.BehaviorBlockContext ctx) {
@@ -62,78 +71,54 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       BehaviorSymbol behaviorSymbol = new BehaviorSymbol(id);
       symbolTable.put(id, behaviorSymbol);
       currentCreatedBehavior = behaviorSymbol;  // Definir comportamento em criação
-      return visit(ctx.behaviorBody());
-   }
-///////////////////////////////////////////////////////////////////////////////////////////////////////////
-   @Override public Boolean visitAgentBody(mus2Parser.AgentBodyContext ctx) {
+      
       // Usar um novo contexto no corpo do comportamento
       symbolTableDown();
-      
       boolean res = true;
-      for (mus2Parser.BodyLineContext bodyLine : ctx.bodyLine()) {   // Visitar todas as linhas
-         boolean result = visit(bodyLine);
-
-         res = res && result;
+      for (mus2Parser.InputDefContext inputDef : ctx.inputDef()) {
+         res = res && visit(inputDef);
       }
-
+      
+      res = res && visit(ctx.body());
       // Sair do contexto do comportamento
       symbolTableUp();
+
       return res;
    }
-   
-   
-   @Override public Boolean visitBehaviorBody(mus2Parser.BehaviorBodyContext ctx) {
-      // Usar um novo contexto no corpo do comportamento
-      symbolTableDown();      
+
+	@Override public Boolean visitBody(mus2Parser.BodyContext ctx) {
       
       boolean res = true;
-      
-      for (mus2Parser.BodyLineContext bodyLine : ctx.bodyLine()) {   // Visitar todas as linhas
-         Boolean result = visit(bodyLine);
-         
+      for (mus2Parser.BodyContentContext bodyContent : ctx.bodyContent()) {   // Visitar todos os conteúdos
+         boolean result = visit(bodyContent);
+
          res = res && result;
       }
-      
-      symbolTableUp();
+
       return res;
    }
 
-   /**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation returns the result of calling
-	 * {@link #visitChildren} on {@code ctx}.</p>
-	 */
-	@Override public T visitBody(mus2Parser.BodyContext ctx) { return visitChildren(ctx); }
-
-   /**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation returns the result of calling
-	 * {@link #visitChildren} on {@code ctx}.</p>
-	 */
-	@Override public T visitBodyContent(mus2Parser.BodyContentContext ctx) { return visitChildren(ctx); }
-
-   ///////////////////////////////////////////////////////////////////////////////////////////////////////////
+	@Override public Boolean visitBodyContent(mus2Parser.BodyContentContext ctx) {
+      return visit(ctx.getChild(0));   // Apenas visitar o conteúdo em si
+   }
 
    @Override public Boolean visitBodyLine(mus2Parser.BodyLineContext ctx) {
       return visit(ctx.getChild(0));      // Visitar a linha
    }
 
-   /**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation returns the result of calling
-	 * {@link #visitChildren} on {@code ctx}.</p>
-	 */
-	@Override public T visitMoveCall(mus2Parser.MoveCallContext ctx) { return visitChildren(ctx); }
-	/**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation returns the result of calling
-	 * {@link #visitChildren} on {@code ctx}.</p>
-	 */
-	@Override public T visitMoveContent(mus2Parser.MoveContentContext ctx) { return visitChildren(ctx); }
+	@Override public Boolean visitMoveCall(mus2Parser.MoveCallContext ctx) {
+      // Visitar todos os moveContent
+      boolean res = true;
+      for (mus2Parser.MoveContentContext moveContent : ctx.moveContent()) {
+         res = res && visit(moveContent);
+      }
+
+      return res;   
+   }
+
+	@Override public Boolean visitMoveContent(mus2Parser.MoveContentContext ctx) {
+      return visit(ctx.getChild(0));   // Visitar o content em si
+   }
 
    @Override public Boolean visitConnectCall(mus2Parser.ConnectCallContext ctx) {
       // Comportamento atual hardcoded
@@ -141,19 +126,13 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return visit(ctx.withCall());
    }
 
-   /**
-	 * {@inheritDoc}
-	 *
-	 * <p>The default implementation returns the result of calling
-	 * {@link #visitChildren} on {@code ctx}.</p>
-	 */
-	@Override public T visitDec(mus2Parser.DecContext ctx) { return visitChildren(ctx); } //TODO
+	@Override public Boolean visitDec(mus2Parser.DecContext ctx) {
+      boolean isConst = ctx.CONST() != null;
 
-   @Override public Boolean visitVarDec(mus2Parser.VarDecContext ctx) {
       // Verificar se já foi declarado nexte contexto
       String id = ctx.NAME().getText();
       if (symbolTable.containsIdHere(id)) {
-         ErrorHandling.printError(ctx, "variable " + id + " was already defined!");
+         ErrorHandling.printError(ctx, String.format("identifier %s was already defined as a %s!", id, isConst ? "constant" : "variable"));
          return false;
       }
 
@@ -162,7 +141,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       Type dataType = type.get(ctx.dataType());
 
       // Adicionar simbolo à tabela
-      boolean isConst = ctx.CONST() != null;
       Symbol<?> symbol;
       if (isConst) {
          symbol = new ConstantSymbol<>(id, dataType);
@@ -170,37 +148,37 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          symbol = new VariableSymbol<>(id, dataType);
       }
       symbolTable.put(id, symbol);
+      currentCreatedIdentifier = symbol;
+
+      return true;
+   }
+
+   @Override public Boolean visitVarDec(mus2Parser.VarDecContext ctx) {
+      boolean res = visit(ctx.dec());
 
       // Se for só declaração, não fazer mais nada
       if (ctx.EQUALS() == null) {
-         return true;
+         return res;
       }
       
-      symbol.setValueDefined(true);
+      currentCreatedIdentifier.setValueDefined(true);
 
       // Obter tipo do valor
       Type valType;
-      if (ctx.valGet() != null) {
-         if (!visit(ctx.valGet())) {
+      if (!visit(ctx.expr())) {
             return false;
-         }
-         valType = type.get(ctx.valGet());
-      } else {
-         if (!visit(ctx.cast())) {
-            return false;
-         }
-         valType = type.get(ctx.cast());
       }
+      valType = type.get(ctx.expr());
 
       // Verificar se tipos são compatíveis
-      Type varType = symbolTable.getSymbol(id).type(); // Tipo da variável
+      Type varType = currentCreatedIdentifier.type(); // Tipo da variável
 
       if (!valType.subtype(varType)) {
          ErrorHandling.printError(ctx, String.format("Cannot assign value of type \"%s\" to variable with type \"%s\"!", valType.name(), varType.name()));
          return false;
       }
 
-      return true;
+      return res;
    }
 
    @Override public Boolean visitVarAgn(mus2Parser.VarAgnContext ctx) {
@@ -213,27 +191,18 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
       Symbol<?> symbol = symbolTable.getSymbol(id);
       // Se é uma constante, verificar que não está a ser definida duas vezes
-      if (symbol instanceof ConstantSymbol) {
-         if (symbol.valueDefined()) {
-            ErrorHandling.printError(ctx, "Can't change value of constant (" + id + ")!");
-            return false;
-         }
+      if (symbol instanceof ConstantSymbol && symbol.valueDefined()) {
+         ErrorHandling.printError(ctx, "Can't change value of constant (" + id + ")!");
+         return false;
       }
       symbol.setValueDefined(true);
 
       // Obter tipo do valor
       Type valType;
-      if (ctx.valGet() != null) {
-         if (!visit(ctx.valGet())) {
+      if (!visit(ctx.expr())) {
             return false;
-         }
-         valType = type.get(ctx.valGet());
-      } else {
-         if (!visit(ctx.cast())) {
-            return false;
-         }
-         valType = type.get(ctx.cast());
       }
+      valType = type.get(ctx.expr());
 
       // Verificar se tipos são compatíveis
       Type varType = symbolTable.getSymbol(id).type(); // Tipo da variável
@@ -267,10 +236,20 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
-   @Override public Boolean visitTurnFinishLedOn(mus2Parser.TurnFinishLedOnContext ctx) {
+   // Verificar se led já estava ligado?
+	@Override public Boolean visitTurnLedOn(mus2Parser.TurnLedOnContext ctx) {
+      return true;
+   }
+	
+   // Verificar se led já estava desligado?
+	@Override public Boolean visitTurnLedOff(mus2Parser.TurnLedOffContext ctx) {
       return true;
    }
 
+	@Override public Boolean visitLedSense(mus2Parser.LedSenseContext ctx) {
+      type.put(ctx, booleanType); // Expressão booleana
+      return true;
+   }
 
    @Override public Boolean visitWithCall(mus2Parser.WithCallContext ctx) {
       boolean res = true;
