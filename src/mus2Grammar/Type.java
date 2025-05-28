@@ -13,4 +13,9 @@ public abstract class Type {
     public boolean subtype(Type other) {
         return name.equals(other.name());
     }
+
+    @Override
+    public String toString() {
+        return name;
+    }
 }

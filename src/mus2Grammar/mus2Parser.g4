@@ -140,7 +140,6 @@ point:
         NAME                            #PointVar
     |   memberAccess                    #PointFromMemberAccess
     |   LP expr COMMA expr RP           #PointFromExpr
-    |   POINTV                          #PointDirect
     |   gpsCall                         #PointGps
     ;
 
@@ -148,7 +147,6 @@ pose:
         NAME                            #PoseVar
     |   memberAccess                    #PoseFromMemberAccess
     |   LP expr COMMA expr COMMA expr RP #PoseFromExpr
-    |   POSEV                           #PoseDirect
     ;
 
 pointOperation:

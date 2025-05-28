@@ -33,4 +33,9 @@ public abstract class Symbol<T> {
     public boolean valueDefined() {
         return this.valueDefined;
     }
+
+    @Override
+    public String toString() {
+        return name;
+    }
 }

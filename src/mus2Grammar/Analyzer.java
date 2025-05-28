@@ -5,12 +5,15 @@ import error.ErrorHandling;
 @SuppressWarnings("CheckReturnValue")
 public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
+   // Types
    private Type stringType = new StringType();
    private Type sceneType = new SceneType();
    private Type integerType = new IntegerType();
    private Type realType = new RealType();
    private Type angleType = new AngleType();
    private Type booleanType = new BooleanType();
+   private Type pointType = new PointType();
+   private Type poseType = new PoseType();
 
    private SymbolTable symbolTable = new SymbolTable();
    private ParseTreeProperty<Type> type = new ParseTreeProperty<>();
@@ -18,7 +21,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    private ParseTreeProperty<InputSymbol<?>> inputSymbol = new ParseTreeProperty<>();  // Usado para obter os inputs de um behavior
    private BehaviorSymbol currentCalledBehavior;   // Comportamento que está a ser chamado atualmente (usado em connectCall e runCall)
    private BehaviorSymbol currentCreatedBehavior;   // Comportamento que está a ser definido atualmente (usado em behaviorBlock e inputDef)
-   private Symbol<?> currentCreatedIdentifier;   // Identificador que está a ser definido atualmente
+   private Symbol<?> currentCreatedIdentifier;   // Identificador que está a ser definido atualmente (usado em dec e varDec)
 
    @Override public Boolean visitMain(mus2Parser.MainContext ctx) {
       // Criar comportamento "connect" predefinido
@@ -300,10 +303,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return res;
    }
 
-   @Override public Boolean visitTwistCall(mus2Parser.TwistCallContext ctx) {
-      return true; // TODO
-   }
-
    @Override public Boolean visitRotateCall(mus2Parser.RotateCallContext ctx) {
       // Visitar a expressão que vem após o AT
       if (!visit(ctx.expr())) {
@@ -380,8 +379,23 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
-   @Override public Boolean visitBeaconCall(mus2Parser.BeaconCallContext ctx) {
+	@Override public Boolean visitBeaconSense(mus2Parser.BeaconSenseContext ctx) {
+      if (!visit(ctx.expr())) {
+         return false;
+      }
+      
+      // expr tem que ser inteira
+      if (type.get(ctx) != integerType) {
+         ErrorHandling.printError(ctx, String.format("beacon <number> sense expects a value of %s type, instead got %s", integerType, type.get(ctx)));
+         return false;
+      }
+
       type.put(ctx, angleType); // Devolver ângulo (min 6.1)
+      return true;
+   }
+	
+	@Override public Boolean visitBeaconCount(mus2Parser.BeaconCountContext ctx) {
+      type.put(ctx, integerType);
       return true;
    }
 
@@ -395,9 +409,103 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
-   @Override public Boolean visitMusVarSense(mus2Parser.MusVarSenseContext ctx) {
+   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	@Override public Boolean visitPointVar(mus2Parser.PointVarContext ctx) {
+      // Verificar se foi definido
+      String id = ctx.NAME().getText();
+      if (!symbolTable.containsIdFull(id)) {
+         ErrorHandling.printInfo(ctx, String.format("Identifier \"%s\" was not defined!", id));
+         return false;
+      }
+
+      // Verificar se tem tipo esperado
+      Symbol<?> symbol = symbolTable.getSymbol(id);
+      if (symbolTable.getSymbol(id).type() != pointType) {
+         ErrorHandling.printError(ctx, String.format("Identifier \"%s\" should have \"point\" type here, got %s", id, symbol.type()));
+         return false;
+      }
+      
+      // Verificar se tem valor definido
+      if (!symbol.valueDefined()) {
+         ErrorHandling.printError(ctx, String.format("Identifier \"%s\" has no value defined!", id));
+         return false;
+      }
+      
+      type.put(ctx, pointType);
       return true;
    }
+	
+	@Override public Boolean visitPointFromMemberAccess(mus2Parser.PointFromMemberAccessContext ctx) {
+      if (!visit(ctx.memberAccess())) {
+         return false;
+      }
+      
+      type.put(ctx, pointType);
+      return true;
+   }
+	
+	@Override public Boolean visitPointFromExpr(mus2Parser.PointFromExprContext ctx) {
+      return visitChildren(ctx);
+   }
+	
+	@Override public Boolean visitPointGps(mus2Parser.PointGpsContext ctx) {
+      if (!visit(ctx.gpsCall())) { // Nunca acontece
+         return false;
+      }
+      
+      type.put(ctx, pointType);
+      return true;
+   }
+	
+	@Override public Boolean visitPoseVar(mus2Parser.PoseVarContext ctx) {
+      // Verificar se foi definido
+      String id = ctx.NAME().getText();
+      if (!symbolTable.containsIdFull(id)) {
+         ErrorHandling.printInfo(ctx, String.format("Identifier \"%s\" was not defined!", id));
+         return false;
+      }
+
+      // Verificar se tem tipo esperado
+      Symbol<?> symbol = symbolTable.getSymbol(id);
+      if (symbolTable.getSymbol(id).type() != poseType) {
+         ErrorHandling.printError(ctx, String.format("Identifier \"%s\" should have \"pose\" type here, got %s", id, symbol.type()));
+         return false;
+      }
+      
+      // Verificar se tem valor definido
+      if (!symbol.valueDefined()) {
+         ErrorHandling.printError(ctx, String.format("Identifier \"%s\" has no value defined!", id));
+         return false;
+      }
+      
+
+      return true;
+   }
+	
+	@Override public Boolean visitPoseFromMemberAccess(mus2Parser.PoseFromMemberAccessContext ctx) {
+      if (!visit(ctx.memberAccess())) {
+         return false;
+      }
+      
+      type.put(ctx, poseType);
+      return true;
+   }
+
+	@Override public Boolean visitPoseFromExpr(mus2Parser.PoseFromExprContext ctx) {
+      return visitChildren(ctx);
+   }
+
+	@Override public Boolean visitPointDistance(mus2Parser.PointDistanceContext ctx) {
+      boolean res = true;
+      // Visitar ambos os points
+      for (mus2Parser.PointContext point : ctx.point()) {
+         res = res && visit(point);
+      }
+      type.put(ctx, pointType);
+
+      return res;
+   }
+   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
    @Override public Boolean visitExprAddSub(mus2Parser.ExprAddSubContext ctx) {
 
