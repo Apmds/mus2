@@ -775,6 +775,63 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       type.put(ctx, type.get(ctx.memberAccess()));
       return true;
    }
+
+   @Override public Boolean visitAtan(mus2Parser.AtanContext ctx) {
+      if (!visit(ctx.expr())) { return false; }
+
+      if (type.get(ctx.expr()) != pointType) {
+         ErrorHandling.printError(ctx, String.format("\"%s\" type invalid for 'atan' operation.", type.get(ctx.expr())));
+      }
+
+      type.put(ctx, angleType);
+      return true;
+   }
+
+   @Override public Boolean visitStringConcat(mus2Parser.StringConcatContext ctx) {
+      if (!visit(ctx.textExpr(0))) { return false; }
+      if (!visit(ctx.textExpr(1))) { return false; }
+
+      type.put(ctx, stringType);
+      return true;
+   }
+
+   @Override public Boolean visitUnarySign(mus2Parser.UnarySignContext ctx) {
+      if (!visit(ctx.expr())) { return false; }
+      
+      String operation = ctx.op.getText();
+      Type exprType = type.get(ctx.expr());
+
+      if (!exprType.subtype(realType)) {
+         ErrorHandling.printError(ctx, String.format("\"%s\" type invalid for unary \"%s\" operation.", exprType, operation));
+         return false;
+      }
+
+      type.put(ctx, exprType);
+      return true;
+   }
+
+   @Override public Boolean visitBitOr(mus2Parser.BitOrContext ctx) {
+      if (!visit(ctx.op1)) { return false; }
+      if (!visit(ctx.op2)) { return false; }
+
+      String operation = ctx.op.getText();
+      Type op1Type = type.get(ctx.op1);
+      Type op2Type = type.get(ctx.op2);
+
+      // Ambos têm que ser inteiros
+      if (op1Type != integerType || op2Type != integerType) {
+         ErrorHandling.printError(ctx, String.format("\"%s\" and \"%s\" types invalid for \"%s\" operation.", op1Type, op2Type, operation));
+         return false;
+      }
+
+      type.put(ctx, integerType);
+      return true;
+   }
+
+
+
+
+
    
    @Override public Boolean visitExprAddSub(mus2Parser.ExprAddSubContext ctx) {
 
@@ -1255,21 +1312,10 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
 
-   @Override public Boolean visitAtan(mus2Parser.AtanContext ctx) {
-      return visitChildren(ctx);
-   }
 
-   @Override public Boolean visitStringConcat(mus2Parser.StringConcatContext ctx) {
-      return visitChildren(ctx);
-   }
 
-   @Override public Boolean visitUnarySign(mus2Parser.UnarySignContext ctx) {
-      return visitChildren(ctx);
-   }
 
-   @Override public Boolean visitBitOr(mus2Parser.BitOrContext ctx) {
-      return visitChildren(ctx);
-   }
+
 
    @Override public Boolean visitAddSub(mus2Parser.AddSubContext ctx) {
       return visitChildren(ctx);
