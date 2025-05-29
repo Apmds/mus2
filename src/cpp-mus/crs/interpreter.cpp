@@ -222,7 +222,7 @@ any interpreter::visitInstanceSpot(crsParser::InstanceSpotContext *ctx) {
     auto [fst, snd] = any_cast<pair<angle,point>>(argsAny);
 
     // create and add spot
-    spot b(snd,fst);
+    pose b(snd,fst);
     this->sb.addSpot(b);
 
     return any(true); //no need to return nothing concrete

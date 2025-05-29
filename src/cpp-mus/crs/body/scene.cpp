@@ -10,7 +10,7 @@
 /*
  * add spot
  */
-void scene::builder::addSpot(spot &s) {
+void scene::builder::addSpot(pose &s) {
     spots_.push_back(s);
 }
 
@@ -66,11 +66,11 @@ target scene::getTarget(const int i) const {
     return ts[i];
 }
 
-std::vector<spot> scene::getSpots() const {
+std::vector<pose> scene::getSpots() const {
     return ss;
 }
 
-spot scene::getSpot(const int i) const {
+pose scene::getSpot(const int i) const {
     if (i < 0 || i >= ss.size()) {
         throw std::out_of_range("Index out of range");
     }

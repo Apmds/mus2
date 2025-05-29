@@ -8,7 +8,7 @@
 #include "beacon.h"
 #include "point.h"
 #include "scene.h"
-#include "spot.h"
+#include "pose.h"
 #include "target.h"
 #include "wall.h"
 #include "types.h"

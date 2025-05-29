@@ -4,10 +4,10 @@
 #include <stdexcept>
 #include <string>
 
-#include "../crs/head/scene.h"
-#include "../crs/interpreter.h"
-#include "../crs/crsLexer.h"
-#include "../crs/crsParser.h"
+#include "crs/head/scene.h"
+#include "crs/interpreter.h"
+#include "crs/crsLexer.h"
+#include "crs/crsParser.h"
 
 using namespace antlr4;
 using namespace antlr4::tree;

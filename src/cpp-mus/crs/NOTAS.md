@@ -1,11 +1,5 @@
 # Instalação e Uso do Runtime ANTLR4 para C++ no Arch Linux
 
-## Compilar e rodar
-```bash
-make body
-make all
-./crsMain <nomeDoFicheiro>
-```
 
 ## Instalação do Runtime ANTLR4 para C++
 

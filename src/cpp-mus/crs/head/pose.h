@@ -2,19 +2,19 @@
 // Created by vcnt on 4/24/25.
 //
 
-#ifndef CRS_SPOT_H
-#define CRS_SPOT_H
+#ifndef CRS_POSE_H
+#define CRS_POSE_H
 
 #include "point.h"
 #include "angle.h"
 
-class spot {
+class pose {
 private:
     angle facing;
     point p;
 public:
     //constructor
-    spot(point& p_, angle f_)
+    pose(point& p_, angle f_)
     : p(p_), facing(f_){}
 
     // getters
@@ -24,10 +24,10 @@ public:
     [[nodiscard]] std::string toString() const;
 
     // destructor
-    virtual ~spot() = default;
+    virtual ~pose() = default;
 };
-inline std::ostream& operator<<(std::ostream& os, const spot& b) {
+inline std::ostream& operator<<(std::ostream& os, const pose& b) {
     return os << b.toString();
 }
 
-#endif //CRS_SPOT_H
+#endif //CRS_pose_H

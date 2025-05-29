@@ -6,7 +6,7 @@
 
 std::string MusUtils::read(const std::string& prompt) {
     std::string input;
-    std::cout << prompt;
+    std::cout << prompt << std::endl;
     std::cin >> input;
     return input;
 }
@@ -23,4 +23,3 @@ void MusUtils::wait(unsigned int n) {
         n--;
     }
 }
-

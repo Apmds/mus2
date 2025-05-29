@@ -5,7 +5,7 @@
 #ifndef CRS_SCENE_H
 #define CRS_SCENE_H
 
-#include "spot.h"
+#include "pose.h"
 #include "target.h"
 #include "beacon.h"
 #include "wall.h"
@@ -13,11 +13,11 @@
 
 class scene final {
 private:
-    std::vector<spot>& ss;
+    std::vector<pose>& ss;
     std::vector<target>& ts;
     std::vector<beacon>& bs;
     std::vector<wall>& ws;
-    scene(std::vector<spot>& s, std::vector<target>& t, std::vector<beacon>& b, std::vector<wall>& w)
+    scene(std::vector<pose>& s, std::vector<target>& t, std::vector<beacon>& b, std::vector<wall>& w)
         : ss(s), ts(t), bs(b), ws(w){}
 
 public:
@@ -26,14 +26,14 @@ public:
          * inner builder for scene
          */
         private:
-            std::vector<spot> spots_;
+            std::vector<pose> spots_;
             std::vector<target> targets_;
             std::vector<beacon> beacons_;
             std::vector<wall> walls_;
         public:
             builder()= default;
 
-            void addSpot(spot& s);
+            void addSpot(pose& s);
             void addTarget(target& t);
             void addBeacon(beacon& t);
             void addWall(wall w);
@@ -49,8 +49,8 @@ public:
     [[nodiscard]] std::vector<beacon> getBeacons() const;
     [[nodiscard]] std::vector<target> getTargets() const;
     [[nodiscard]] target getTarget(int i) const;
-    [[nodiscard]] std::vector<spot> getSpots() const;
-    [[nodiscard]] spot getSpot(int i) const;
+    [[nodiscard]] std::vector<pose> getSpots() const;
+    [[nodiscard]] pose getSpot(int i) const;
 
     [[nodiscard]] std::string toString() const;
 
