@@ -19,3 +19,8 @@ __pycache__
 *compile_commands.json
 
 
+examples/min-var-02.mus
+mus2.md
+examples/min-expr-01.mus
+examples/min-expr-02.mus
+examples/min-var-01.mus
