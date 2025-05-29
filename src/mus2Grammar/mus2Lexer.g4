@@ -40,6 +40,7 @@ ELSE: 'else';
 FOREACH: 'for each';
 IN: 'in';
 TARGET: 'target';
+WALL: 'wall';
 FLOOR: 'floor';
 GPS: 'GPS';
 INFRARED: 'infrared';

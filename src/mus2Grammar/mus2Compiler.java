@@ -350,6 +350,14 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       return visitChildren(ctx);
    }
 
+   @Override public ST visitPointVar(mus2Parser.PointVarContext ctx) {
+        return new ST(ctx.NAME().getText());
+    }
+
+    @Override public ST visitPointFromMemberAccess(mus2Parser.PointFromMemberAccessContext ctx) {
+    return visit(ctx.memberAccess());
+    }
+
    @Override public ST visitPointDistance(mus2Parser.PointDistanceContext ctx) {
 
       // process values
@@ -565,6 +573,18 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       return new ST(ctx.getText());
    }
 
+   @Override public ST visitWallType(mus2Parser.WallTypeContext ctx) {
+      return new ST(ctx.getText());
+   }
+
+   @Override public ST visitTargetType(mus2Parser.TargetTypeContext ctx) {
+      return new ST(ctx.getText());
+   }
+
+   @Override public ST visitBeaconType(mus2Parser.BeaconTypeContext ctx) {
+      return new ST(ctx.getText());
+   }
+
    @Override public ST visitRealType(mus2Parser.RealTypeContext ctx) {
       return new ST(ctx.getText());
    }
@@ -766,7 +786,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitBumperCall(mus2Parser.BumperCallContext ctx) {
       return stg.getInstanceOf("bumper");
    }
-   
+
    @Override public ST visitLedSense(mus2Parser.LedSenseContext ctx) {
         ST module = stg.getInstanceOf("ledSense");
         String led = ctx.led.getText();
@@ -775,29 +795,29 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitStringConcat(mus2Parser.StringConcatContext ctx) {
-        ST s1 = visit(ctx.expr(0));
-        ST s2 = visit(ctx.expr(1));
-        
+        ST s1 = visit(ctx.textExpr(0));
+        ST s2 = visit(ctx.textExpr(1));
+
         ST module = stg.getInstanceOf("expression");
         module.add("op1", s1);
         module.add("op", "+");
         module.add("op2", s2);
-        return module;     
+        return module;
    }
 
    @Override public ST visitPoseFromExpr(mus2Parser.PoseFromExprContext ctx) {
-      
+
        // find x and y
        ST x = visit(ctx.expr(0));
        ST y = visit(ctx.expr(1));
        ST h = visit(ctx.expr(2));
- 
+
        // create point
        ST module =  stg.getInstanceOf("pose");
        module.add("x",x);
        module.add("y",y);
        module.add("h",h);
- 
+
        return module;
    }
 
@@ -805,4 +825,10 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
        return new ST(ctx.getText());
    }
    
+   @Override public ST visitPoseVar(mus2Parser.PoseVarContext ctx) {
+       return new ST(ctx.NAME().getText());
+   }
+   @Override public ST visitPoseFromMemberAccess(mus2Parser.PoseFromMemberAccessContext ctx) {
+       return visit(ctx.memberAccess());
+   }
 }

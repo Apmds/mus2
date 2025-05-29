@@ -137,12 +137,16 @@ musValue:
     ;
 
 point:
-       LP expr COMMA expr RP           #PointFromExpr
+    NAME                            #PointVar
+    |   memberAccess                    #PointFromMemberAccess
+    |  LP expr COMMA expr RP           #PointFromExpr
     |   gpsCall                         #PointGps
     ;
 
 pose:
-       LP expr COMMA expr COMMA expr RP #PoseFromExpr
+        NAME                            #PoseVar
+    |   memberAccess                    #PoseFromMemberAccess
+    |   LP expr COMMA expr COMMA expr RP #PoseFromExpr
     ;
 
 pointOperation:
@@ -211,8 +215,11 @@ dataType:
     | STRING            #StringType
     | SCENE             #SceneType
     | BOOLEAN           #BooleanType
+    | TARGET           #TargetType
     | POINT             #PointType
+    | BEACON           #BeaconType
     | POSE              #PoseType
+    | WALL              #WallType
     | LISTOF dataType   #ListType
     ;
 
