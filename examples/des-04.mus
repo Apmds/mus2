@@ -13,12 +13,12 @@ agent :
     var scene theScene = load fname;
 
     /* check for starting spot, assuming there is one and only one */
-    var real start = theScene.spots;
+    var pose start = theScene.spots[0];
 
     /* the 'for each' construction allows to iterate on a list 
      * the type of iterator element (here t) is inferred from context */
     for each t in theScene.targets :
-        print "Target " + t.id + " is " + t.position <-> start + " units of length away\n";
+        print "Target " + t.id + " is " + t.position <-> start.position + " units of length away\n";
     end
 
 end
