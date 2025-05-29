@@ -902,6 +902,167 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
+   @Override public Boolean visitCast(mus2Parser.CastContext ctx) {
+      if (!visit(ctx.dataType())) {
+         return false;
+      }
+      if (!visit(ctx.valGet())) {
+         return false;
+      }
+      Type castType = type.get(ctx.dataType());
+      Type valueType = type.get(ctx.valGet());
+
+      // Scenes não podem ser convertidas em nada
+      if (castType.name().equals("scene")) {
+         ErrorHandling.printError(ctx, "scene is a isolated type, so nothing can be cast to it!");
+         return false;
+      }
+
+      // Nada pode ser convertido em scene
+      if (valueType.name().equals("scene")) {
+         ErrorHandling.printError(ctx, "scene is a isolated type, it can't be cast to anything!");
+         return false;
+      }
+      
+      // Definir tipo da expressão
+      type.put(ctx, castType);
+      return true;
+   }
+
+   @Override public Boolean visitTwistCall(mus2Parser.TwistCallContext ctx) {
+      // Visit the expression
+      if (!visit(ctx.expr())) {
+         return false;
+      }
+      // Get expression type
+      Type exprType = type.get(ctx.expr());
+      // Validate if type is compatible (expects number)
+      if (!(exprType.name().equals("integer") ||
+            exprType.name().equals("real") ||
+            exprType.name().equals("angle"))) {
+         ErrorHandling.printError(ctx, "twist expects a numeric expression (integer, real or angle), got " + exprType.name());
+         return false;
+      }
+      return true;
+   }
+
+   @Override public Boolean visitBooleanType(mus2Parser.BooleanTypeContext ctx) {
+      type.put(ctx, booleanType);
+      return true;
+   }
+
+   @Override public Boolean visitPointType(mus2Parser.PointTypeContext ctx) {
+      type.put(ctx, pointType);
+      return true;
+   }
+
+   @Override public Boolean visitPoseType(mus2Parser.PoseTypeContext ctx) {
+      type.put(ctx, poseType);
+      return true;
+   }
+
+   @Override public Boolean visitListType(mus2Parser.ListTypeContext ctx) {
+      // Visit the element type
+      if (!visit(ctx.dataType())) {
+         return false;
+      }
+      Type elementType = type.get(ctx.dataType());
+      type.put(ctx, new ListType(elementType));
+      return true;
+   }
+
+   @Override public Boolean visitTextRead(mus2Parser.TextReadContext ctx) {
+      type.put(ctx, stringType);
+      return true;
+   }
+
+   @Override public Boolean visitTextDirect(mus2Parser.TextDirectContext ctx) {
+      type.put(ctx, stringType);
+      return true;
+   }
+
+   @Override public Boolean visitWhileCall(mus2Parser.WhileCallContext ctx) {
+      // Visit the condition expression
+      if (!visit(ctx.expr())) {
+         return false;
+      }
+      Type condType = type.get(ctx.expr());
+      if (!condType.name().equals("boolean")) {
+         ErrorHandling.printError(ctx, "while condition must be a boolean expression, got " + condType.name());
+         return false;
+      }
+      // Visit the body
+      return visit(ctx.body());
+   }
+
+   @Override public Boolean visitIfCall(mus2Parser.IfCallContext ctx) {
+      // Visit the condition expression
+      if (!visit(ctx.expr())) {
+         return false;
+      }
+      Type condType = type.get(ctx.expr());
+      if (!condType.name().equals("boolean")) {
+         ErrorHandling.printError(ctx, "if condition must be a boolean expression, got " + condType.name());
+         return false;
+      }
+      // Visit the body
+      boolean res = visit(ctx.body());
+      // Visit else body if it exists
+      if (ctx.elseBody != null) {
+         res = res && visit(ctx.elseBody);
+      }
+      return res;
+   }
+
+   @Override public Boolean visitForeachCall(mus2Parser.ForeachCallContext ctx) {
+      // Visit the list expression
+      if (!visit(ctx.expr())) {
+         return false;
+      }
+      Type listType = type.get(ctx.expr());
+      if (!(listType instanceof ListType)) {
+         ErrorHandling.printError(ctx, "foreach expects a list expression, got " + listType.name());
+         return false;
+      }
+      // Visit the body
+      return visit(ctx.body());
+   }
+
+   @Override public Boolean visitTargetSense(mus2Parser.TargetSenseContext ctx) {
+      type.put(ctx, booleanType);
+      return true;
+   }
+
+   @Override public Boolean visitTargetCount(mus2Parser.TargetCountContext ctx) {
+      type.put(ctx, integerType);
+      return true;
+   }
+
+   @Override public Boolean visitFloorCall(mus2Parser.FloorCallContext ctx) {
+      type.put(ctx, integerType);
+      return true;
+   }
+
+   @Override public Boolean visitGpsCall(mus2Parser.GpsCallContext ctx) {
+      type.put(ctx, pointType);
+      return true;
+   }
+
+   @Override public Boolean visitInfraredCall(mus2Parser.InfraredCallContext ctx) {
+      type.put(ctx, integerType);
+      return true;
+   }
+
+   @Override public Boolean visitBumperCall(mus2Parser.BumperCallContext ctx) {
+      type.put(ctx, booleanType);
+      return true;
+   }
+
+   @Override public Boolean visitSceneIteration(mus2Parser.SceneIterationContext ctx) {
+      type.put(ctx, sceneType);
+      return true;
+   }
+
    // Cria uma nova tabela de símbolos que é 'filha' da atual
    private void symbolTableDown() {
       symbolTable = new SymbolTable(symbolTable);
@@ -915,5 +1076,153 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
       symbolTable = symbolTable.getAboveTable();
       return true;
+   }
+
+   @Override public Boolean visitNumExprCast(mus2Parser.NumExprCastContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitNumExprBool(mus2Parser.NumExprBoolContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitNumExprParenthesis(mus2Parser.NumExprParenthesisContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitExprListElement(mus2Parser.ExprListElementContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitNumExprToDegrees(mus2Parser.NumExprToDegreesContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitPrefix(mus2Parser.PrefixContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitExprText(mus2Parser.ExprTextContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitNumExprInt(mus2Parser.NumExprIntContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitLogicalOr(mus2Parser.LogicalOrContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitNumExprOpPoint(mus2Parser.NumExprOpPointContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitExprCast(mus2Parser.ExprCastContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitMultDivMod(mus2Parser.MultDivModContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitLogicalAnd(mus2Parser.LogicalAndContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitExprLoadScene(mus2Parser.ExprLoadSceneContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitExprMember(mus2Parser.ExprMemberContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitAtan(mus2Parser.AtanContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitStringConcat(mus2Parser.StringConcatContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitUnarySign(mus2Parser.UnarySignContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitBitOr(mus2Parser.BitOrContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitAddSub(mus2Parser.AddSubContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitBitShift(mus2Parser.BitShiftContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitExprPoint(mus2Parser.ExprPointContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitRelational(mus2Parser.RelationalContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitNumFromMus(mus2Parser.NumFromMusContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitExprSceneElement(mus2Parser.ExprSceneElementContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitNumFromMemberAccess(mus2Parser.NumFromMemberAccessContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitExprPose(mus2Parser.ExprPoseContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitNumExprName(mus2Parser.NumExprNameContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitNumExprReal(mus2Parser.NumExprRealContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitPostfix(mus2Parser.PostfixContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitBitXor(mus2Parser.BitXorContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitExprList(mus2Parser.ExprListContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitBitAnd(mus2Parser.BitAndContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitMemberAccess(mus2Parser.MemberAccessContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitMember(mus2Parser.MemberContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitSceneElement(mus2Parser.SceneElementContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   @Override public Boolean visitAliasDef(mus2Parser.AliasDefContext ctx) {
+      return visitChildren(ctx);
    }
 }
