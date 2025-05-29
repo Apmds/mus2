@@ -5,6 +5,6 @@ public class AngleType extends Type {
     
     @Override
     public boolean subtype(Type other) {
-        return super.subtype(other) || other.name().equals("real");
+        return super.subtype(other) || other.name().equals("real") || other.name().equals("integer");
     }
 }
