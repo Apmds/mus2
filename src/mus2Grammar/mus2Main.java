@@ -50,14 +50,16 @@ public class mus2Main {
          mus2Compiler compiler = new mus2Compiler();
          ST code = compiler.visit(tree);
          // write to file
-        String outputFileName = fileName + ".cpp";
-         java.io.FileWriter fileWriter = new java.io.FileWriter(outputFileName);
-         fileWriter.write(code.render());
-         fileWriter.close();
+	   //String outputFileName = fileName + ".cpp";
+         //java.io.FileWriter fileWriter = new java.io.FileWriter(outputFileName);
+         //fileWriter.write(code.render());
+         //fileWriter.close();
          
-         System.out.println("Compilation successful! Output written to " + outputFileName);
+         //System.out.println("Compilation successful! Output written to " + outputFileName);
          
-      }
+      
+		System.out.println(code.render());
+	}
       catch(IOException e) {
          e.printStackTrace();
          System.exit(1);

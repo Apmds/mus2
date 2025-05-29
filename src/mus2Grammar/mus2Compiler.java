@@ -4,14 +4,15 @@ import org.stringtemplate.v4.STGroup;
 import org.stringtemplate.v4.STGroupFile;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
+import java.util.HashSet;
 
 @SuppressWarnings("CheckReturnValue")
 public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    protected STGroup stg = null;
-   protected String withCallContext = null;
    private String lastValCall_type = "";
+
+   private HashSet<String> alias = new HashSet<>();
 
    @Override public ST visitMain(mus2Parser.MainContext ctx) {
       stg = new STGroupFile("./agent.stg");
@@ -81,6 +82,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       ArrayList<ST> lines = new ArrayList<>();
 
       for (mus2Parser.BodyContentContext child : ctx.bodyContent()){
+
          ST line = visit(child);
          lines.add(line);
       }
@@ -134,9 +136,15 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitConnectCall(mus2Parser.ConnectCallContext ctx) {
-      ST module = stg.getInstanceOf("commands");
-      withCallContext = "connect";
-      module.add("command", visit(ctx.withCall()));
+      ST module = stg.getInstanceOf("connect");
+         for (mus2Parser.ArgumentContext c : ctx.withCall().argument()) {
+            if (c.NAME().getText().equals("name")) {
+               module.add("name", visit(c.expr()));
+            }
+            if (c.NAME().getText().equals("host")) {
+               module.add("host", visit(c.expr()));
+            }
+         }
       return module;
    }
 
@@ -200,6 +208,9 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
       // name
       String name = ctx.NAME().getText();
+      if (alias.contains(name)){
+         name  = name +"()";
+      }
       module.add("name",name);
 
       //index
@@ -258,25 +269,14 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
       ST module = stg.getInstanceOf("switchLed");
       module.add("led",led);
-      module.add("val","true");
+      module.add("val","false");
 
       return module;
    }
 
    @Override public ST visitWithCall(mus2Parser.WithCallContext ctx) {
       ST module = new ST("");
-      if (withCallContext != null)
-         if (withCallContext.equals("connect")) {
-            module = stg.getInstanceOf("connect");
-            for (mus2Parser.ArgumentContext c : ctx.argument()) {
-               if (c.NAME().getText().equals("name")) {
-                  module.add("name", visit(c.expr()));
-               }
-               if (c.NAME().getText().equals("host")) {
-                  module.add("host", visit(c.expr()));
-               }
-            }
-         }
+
       return module;
    }
 
@@ -346,18 +346,6 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       return module;
    }
 
-   @Override public ST visitPointDirect(mus2Parser.PointDirectContext ctx) {
-      String all = ctx.POINTV().getText().replace("(","").replace(")","");
-      String[] parts = all.split(",");
-      String x = parts[0];
-      String y = parts[1];
-
-      ST module = stg.getInstanceOf("point");
-      module.add("x",x);
-      module.add("y",y);
-
-      return module;
-   }
 
    @Override public ST visitPointGps(mus2Parser.PointGpsContext ctx) {
       return visitChildren(ctx);
@@ -626,10 +614,11 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       return module;
    }
 
+   //TODO
    @Override public ST visitRunCall(mus2Parser.RunCallContext ctx) {
       ST module = stg.getInstanceOf("behRun");
-      module.add("behavior", ctx.NAME().getText());
 
+      module.add("behavior", ctx.NAME().getText());
       mus2Parser.WithCallContext withCtx = ctx.withCall();
       if (withCtx!=null){
          List<ST> args = new ArrayList<>();
@@ -643,7 +632,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitArgument(mus2Parser.ArgumentContext ctx) {
-      return new ST(""); // already processed
+      return new ST(visit(ctx.expr())); // already processed
    }
 
    @Override public ST visitPrintCall(mus2Parser.PrintCallContext ctx) {
@@ -654,9 +643,19 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       return module;
    }
 
-   // TODO
    @Override public ST visitAliasDef(mus2Parser.AliasDefContext ctx) {
-      return new ST("");
+      ST module = stg.getInstanceOf("alias");
+
+      // get parameters
+      String name = ctx.NAME().getText();
+      ST function = visit(ctx.expr());
+      alias.add(name);
+
+      // add to module
+      module.add("name",name);
+      module.add("function",function);
+
+      return module;
    }
 
    @Override public ST visitWhileCall(mus2Parser.WhileCallContext ctx) {
@@ -709,6 +708,9 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitForeachCall(mus2Parser.ForeachCallContext ctx) {
       String varName = ctx.NAME().getText();
+      if (alias.contains(varName)){
+         varName  = varName +"()";
+      }
       ST source = visit(ctx.expr());
       ST body = visit(ctx.body());
 
@@ -720,28 +722,34 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       return module;
    }
 
-   // TODO
    @Override public ST visitTargetSense(mus2Parser.TargetSenseContext ctx) {
-      return new ST("");
+
+      ST module = stg.getInstanceOf("targetSense");
+
+      // gte id
+      String id = ctx.INTEGERV().getText();
+      module.add("id",id);
+
+      return module;
    }
 
-   // TODO
    @Override public ST visitTargetCount(mus2Parser.TargetCountContext ctx) {
-      return new ST("");
+      return stg.getInstanceOf("targetCount");
    }
 
-   // TODO
    @Override public ST visitFloorCall(mus2Parser.FloorCallContext ctx) {
-      return new ST("");
+      return stg.getInstanceOf("groundSense");
    }
 
    @Override public ST visitGpsCall(mus2Parser.GpsCallContext ctx) {
       return stg.getInstanceOf("gps");
    }
 
-   // TODO
    @Override public ST visitInfraredCall(mus2Parser.InfraredCallContext ctx) {
-      return new ST("");
+      ST module = stg.getInstanceOf("infraredCall");
+      ST dir = visit(ctx.expr());
+      module.add("dir",dir);
+      return module;
    }
 
    @Override public ST visitBumperCall(mus2Parser.BumperCallContext ctx) {
