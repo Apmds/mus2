@@ -66,7 +66,7 @@ twistCall:
 
 // min1
 connectCall:
-	CONNECT withCall
+	CONNECT (withCall)?
 	;
 
 // declare variable
@@ -266,23 +266,19 @@ foreachCall:
     FOREACH NAME IN expr COLON body END
 ;
 
-targetCall: 
+targetCall:
     TARGET INTEGERV SENSE      #TargetSense
   | TARGET COUNT                #TargetCount
     ;
 
-floorCall: 
+floorCall:
     FLOOR SENSE;
 
-gpsCall: 
+gpsCall:
     GPS SENSE;
 
-infraredCall: 
+infraredCall:
     INFRARED expr SENSE;
-    
-bumperCall: 
+
+bumperCall:
     BUMPER SENSE;
-
-
-
-

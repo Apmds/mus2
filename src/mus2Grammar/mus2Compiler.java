@@ -2,6 +2,7 @@ import org.antlr.v4.runtime.tree.ParseTree;
 import org.stringtemplate.v4.ST;
 import org.stringtemplate.v4.STGroup;
 import org.stringtemplate.v4.STGroupFile;
+import java.time.Instant;
 
 import java.util.*;
 
@@ -62,16 +63,24 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
       // process behaviour body lines
       ArrayList<ST> vars = new ArrayList<>();
+      ArrayList<ST>vars_with_vals = new ArrayList<>();
 
       // read all inputs
       for ( mus2Parser.InputDefContext i : ctx.inputDef() ){
-         vars.add(visit(i));
+          ST res = visit(i);
+         if (res.getAttribute("content") != null){
+             vars_with_vals.add(res);
+             continue;
+         }
+          vars.add(visit(i));
+
          signature.add(i.NAME().getText());
       }
 
       // create behaviour body
       ST body = stg.getInstanceOf("behbody");
       body.add("varArg",vars);
+      body.add("varArg", vars_with_vals);
       body.add("command",visit(ctx.body()));
 
       // mix everything
@@ -143,14 +152,24 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitConnectCall(mus2Parser.ConnectCallContext ctx) {
       ST module = stg.getInstanceOf("connect");
-         for (mus2Parser.ArgumentContext c : ctx.withCall().argument()) {
+      boolean h = false;
+      boolean n = false;
+      if (ctx.withCall() != null ){
+        for (mus2Parser.ArgumentContext c : ctx.withCall().argument()) {
             if (c.NAME().getText().equals("name")) {
-               module.add("name", visit(c.expr()));
+                module.add("name", visit(c.expr()));
+                n = true;
             }
             if (c.NAME().getText().equals("host")) {
-               module.add("host", visit(c.expr()));
+                module.add("host", visit(c.expr()));
+                h = true;
             }
-         }
+        }
+      }
+
+      if ( !h ) module.add("host","127.0.0.1");
+      if ( !n ) module.add("name","little_mouse" + Instant.now());
+
       return module;
    }
 
@@ -314,6 +333,11 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       ST module = stg.getInstanceOf("varArg");
       module.add("dtype", visit(ctx.dataType()));
       module.add("name", ctx.NAME().getText());
+      if (ctx.EQUALS() != null) {
+         // if there is a default value, add it
+         ST content = visit(ctx.expr());
+         module.add("content", content);
+      }
       return module;
    }
 
@@ -649,14 +673,18 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       mus2Parser.WithCallContext withCtx = ctx.withCall();
       Map<String, ST> processedArgs = new HashMap<>();
 
-      for (mus2Parser.ArgumentContext argCtx : withCtx.argument()){
-         ST arg = visit(argCtx);
-         String argName = argCtx.NAME().getText();
-         processedArgs.put(argName,arg);
-         }
+      if (withCtx != null){
+        for (mus2Parser.ArgumentContext argCtx : withCtx.argument()){
+            ST arg = visit(argCtx);
+            String argName = argCtx.NAME().getText();
+            processedArgs.put(argName,arg);
+            }
+      }
 
       for ( String s: signature){
-         module.add("args",processedArgs.get(s));
+          if ( processedArgs.containsKey(s)){
+              module.add("args",processedArgs.get(s));
+          }
       }
 
       return module;
@@ -824,7 +852,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitPoseType(mus2Parser.PoseTypeContext ctx) {
        return new ST(ctx.getText());
    }
-   
+
    @Override public ST visitPoseVar(mus2Parser.PoseVarContext ctx) {
        return new ST(ctx.NAME().getText());
    }
