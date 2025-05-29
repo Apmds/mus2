@@ -1,4 +1,5 @@
 import org.antlr.v4.runtime.tree.ParseTreeProperty;
+import org.stringtemplate.v4.compiler.STParser.exprNoComma_return;
 
 import error.ErrorHandling;
 
@@ -507,6 +508,86 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+	@Override public Boolean visitNumExprCast(mus2Parser.NumExprCastContext ctx) {
+      if (!visit(ctx.dataType())) {
+         return false;
+      }
+      if (!visit(ctx.expr())) {
+         return false;
+      }
+      Type castType = type.get(ctx.dataType());
+      Type valueType = type.get(ctx.expr());
+   
+      // Scenes não podem ser convertidas em nada
+      if (castType.name().equals("scene")) {
+         ErrorHandling.printError(ctx, "scene is an isolated type, so nothing can be cast to it!");
+         return false;
+      }
+   
+      // Nada pode ser convertido em scene
+      if (valueType.name().equals("scene")) {
+         ErrorHandling.printError(ctx, "scene is an isolated type, it can't be cast to anything!");
+         return false;
+      }
+
+      // #####################| AQUI: Limitar conjuntos de tipos válidos para casting caso necessário |##############################
+      
+      // Definir tipo da expressão
+      type.put(ctx, castType);
+      return true;
+   }
+
+	@Override public Boolean visitNumExprBool(mus2Parser.NumExprBoolContext ctx) {
+      type.put(ctx, booleanType);
+      return true;
+   }
+	
+	@Override public Boolean visitNumExprParenthesis(mus2Parser.NumExprParenthesisContext ctx) {
+      if (!visit(ctx.expr())) {
+         return false;
+      }
+
+      type.put(ctx, type.get(ctx));
+      return true;
+   }
+
+   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+   
+	@Override public Boolean visitExprListElement(mus2Parser.ExprListElementContext ctx) {
+      return visitChildren(ctx);
+   }
+
+   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+	
+	@Override public Boolean visitNumExprToDegrees(mus2Parser.NumExprToDegreesContext ctx) {
+      if (!visit(ctx.expr())) {
+         return false;
+      }
+
+      // Se tipo não é compatível com ângulo, está mal
+      Type exprType = type.get(ctx.expr());
+      if (!exprType.subtype(angleType)) {
+         ErrorHandling.printError(ctx, String.format("Value with type \"%s\" cannot be converted to degrees!", exprType));
+         return false;
+      }
+
+      type.put(ctx, angleType);
+      return true;
+   }
+
+   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+	@Override public Boolean visitPrefix(mus2Parser.PrefixContext ctx) {
+      if (!visit(ctx.expr())) {
+         return false;
+      }
+      
+      
+      return true;
+   }
+
+   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
    @Override public Boolean visitExprAddSub(mus2Parser.ExprAddSubContext ctx) {
 
       // Visitar os operandos
@@ -818,33 +899,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
       // #####################| AQUI: Limitar tipos válidos caso necessário no Futuro |##############################
       
-      return true;
-   }
-
-   @Override public Boolean visitCast(mus2Parser.CastContext ctx) {
-      if (!visit(ctx.dataType())) {
-         return false;
-      }
-      if (!visit(ctx.valGet())) {
-         return false;
-      }
-      Type castType = type.get(ctx.dataType());
-      Type valueType = type.get(ctx.valGet());
-
-      // Scenes não podem ser convertidas em nada
-      if (castType.name().equals("scene")) {
-         ErrorHandling.printError(ctx, "scene is a isolated type, so nothing can be cast to it!");
-         return false;
-      }
-
-      // Nada pode ser convertido em scene
-      if (valueType.name().equals("scene")) {
-         ErrorHandling.printError(ctx, "scene is a isolated type, it can't be cast to anything!");
-         return false;
-      }
-      
-      // Definir tipo da expressão
-      type.put(ctx, castType);
       return true;
    }
 
