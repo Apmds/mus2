@@ -137,16 +137,12 @@ musValue:
     ;
 
 point:
-        NAME                            #PointVar
-    |   memberAccess                    #PointFromMemberAccess
-    |   LP expr COMMA expr RP           #PointFromExpr
+       LP expr COMMA expr RP           #PointFromExpr
     |   gpsCall                         #PointGps
     ;
 
 pose:
-        NAME                            #PoseVar
-    |   memberAccess                    #PoseFromMemberAccess
-    |   LP expr COMMA expr COMMA expr RP #PoseFromExpr
+       LP expr COMMA expr COMMA expr RP #PoseFromExpr
     ;
 
 pointOperation:
@@ -184,12 +180,11 @@ expr
     | point                                                 #ExprPoint
     | pose                                                  #ExprPose
     | memberAccess                                          #ExprMember
-    | NAME (LPR expr RPR)                                   #ExprListElement
+    | expr (LPR expr RPR)                                   #ExprListElement
     | textExpr                                              #ExprText
     | loadCall                                              #ExprLoadScene
     | LPR  expr (COMMA expr)* RPR                           #ExprList
     | cast                                                  #ExprCast
-    | sceneElement                                          #ExprSceneElement
     ;
 
 memberAccess:
@@ -207,10 +202,6 @@ member:
   | BEACONS
   | TARGETS
   | SPOTS
-  ;
-
-sceneElement:
-    NAME DOT member LPR expr RPR
   ;
 
 dataType:
@@ -285,10 +276,6 @@ infraredCall:
 bumperCall: 
     BUMPER SENSE;
 
-// Scene iteration support
-sceneIteration:
-    NAME DOT (WALLS | CORNERS | BEACONS | TARGETS | SPOTS)
-    ;
 
 
 

@@ -3,9 +3,7 @@ import org.stringtemplate.v4.ST;
 import org.stringtemplate.v4.STGroup;
 import org.stringtemplate.v4.STGroupFile;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.HashSet;
+import java.util.*;
 
 @SuppressWarnings("CheckReturnValue")
 public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
@@ -13,6 +11,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    private String lastValCall_type = "";
 
    private HashSet<String> alias = new HashSet<>();
+   private HashMap<String, Vector<String>> beh_signatures = new HashMap<>();
 
    @Override public ST visitMain(mus2Parser.MainContext ctx) {
       stg = new STGroupFile("./agent.stg");
@@ -58,12 +57,16 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       ST module = stg.getInstanceOf("behavior");
       module.add("name", name);
 
+      Vector<String> signature = new Vector<>();
+      beh_signatures.put(name,signature);
+
       // process behaviour body lines
       ArrayList<ST> vars = new ArrayList<>();
 
       // read all inputs
       for ( mus2Parser.InputDefContext i : ctx.inputDef() ){
          vars.add(visit(i));
+         signature.add(i.NAME().getText());
       }
 
       // create behaviour body
@@ -80,6 +83,8 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitBody(mus2Parser.BodyContext ctx) {
       // body is equal for all
       ArrayList<ST> lines = new ArrayList<>();
+      HashSet<String> pre = alias;
+      alias = new HashSet<>();
 
       for (mus2Parser.BodyContentContext child : ctx.bodyContent()){
 
@@ -89,6 +94,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
       ST module = stg.getInstanceOf("body");
       module.add("lines",lines);
+      alias = pre;
 
       return module;
    }
@@ -207,14 +213,15 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       ST module = stg.getInstanceOf("listElement");
 
       // name
-      String name = ctx.NAME().getText();
-      if (alias.contains(name)){
-         name  = name +"()";
+      ST ob = visit(ctx.expr(0));
+      String rendered = ob.render();
+      if (alias.contains(rendered)){
+         rendered = rendered +"()";
       }
-      module.add("name",name);
+      module.add("name",rendered);
 
       //index
-      ST i = visit(ctx.expr());
+      ST i = visit(ctx.expr(1));
       module.add("i",i);
 
       return module;
@@ -322,14 +329,6 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitMusValue(mus2Parser.MusValueContext ctx) {
       return visitChildren(ctx);
-   }
-
-   @Override public ST visitPointVar(mus2Parser.PointVarContext ctx) {
-      return new ST(ctx.NAME().getText());
-   }
-
-   @Override public ST visitPointFromMemberAccess(mus2Parser.PointFromMemberAccessContext ctx) {
-      return visit(ctx.memberAccess());
    }
 
    @Override public ST visitPointFromExpr(mus2Parser.PointFromExprContext ctx) {
@@ -486,7 +485,11 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitNumExprName(mus2Parser.NumExprNameContext ctx) {
-      return new ST(ctx.NAME().getText());
+      String v = ctx.NAME().getText();
+      if (alias.contains(v)){
+         v += "()";
+      }
+      return new ST(v);
    }
 
    @Override public ST visitNumExprReal(mus2Parser.NumExprRealContext ctx) {
@@ -609,25 +612,33 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitReadCall(mus2Parser.ReadCallContext ctx) {
       ST module = stg.getInstanceOf("readVar");
+      lastValCall_type = "text";
       String text = ctx.TEXT().getText();
       module.add("text",text);
       return module;
    }
 
-   //TODO
+
    @Override public ST visitRunCall(mus2Parser.RunCallContext ctx) {
       ST module = stg.getInstanceOf("behRun");
 
-      module.add("behavior", ctx.NAME().getText());
+      String name =ctx.NAME().getText();
+      module.add("behavior", name);
+
+      Vector<String> signature = beh_signatures.get(name);
       mus2Parser.WithCallContext withCtx = ctx.withCall();
-      if (withCtx!=null){
-         List<ST> args = new ArrayList<>();
-         for (mus2Parser.ArgumentContext argCtx : withCtx.argument()){
-            ST arg = visit(argCtx);
-            args.add(arg);
+      Map<String, ST> processedArgs = new HashMap<>();
+
+      for (mus2Parser.ArgumentContext argCtx : withCtx.argument()){
+         ST arg = visit(argCtx);
+         String argName = argCtx.NAME().getText();
+         processedArgs.put(argName,arg);
          }
-         module.add("args",args);
+
+      for ( String s: signature){
+         module.add("args",processedArgs.get(s));
       }
+
       return module;
    }
 
@@ -755,4 +766,43 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitBumperCall(mus2Parser.BumperCallContext ctx) {
       return stg.getInstanceOf("bumper");
    }
+   
+   @Override public ST visitLedSense(mus2Parser.LedSenseContext ctx) {
+        ST module = stg.getInstanceOf("ledSense");
+        String led = ctx.led.getText();
+        module.add("led", led);
+        return module;
+   }
+
+   @Override public ST visitStringConcat(mus2Parser.StringConcatContext ctx) {
+        ST s1 = visit(ctx.expr(0));
+        ST s2 = visit(ctx.expr(1));
+        
+        ST module = stg.getInstanceOf("expression");
+        module.add("op1", s1);
+        module.add("op", "+");
+        module.add("op2", s2);
+        return module;     
+   }
+
+   @Override public ST visitPoseFromExpr(mus2Parser.PoseFromExprContext ctx) {
+      
+       // find x and y
+       ST x = visit(ctx.expr(0));
+       ST y = visit(ctx.expr(1));
+       ST h = visit(ctx.expr(2));
+ 
+       // create point
+       ST module =  stg.getInstanceOf("pose");
+       module.add("x",x);
+       module.add("y",y);
+       module.add("h",h);
+ 
+       return module;
+   }
+
+   @Override public ST visitPoseType(mus2Parser.PoseTypeContext ctx) {
+       return new ST(ctx.getText());
+   }
+   
 }
