@@ -14,8 +14,10 @@ private:
     point p;
 public:
     //constructor
-    pose(point& p_, angle f_)
+    pose(point p_, angle f_)
     : p(p_), facing(f_){}
+    pose(point p_, float f_)
+    : p(p_), facing(angle(f_)){}
 
     // getters
     [[nodiscard]] point getPoint();

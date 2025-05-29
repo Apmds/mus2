@@ -15,7 +15,7 @@ private:
 
 public:
     // constructor
-    beacon(const point& p_, float h)
+    beacon(const point p_, float h)
         : height(h), p(p_){}
 
     // getters

@@ -167,8 +167,8 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
         }
       }
 
-      if ( !h ) module.add("host","127.0.0.1");
-      if ( !n ) module.add("name","little_mouse" + Instant.now());
+      if ( !h ) module.add("host","\"127.0.0.1\"");
+      if ( !n ) module.add("name","\"little_mouse" + Instant.now()+"\"");
 
       return module;
    }
@@ -634,7 +634,9 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitListType(mus2Parser.ListTypeContext ctx) {
-      return new ST(ctx.getText());
+      ST module = stg.getInstanceOf("vector");
+      module.add("of",visit(ctx.dataType()));
+      return module;
    }
 
    @Override public ST visitTextRead(mus2Parser.TextReadContext ctx) {

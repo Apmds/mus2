@@ -13,7 +13,7 @@ private:
     point p;
 public:
     //constructor
-    target(point& p_, float r_)
+    target(point p_, float r_)
         : p(p_), radius(r_){}
 
     // getters

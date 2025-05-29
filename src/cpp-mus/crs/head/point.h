@@ -14,7 +14,7 @@ private:
 public:
     // constructor
     point() = default;
-    point(std::pair<float,float>& p)
+    point(std::pair<float,float> p)
         : position(p){}
 
     point operator+(const point& other) const;

@@ -1,17 +1,20 @@
-typeValue ::= [
+typeValue_helper ::= [
    "integer":"int",
    "angle":"angle",
    "real":"double",
    "boolean":"boolean",
-   "string":"std::string",
+   "string":"string",
    "scene":"scene",
    "point":"point",
-   default:"null"
+   "pose":"pose"
 ]
 
+typeValue(x) ::= <<
+<if(typeValue_helper.(x))><typeValue_helper.(x)><else><x><endif>
+>>
 castFromStr ::= [
-    "integer":"std::stoi",
-    "default":"std::stod"
+    "integer":"stoi",
+    "default":"stod"
 ]
 
 ledToFunc ::= [
@@ -36,6 +39,8 @@ module(behbody,abody) ::= <<
 #include \<vector>
 #include \<iostream>
 #include \<string>
+
+using namespace std;
 
 <behSet(behbody)>
 
@@ -101,11 +106,11 @@ behRun(behavior,args) ::= <<
 //VAR RELATED ST----------------------------------------------
 
 varArg(dtype,name,content) ::=<<
-<typeValue.(dtype)> <name> <if(content)> =  <content><endif>
+<typeValue(dtype)> <name> <if(content)> =  <content><endif>
 >>
 
 varDec(type, dtype, name, content) ::= <<
-<type> <typeValue.(dtype)> <name><if(content)>= <content><endif>;
+<type> <typeValue(dtype)> <name><if(content)>= <content><endif>;
 >>
 
 varAgn(name, content) ::= <<
@@ -124,7 +129,7 @@ readVar(text) ::= <<
 //PRINT STATEMENTS---------------------------------------------
 
 printCall(content) ::= <<
-std::cout \<\< <printFrag(content)>;
+cout \<\< <printFrag(content)>;
 >>
 
 printFrag(elem) ::= <<
@@ -178,7 +183,7 @@ if (InitRobot(name, 0, host) == -1)
 >>
 
 cast(dtype, content) ::= <<
-(<typeValue.(dtype)>)<content>
+(<typeValue(dtype)>)<content>
 >>
 
 castString(dtype,content) ::= <<
@@ -186,7 +191,7 @@ castString(dtype,content) ::= <<
 >>
 
 cast2String(content) ::= <<
-std::to_string(<content>)
+to_string(<content>)
 >>
 
 finish(cmd) ::= <<
@@ -259,6 +264,12 @@ list(vals) ::= <<
 { <if(vals)><vals; separator = ","><endif>}
 >>
 
+vector(of) ::= <<
+vector\<<typeValue(of)>\>
+>>
+
+
+
 while(cond,body) ::= <<
 while ( <cond> ){
     <body>
@@ -295,7 +306,7 @@ manyParts(parts) ::= <<
 >>
 
 gps() ::= <<
-point({GetX(),GetY()})
+<point("GetX()","GetY()")>
 >>
 
 bumper() ::= <<
@@ -306,14 +317,14 @@ listElement(name,i)::=<<
 <name>[<i>]
 >>
 
-vector(content) ::= <<
-{<if(content)><content; separator = ","><endif>}
->>
-
 switchLed(led,val)::= <<
 <ledToFunc.(led)>(<val>);
 >>
 
 point(x,y)::=<<
-point({x,y})
+point(make_pair(<x>,<y>))
+>>
+
+pose(x,y,h) ::= <<
+pose(<point(x,y)>,<h>)
 >>
