@@ -100,8 +100,8 @@ behRun(behavior,args) ::= <<
 
 //VAR RELATED ST----------------------------------------------
 
-varArg(dtype,name) ::=<<
-<typeValue.(dtype)> <name>
+varArg(dtype,name,content) ::=<<
+<typeValue.(dtype)> <name> <if(content)> =  <content><endif>
 >>
 
 varDec(type, dtype, name, content) ::= <<
@@ -295,7 +295,7 @@ manyParts(parts) ::= <<
 >>
 
 gps() ::= <<
-{GetX(),GetY()}
+point({GetX(),GetY()})
 >>
 
 bumper() ::= <<
