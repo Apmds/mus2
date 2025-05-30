@@ -612,7 +612,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          return false;
       }
 
-      // #####################| AQUI: Limitar conjuntos de tipos válidos para casting caso necessário |##############################
+      // TODO: #####################| AQUI: Limitar conjuntos de tipos válidos para casting caso necessário |##############################
       
       // Definir tipo da expressão
       type.put(ctx, castType);
@@ -1453,124 +1453,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-
-
-
-
-
-   @Override public Boolean visitExprArgumentValue(mus2Parser.ExprArgumentValueContext ctx) {
-      // Tipo da expressão é o mesmo de opType
-      visit(ctx.opType());
-      type.put(ctx, type.get(ctx.opType()));
-      return true;
-   }
-
-
-   @Override public Boolean visitArgumentValue(mus2Parser.ArgumentValueContext ctx) {
-      // Não é usado no resto da gramática?? Mas fica implementado na mesma
-      if (ctx.TEXT() != null) {
-         type.put(ctx, stringType);
-         return true;
-      }
-
-      // Tipo é o mesmo de opType
-      visit(ctx.opType());
-      type.put(ctx, type.get(ctx.opType()));
-      return true;
-   }
-
-   @Override public Boolean visitOpType(mus2Parser.OpTypeContext ctx) {
-      // Tipo depende do valor escrito
-      if (ctx.REALV() != null) {
-      type.put(ctx, realType);
-      } else {
-         type.put(ctx, integerType);
-      }
-      return true;
-   }
-
-   @Override public Boolean visitValGetMusValue(mus2Parser.ValGetMusValueContext ctx) {
-      // visitar musValue (compassCall ou beaconCall)
-      if (!visit(ctx.musValue())) return false;
-
-      // Copiar o tipo do musValue (ambos retornam angle [min 6.1] ) 
-      type.put(ctx, type.get(ctx.musValue()));
-      return true;
-   }
-
-   @Override public Boolean visitValGetRead(mus2Parser.ValGetReadContext ctx) {
-      // Visitar o readCall
-      if (!visit(ctx.readCall())) return false;
-
-      // Copiar o tipo de readCall (sempre string se válido)
-      type.put(ctx, type.get(ctx.readCall()));
-      return true;
-   }
-
-   @Override public Boolean visitValGetLoad(mus2Parser.ValGetLoadContext ctx) {
-      if (!visit(ctx.loadCall())) return false; // Redirecionar para loadCall
-
-      // Trazer o valor retornado por loadCall
-      type.put(ctx, type.get(ctx.loadCall()));
-      return true;
-   }
-
-   @Override public Boolean visitValGetExpr(mus2Parser.ValGetExprContext ctx) {
-      // Definir tipo como tipo de expr
-      if (!visit(ctx.expr())) {
-         return false;
-      }
-      
-      // O tipo deste valGet é o mesmo que o da expressão
-      type.put(ctx, type.get(ctx.expr()));
-      return true;
-   }
-
-   @Override public Boolean visitValGetText(mus2Parser.ValGetTextContext ctx) {
-      // Tipo é sempre string
-      type.put(ctx, stringType);
-      return true;
-   }
-
-   @Override public Boolean visitValueCall(mus2Parser.ValueCallContext ctx) {
-      // Não é usado no resto da gramática?? Mas fica implementado na mesma
-      return visit(ctx.getChild(0));
-   }
-
-   
-
-   
-
-   @Override public Boolean visitCast(mus2Parser.CastContext ctx) {
-      if (!visit(ctx.dataType())) {
-         return false;
-      }
-      if (!visit(ctx.valGet())) {
-         return false;
-      }
-      Type castType = type.get(ctx.dataType());
-      Type valueType = type.get(ctx.valGet());
-
-      // Scenes não podem ser convertidas em nada
-      if (castType.name().equals("scene")) {
-         ErrorHandling.printError(ctx, "scene is a isolated type, so nothing can be cast to it!");
-         return false;
-      }
-
-      // Nada pode ser convertido em scene
-      if (valueType.name().equals("scene")) {
-         ErrorHandling.printError(ctx, "scene is a isolated type, it can't be cast to anything!");
-         return false;
-      }
-      
-      // Definir tipo da expressão
-      type.put(ctx, castType);
-      return true;
-   }
-
-   
-
 
    // Cria uma nova tabela de símbolos que é 'filha' da atual
    private void symbolTableDown() {
