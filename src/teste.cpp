@@ -21,13 +21,17 @@ void gotoBeacon(int bn , double vel  =  0.1)
    cout << dst.distance(point(make_pair(GetX(),GetY())));
    const pose r= pose(point(make_pair(0,0)),0);
     vector<vector<double>> path;
+   const scene s= SceneLoader::load(MusUtils::read("insert path to scene"));
+   for ( auto& t : s.getTargets() ) {
+       cout << t.getPosition();
+   }
 }
 
 int main(int argc, char *argv[])
 {
 
     /* connect to simulator */
-    const char * name = "little_mouse2025-05-29T23:22:39.621741942Z";
+    const char * name = "little_mouse2025-05-30T11:16:42.338232259Z";
     const char * host = "127.0.0.1";
     if (InitRobot(name, 0, host) == -1)
     {

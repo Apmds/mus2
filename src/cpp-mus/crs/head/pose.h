@@ -21,7 +21,7 @@ public:
 
     // getters
     [[nodiscard]] point getPosition();
-    [[nodiscard]] angle getFacing();
+    [[nodiscard]] angle getheading();
 
     [[nodiscard]] std::string toString() const;
 

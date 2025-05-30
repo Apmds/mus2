@@ -11,7 +11,7 @@
 
 class point {
 private:
-    std::pair<float,float> position;
+    std::pair<float,float> position = {0.0f, 0.0f};
 public:
     // constructor
     point() = default;
@@ -20,6 +20,9 @@ public:
 
     point operator+(const point& other) const;
     point operator-(const point& other) const;
+    
+    float x() const;
+    float y() const;
     
     angle atan2() const;
 

@@ -585,7 +585,12 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitMemberAccess(mus2Parser.MemberAccessContext ctx) {
       ST module = stg.getInstanceOf("objMemberAccess");
       module.add("obj_name", ctx.NAME().getText());
-      module.add("member_name",ctx.member().getText());
+      String temp = ctx.member().getText();
+      temp = Character.toUpperCase(temp.charAt(0)) + temp.substring(1);
+
+      String call = String.format("get%s()",temp);
+
+      module.add("member_name",call);
       return module;
    }
 
@@ -651,8 +656,14 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitLoadCall(mus2Parser.LoadCallContext ctx) {
       ST module = stg.getInstanceOf("load");
-      String name = ctx.NAME().getText();
-      module.add("name",name);
+      if (ctx.NAME() != null){
+         String name = ctx.NAME().getText();
+         module.add("name",name);
+      }
+      else{
+         ST v = visit(ctx.textExpr());
+         module.add("name",v);
+      }
       return module;
    }
 

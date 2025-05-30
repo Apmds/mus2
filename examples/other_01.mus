@@ -13,9 +13,17 @@ behavior gotoBeacon:
     var point dst ;                              // dst is a local variable initialized with the current GPS position
     print dst <-> GPS sense;
 
-    const pose r = (0, 0, 0); // a pose is a triplet of real numbers, representing a position and an orientation 
-    
+    const pose r = (0, 0, 0); // a pose is a triplet of real numbers, representing a position and an orientation
+
+
     var list of list of real path ; // a list of lists of reals
+
+const	scene s = load read "Insert path to scene";
+
+	for each t in s.targets:
+		print t.position;
+	end
+
 end
 
 /****************************************************************/

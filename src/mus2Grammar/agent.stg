@@ -250,6 +250,11 @@ relational(op1,op,op2) ::= <<
 atan(val) ::= <<
 atan(<val>)
 >>
+
+pointAtan(name) ::= <<
+<name>.atan2()
+>>
+
 distance(op1,op2)::=<<
 <op1>.distance(<op2>)
 >>

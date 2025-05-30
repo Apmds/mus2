@@ -13,6 +13,14 @@ std::string point::toString() const {
     return std::to_string(position.first) + "," + std::to_string(position.second);
 }
 
+
+float point::x() const{
+    return position.first;
+};
+float point::y() const{
+    return position.second;
+};
+
 point point::operator+(const point& other) const {
     std::pair<float,float> c = {position.first + other.getPosition().first, position.second + other.getPosition().second};
     return point(c);

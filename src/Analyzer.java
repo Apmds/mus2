@@ -1,3 +1,4 @@
+import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ParseTreeProperty;
 import org.stringtemplate.v4.compiler.STParser.exprNoComma_return;
 
@@ -410,7 +411,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
-   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	@Override public Boolean visitPointVar(mus2Parser.PointVarContext ctx) {
       // Verificar se foi definido
       String id = ctx.NAME().getText();
@@ -418,7 +418,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          ErrorHandling.printInfo(ctx, String.format("Identifier \"%s\" was not defined!", id));
          return false;
       }
-
+      
       // Verificar se tem tipo esperado
       Symbol<?> symbol = symbolTable.getSymbol(id);
       if (symbolTable.getSymbol(id).type() != pointType) {
@@ -446,7 +446,28 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 	
 	@Override public Boolean visitPointFromExpr(mus2Parser.PointFromExprContext ctx) {
-      return visitChildren(ctx);
+      if (!visit(ctx.expr(0))) {
+         return false;
+      }
+      if (!visit(ctx.expr(1))) {
+         return false;
+      }
+
+      // Validar tipos das expressões
+      Type typeX = type.get(ctx.expr(0));
+      Type typeY = type.get(ctx.expr(1));
+
+      if (!typeX.subtype(realType)) {
+         ErrorHandling.printError(ctx, String.format("\"x\" component of point must have \"real\" type, got %s", typeX));
+         return false;
+      }
+      if (!typeY.subtype(realType)) {
+         ErrorHandling.printError(ctx, String.format("\"y\" component of point must have \"real\" type, got %s", typeY));
+         return false;
+      }
+
+      type.put(ctx, pointType);
+      return true;
    }
 	
 	@Override public Boolean visitPointGps(mus2Parser.PointGpsContext ctx) {
@@ -461,8 +482,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 	@Override public Boolean visitPoseVar(mus2Parser.PoseVarContext ctx) {
       // Verificar se foi definido
       String id = ctx.NAME().getText();
-      if (!symbolTable.containsIdFull(id)) {
-         ErrorHandling.printInfo(ctx, String.format("Identifier \"%s\" was not defined!", id));
+      if (!idDefined(ctx, null, true)) {
          return false;
       }
 
@@ -472,13 +492,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          ErrorHandling.printError(ctx, String.format("Identifier \"%s\" should have \"pose\" type here, got %s", id, symbol.type()));
          return false;
       }
-      
-      // Verificar se tem valor definido
-      if (!symbol.valueDefined()) {
-         ErrorHandling.printError(ctx, String.format("Identifier \"%s\" has no value defined!", id));
-         return false;
-      }
-      
 
       return true;
    }
@@ -491,9 +504,38 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       type.put(ctx, poseType);
       return true;
    }
-
+   
 	@Override public Boolean visitPoseFromExpr(mus2Parser.PoseFromExprContext ctx) {
-      return visitChildren(ctx);
+      if (!visit(ctx.expr(0))) {
+         return false;
+      }
+      if (!visit(ctx.expr(1))) {
+         return false;
+      }
+      if (!visit(ctx.expr(2))) {
+         return false;
+      }
+
+      // Validar tipos das expressões
+      Type typeX = type.get(ctx.expr(0));
+      Type typeY = type.get(ctx.expr(1));
+      Type typeH = type.get(ctx.expr(2));
+
+      if (!typeX.subtype(realType)) {
+         ErrorHandling.printError(ctx, String.format("\"x\" component of point must have \"real\" type, got %s", typeX));
+         return false;
+      }
+      if (!typeY.subtype(realType)) {
+         ErrorHandling.printError(ctx, String.format("\"y\" component of point must have \"real\" type, got %s", typeY));
+         return false;
+      }
+      if (!typeH.subtype(realType)) {
+         ErrorHandling.printError(ctx, String.format("\"h\" component of point must have \"real\" type, got %s", typeH));
+         return false;
+      }
+
+      type.put(ctx, poseType);
+      return true;
    }
 
 	@Override public Boolean visitPointDistance(mus2Parser.PointDistanceContext ctx) {
@@ -506,7 +548,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
       return res;
    }
-   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 	@Override public Boolean visitNumExprCast(mus2Parser.NumExprCastContext ctx) {
       if (!visit(ctx.dataType())) {
@@ -550,14 +591,28 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       type.put(ctx, type.get(ctx));
       return true;
    }
-
-   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
    
 	@Override public Boolean visitExprListElement(mus2Parser.ExprListElementContext ctx) {
-      return visitChildren(ctx);
-   }
+      mus2Parser.ExprContext listExpr = ctx.expr(0);     // Expressão da lista
+      mus2Parser.ExprContext accessExpr = ctx.expr(1);   // Expressão do indice do elemento na lista
+      if (!visit(listExpr)) {return false;}
+      if (!visit(accessExpr)) {return false;}
 
-   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+      if (!(type.get(listExpr) instanceof ListType)) {
+         ErrorHandling.printError(ctx, String.format("Can only access elements of list type, got %s.", type.get(listExpr)));
+         return false;
+      }
+      ListType listType = (ListType) type.get(listExpr);
+
+      if (!type.get(accessExpr).subtype(integerType)) {
+         ErrorHandling.printError(ctx, String.format("Only integers can be used for accessing an element in a list! (got %s)", type.get(accessExpr)));
+         return false;
+      }
+
+      // Tipo é o 'of' da lista
+      type.put(ctx, listType.getOfType());
+      return true;
+   }
 	
 	@Override public Boolean visitNumExprToDegrees(mus2Parser.NumExprToDegreesContext ctx) {
       if (!visit(ctx.expr())) {
@@ -574,20 +629,210 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       type.put(ctx, angleType);
       return true;
    }
-
-   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
+   
 	@Override public Boolean visitPrefix(mus2Parser.PrefixContext ctx) {
       if (!visit(ctx.expr())) {
          return false;
       }
       
+      // Se tipo não é compatível com real está mal
+      if (!type.get(ctx.expr()).subtype(realType)) {
+         ErrorHandling.printError(ctx, String.format("Cannot do prefix incrementation/decrementation on type \"%s\"", type.get(ctx.expr())));
+         return false;
+      }
+
+      // Type mantêm-se em relação a expr
+      type.put(ctx, type.get(ctx.expr()));
+      return true;
+   }
+   
+	@Override public Boolean visitExprText(mus2Parser.ExprTextContext ctx) {
+      if (!visit(ctx.textExpr())) {
+         return false;
+      }
       
+      type.put(ctx, type.get(ctx.textExpr())); // É sempre string, mas fica assim na mesma
+      return true;
+   }
+	
+	@Override public Boolean visitNumExprInt(mus2Parser.NumExprIntContext ctx) {
+      type.put(ctx, integerType);
+      return true;
+   }
+	
+	@Override public Boolean visitLogicalOr(mus2Parser.LogicalOrContext ctx) {
+      if (!visit(ctx.op1)) { return false; }
+      if (!visit(ctx.op2)) { return false; }
+      
+      if (type.get(ctx.op1) != booleanType || type.get(ctx.op2) != booleanType) {
+         ErrorHandling.printError(ctx, String.format("Types \"%s\" and \"%s\" are incompatible for 'or' operation.", type.get(ctx.op1), type.get(ctx.op2)));
+         return false;
+      }
+      
+      type.put(ctx, booleanType);
+      return true;
+   }
+   
+	@Override public Boolean visitNumExprOpPoint(mus2Parser.NumExprOpPointContext ctx) {
+      if (!visit(ctx.pointOperation())) { return false; }
+      
+      type.put(ctx, type.get(ctx.pointOperation()));
+      return true;
+   }
+	
+	@Override public Boolean visitExprCast(mus2Parser.ExprCastContext ctx) {
+      if (!visit(ctx.cast())) { return false; }
+      
+      type.put(ctx, type.get(ctx.cast()));
+      return true;
+   }
+   
+   @Override public Boolean visitMultDivMod(mus2Parser.MultDivModContext ctx) {
+      if (!visit(ctx.op1)) { return false; }
+      if (!visit(ctx.op2)) { return false; }
+
+      Type op1Type = type.get(ctx.op1);
+      Type op2Type = type.get(ctx.op2);
+      String operation = ctx.op.getText();
+
+      if (!op1Type.subtype(realType) || !op2Type.subtype(realType)) {
+         ErrorHandling.printError(ctx, String.format("Operation \'%s\' not permitted between types \"%s\" and \"%s\".", operation, op1Type, op2Type));
+         return false;
+      }
+
+      // Não dá para multiplicar/dividir/obter o resto de ângulos
+      if (op1Type == angleType && op2Type == angleType) {
+         ErrorHandling.printError(ctx, String.format("\"%s\" and \"%s\" are not suitable for a \"%s\" operation.", op1Type, op2Type, operation));
+         return false;
+      }
+
+      Type resType = integerType;
+      switch (operation) {
+         case "*":
+            // Com um real envolvido, resultado também o é
+            if (op1Type == realType || op2Type == realType) {
+               resType = realType;
+            }
+
+            // Com um ângulo envolvido, resultado também o é
+            if (op1Type == angleType || op2Type == angleType) {
+               resType = angleType;
+            }
+            break;
+         case "/":
+            // Não se dividem números por ângulos
+            if (op2Type == angleType) {
+               ErrorHandling.printError(ctx, String.format("operation \'%s\' does not allow types \"%s\" and \"%s\".", operation, op1Type, op2Type));
+               return false;
+            }
+
+            // Com um real envolvido, resultado também o é
+            if (op1Type == realType || op2Type == realType) {
+               resType = realType;
+            }
+
+            // Se o primeiro elemento é um ângulo, resultado também o é
+            if (op1Type == angleType) {
+               resType = angleType;
+            }
+            break;
+         case "%":
+            // Apenas inteiros permitidos aqui
+            if (op1Type != integerType || op2Type != integerType) {
+               ErrorHandling.printError(ctx, String.format("operation \'%s\' does not allow types \"%s\" and \"%s\".", operation, op1Type, op2Type));
+               return false;
+            }
+            break;
+      }
+
+      type.put(ctx, resType);
+      return true;
+   }
+   
+   @Override public Boolean visitLogicalAnd(mus2Parser.LogicalAndContext ctx) {
+      if (!visit(ctx.op1)) { return false; }
+      if (!visit(ctx.op2)) { return false; }
+      
+      if (type.get(ctx.op1) != booleanType || type.get(ctx.op2) != booleanType) {
+         ErrorHandling.printError(ctx, String.format("Types \"%s\" and \"%s\" are incompatible for 'and' operation.", type.get(ctx.op1), type.get(ctx.op2)));
+         return false;
+      }
+      
+      type.put(ctx, booleanType);
       return true;
    }
 
-   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+   @Override public Boolean visitExprLoadScene(mus2Parser.ExprLoadSceneContext ctx) {
+      if (!visit(ctx.loadCall())) { return false; }
+      
+      type.put(ctx, sceneType);
+      return true;
+   }
+   
+   @Override public Boolean visitExprMember(mus2Parser.ExprMemberContext ctx) {
+      if (!visit(ctx.memberAccess())) { return false; }
+      
+      type.put(ctx, type.get(ctx.memberAccess()));
+      return true;
+   }
 
+   @Override public Boolean visitAtan(mus2Parser.AtanContext ctx) {
+      if (!visit(ctx.expr())) { return false; }
+
+      if (type.get(ctx.expr()) != pointType) {
+         ErrorHandling.printError(ctx, String.format("\"%s\" type invalid for 'atan' operation.", type.get(ctx.expr())));
+      }
+
+      type.put(ctx, angleType);
+      return true;
+   }
+
+   @Override public Boolean visitStringConcat(mus2Parser.StringConcatContext ctx) {
+      if (!visit(ctx.textExpr(0))) { return false; }
+      if (!visit(ctx.textExpr(1))) { return false; }
+
+      type.put(ctx, stringType);
+      return true;
+   }
+
+   @Override public Boolean visitUnarySign(mus2Parser.UnarySignContext ctx) {
+      if (!visit(ctx.expr())) { return false; }
+      
+      String operation = ctx.op.getText();
+      Type exprType = type.get(ctx.expr());
+
+      if (!exprType.subtype(realType)) {
+         ErrorHandling.printError(ctx, String.format("\"%s\" type invalid for unary \"%s\" operation.", exprType, operation));
+         return false;
+      }
+
+      type.put(ctx, exprType);
+      return true;
+   }
+
+   @Override public Boolean visitBitOr(mus2Parser.BitOrContext ctx) {
+      if (!visit(ctx.op1)) { return false; }
+      if (!visit(ctx.op2)) { return false; }
+
+      String operation = ctx.op.getText();
+      Type op1Type = type.get(ctx.op1);
+      Type op2Type = type.get(ctx.op2);
+
+      // Ambos têm que ser inteiros
+      if (op1Type != integerType || op2Type != integerType) {
+         ErrorHandling.printError(ctx, String.format("\"%s\" and \"%s\" types invalid for \"%s\" operation.", op1Type, op2Type, operation));
+         return false;
+      }
+
+      type.put(ctx, integerType);
+      return true;
+   }
+
+
+
+
+
+   
    @Override public Boolean visitExprAddSub(mus2Parser.ExprAddSubContext ctx) {
 
       // Visitar os operandos
@@ -651,46 +896,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
-   @Override public Boolean visitExprMultDiv(mus2Parser.ExprMultDivContext ctx) {
-      // Obter tipos das expressões
-      visit(ctx.op1); Type type1 = type.get(ctx.op1);
-      visit(ctx.op2); Type type2 = type.get(ctx.op2);
-      String operation = ctx.op.getText();
-
-      // Tipos não permitidos nestas operações
-      if (type1.equals(sceneType) || type1.equals(stringType)) {
-         ErrorHandling.printError(ctx, type1.name() + "can't be used in a \"" + operation + "\" operation.");
-         return false;
-      }
-      if (type2.equals(sceneType) || type2.equals(stringType)) {
-         ErrorHandling.printError(ctx, type2.name() + "can't be used in a \"" + operation + "\" operation.");
-         return false;
-      }
-      
-      // Não dá para multiplicar/dividir ângulos
-      if (type1.equals(angleType) && type2.equals(angleType)) {
-         ErrorHandling.printError(ctx, "\"" + type1.name() + "\" and \"" + type2.name() + "\" are not suitable for a \"" + operation + "\" operation.");
-         return false;
-      }
-
-      // Tipos incompatíveis
-      if (!type1.subtype(type2) && !type2.subtype(type1)) {
-         ErrorHandling.printError(ctx, "\"" + type1.name() + "\" and \"" + type2.name() + "\" are not suitable for a \"" + operation + "\" operation.");
-         return false;
-      }
-
-      // Definir tipo
-      if (type1.subtype(type2)) {
-         type.put(ctx, type1);
-         return true;
-      }
-      if (type2.subtype(type1)) {
-         type.put(ctx, type2);
-         return true;
-      }
-
-      return false;
-   }
 
    @Override public Boolean visitExprArgumentValue(mus2Parser.ExprArgumentValueContext ctx) {
       // Tipo da expressão é o mesmo de opType
@@ -1058,11 +1263,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
-   @Override public Boolean visitSceneIteration(mus2Parser.SceneIterationContext ctx) {
-      type.put(ctx, sceneType);
-      return true;
-   }
-
    // Cria uma nova tabela de símbolos que é 'filha' da atual
    private void symbolTableDown() {
       symbolTable = new SymbolTable(symbolTable);
@@ -1078,81 +1278,44 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
-   @Override public Boolean visitNumExprCast(mus2Parser.NumExprCastContext ctx) {
-      return visitChildren(ctx);
+   // Retorna true se símbolo existe
+   private boolean idExists(ParserRuleContext ctx, String id, boolean full) {
+      if (full) {
+         if (!symbolTable.containsIdFull(id)) {
+            ErrorHandling.printInfo(ctx, String.format("Identifier \"%s\" was not defined!", id));
+            return false;
+         }
+      } else {
+         if (!symbolTable.containsIdHere(id)) {
+            ErrorHandling.printInfo(ctx, String.format("Identifier \"%s\" was not defined!", id));
+            return false;
+         }
+      }
+
+      return true;
+   }
+   
+   // Retorna true se símbolo está definido
+   private boolean idDefined(ParserRuleContext ctx, String id, boolean full) {
+      if (!idExists(ctx, id, full)) {
+         return false;
+      }
+      
+      // Verificar se tem valor definido
+      Symbol<?> symbol = symbolTable.getSymbol(id);
+      if (!symbol.valueDefined()) {
+         ErrorHandling.printError(ctx, String.format("Identifier \"%s\" has no value defined!", id));
+         return false;
+      }
+
+      return true;
    }
 
-   @Override public Boolean visitNumExprBool(mus2Parser.NumExprBoolContext ctx) {
-      return visitChildren(ctx);
-   }
 
-   @Override public Boolean visitNumExprParenthesis(mus2Parser.NumExprParenthesisContext ctx) {
-      return visitChildren(ctx);
-   }
 
-   @Override public Boolean visitExprListElement(mus2Parser.ExprListElementContext ctx) {
-      return visitChildren(ctx);
-   }
 
-   @Override public Boolean visitNumExprToDegrees(mus2Parser.NumExprToDegreesContext ctx) {
-      return visitChildren(ctx);
-   }
 
-   @Override public Boolean visitPrefix(mus2Parser.PrefixContext ctx) {
-      return visitChildren(ctx);
-   }
 
-   @Override public Boolean visitExprText(mus2Parser.ExprTextContext ctx) {
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitNumExprInt(mus2Parser.NumExprIntContext ctx) {
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitLogicalOr(mus2Parser.LogicalOrContext ctx) {
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitNumExprOpPoint(mus2Parser.NumExprOpPointContext ctx) {
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitExprCast(mus2Parser.ExprCastContext ctx) {
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitMultDivMod(mus2Parser.MultDivModContext ctx) {
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitLogicalAnd(mus2Parser.LogicalAndContext ctx) {
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitExprLoadScene(mus2Parser.ExprLoadSceneContext ctx) {
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitExprMember(mus2Parser.ExprMemberContext ctx) {
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitAtan(mus2Parser.AtanContext ctx) {
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitStringConcat(mus2Parser.StringConcatContext ctx) {
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitUnarySign(mus2Parser.UnarySignContext ctx) {
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitBitOr(mus2Parser.BitOrContext ctx) {
-      return visitChildren(ctx);
-   }
 
    @Override public Boolean visitAddSub(mus2Parser.AddSubContext ctx) {
       return visitChildren(ctx);
@@ -1171,10 +1334,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
    @Override public Boolean visitNumFromMus(mus2Parser.NumFromMusContext ctx) {
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitExprSceneElement(mus2Parser.ExprSceneElementContext ctx) {
       return visitChildren(ctx);
    }
 
@@ -1210,15 +1369,11 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return visitChildren(ctx);
    }
 
-   @Override public Boolean visitMemberAccess(mus2Parser.MemberAccessContext ctx) {
+   @Override public Boolean visitMemberAccess(mus2Parser.MemberAccessContext ctx) { // TODO: definir type
       return visitChildren(ctx);
    }
 
-   @Override public Boolean visitMember(mus2Parser.MemberContext ctx) {
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitSceneElement(mus2Parser.SceneElementContext ctx) {
+   @Override public Boolean visitMember(mus2Parser.MemberContext ctx) { // TODO: definir type
       return visitChildren(ctx);
    }
 
