@@ -11,6 +11,11 @@ public class ListType extends Type {
     }
 
     @Override
+    public String toString() {
+        return super.toString() + " of " + of.toString();
+    }
+
+    @Override
     public boolean equals(Object obj) {     // Compara também o 'of'
         if (this == obj)
             return true;
