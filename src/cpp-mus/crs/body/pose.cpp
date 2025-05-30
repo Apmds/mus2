@@ -4,11 +4,8 @@
 
 #include "../head/pose.h"
 
-// getters
-point pose::getPoint(){ return this->p;}
-angle pose::getFacing(){ return this->facing;}
 
 std::string pose::toString() const {
-    return this->p.toString() + " facing:" + this->facing.toString();
+    return this->p.toString() + " facing:" + this->heading.toString();
 }
 

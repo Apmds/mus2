@@ -7,6 +7,7 @@
 
 #include "string"
 #include <utility>
+#include "angle.h"
 
 class point {
 private:
@@ -19,6 +20,8 @@ public:
 
     point operator+(const point& other) const;
     point operator-(const point& other) const;
+    
+    angle atan2() const;
 
     float distance(const point& other);
 

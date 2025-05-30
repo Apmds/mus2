@@ -42,10 +42,11 @@ class angle {
         
         float getValue() const;
         virtual ~angle() = default;
-        friend std::ostream& operator<<(std::ostream& os, const angle& a);
         
         [[nodiscard]] std::string toString() const;
 };
-
+inline std::ostream& operator<<(std::ostream& os, const angle& b) {
+    return os << b.toString();
+}
 
 #endif //CRS_ANGLE_H

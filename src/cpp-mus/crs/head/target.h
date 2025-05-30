@@ -17,7 +17,7 @@ public:
         : p(p_), radius(r_){}
 
     // getters
-    point getPoint();
+    point getPosition();
     [[nodiscard]] float getRadius();
     [[nodiscard]] std::string toString() const;
 

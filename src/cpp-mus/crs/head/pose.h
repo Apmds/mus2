@@ -10,17 +10,17 @@
 
 class pose {
 private:
-    angle facing;
+    angle heading;
     point p;
 public:
     //constructor
     pose(point p_, angle f_)
-    : p(p_), facing(f_){}
+    : p(p_), heading(f_){}
     pose(point p_, float f_)
-    : p(p_), facing(angle(f_)){}
+    : p(p_), heading(angle(f_)){}
 
     // getters
-    [[nodiscard]] point getPoint();
+    [[nodiscard]] point getPosition();
     [[nodiscard]] angle getFacing();
 
     [[nodiscard]] std::string toString() const;

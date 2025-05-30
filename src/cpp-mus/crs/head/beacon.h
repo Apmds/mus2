@@ -20,7 +20,7 @@ public:
 
     // getters
     float getHeight();
-    point getPoint();
+    point getPosition();
     [[nodiscard]] std::string toString() const;
     // destructor
     virtual ~beacon() = default;

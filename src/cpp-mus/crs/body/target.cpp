@@ -4,7 +4,7 @@
 
 #include "../head/target.h"
 
-point target::getPoint(){
+point target::getPosition(){
     return this->p;
 }
 float target::getRadius(){

@@ -27,3 +27,6 @@ float point::distance(const point& other) {
     std::pair<float, float> otherpos = other.getPosition();
     return std::sqrt(std::pow(otherpos.first - position.first, 2) + std::pow(otherpos.second - position.second, 2));
 }
+angle point::atan2() const {
+    return angle(std::atan2(position.second, position.first));
+}
