@@ -247,9 +247,6 @@ bitShiftL(op1,op2) ::= <<
 relational(op1,op,op2) ::= <<
 <op1> <op> <op2>
 >>
-atan(val) ::= <<
-atan(<val>)
->>
 
 pointAtan(name) ::= <<
 <name>.atan2()
@@ -258,8 +255,8 @@ pointAtan(name) ::= <<
 distance(op1,op2)::=<<
 <op1>.distance(<op2>)
 >>
-objMemberAccess(obj_name,member_name) ::= <<
-<obj_name>.<member_name>
+objMemberAccess(obj_name,access) ::= <<
+<obj_name>.<access; separator = ".">
 >>
 degrees(val) ::= <<
 angle::normalize(<val>)
