@@ -233,7 +233,7 @@ loadCall:
 	;
 
 readCall:
-	READ (TEXT|NAME)
+	READ (textExpr|NAME)
 	;
 
 runCall:
