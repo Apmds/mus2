@@ -1,14 +1,16 @@
 package symbol;
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 
-import type.StringType;
+import type.BehaviorType;
 
-public class BehaviorSymbol extends Symbol<String> {
+public class BehaviorSymbol<T extends Type> extends Symbol<String> {
     private List<InputSymbol<?>> inputs;
+    private T returnType;
 
     public BehaviorSymbol(String name) { // Como BehaviorSymbol não tem tipo de retorno por enquanto, assume-se que tem tipo String (devia ser tipo void)
-        super(name, new StringType());
+        super(name, new BehaviorType());
 
         inputs = new ArrayList<>();
     }
@@ -19,5 +21,9 @@ public class BehaviorSymbol extends Symbol<String> {
 
     public List<InputSymbol<?>> inputs() {
         return inputs;
+    }
+
+    public T returnType() {
+        return returnType;
     }
 }
