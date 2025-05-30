@@ -3,6 +3,22 @@ import org.antlr.v4.runtime.tree.ParseTreeProperty;
 import org.stringtemplate.v4.compiler.STParser.exprNoComma_return;
 
 import error.ErrorHandling;
+import symbol.BehaviorSymbol;
+import symbol.ConstantSymbol;
+import symbol.InputSymbol;
+import symbol.Symbol;
+import symbol.SymbolTable;
+import symbol.VariableSymbol;
+import type.AngleType;
+import type.BooleanType;
+import type.IntegerType;
+import type.ListType;
+import type.PointType;
+import type.PoseType;
+import type.RealType;
+import type.SceneType;
+import type.StringType;
+import type.Type;
 
 @SuppressWarnings("CheckReturnValue")
 public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
@@ -1045,7 +1061,22 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
+   @Override public Boolean visitMemberAccess(mus2Parser.MemberAccessContext ctx) { // TODO: definir type
+      String id = ctx.NAME().getText();
+      if (!idDefined(ctx, id, true)) {
+         return false;
+      }
+      
+      if (!visit(ctx)
 
+      return true;
+   }
+
+   @Override public Boolean visitMember(mus2Parser.MemberContext ctx) {
+      
+      
+      return true;
+   }
 
 
 
@@ -1476,13 +1507,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
    
 
-   @Override public Boolean visitMemberAccess(mus2Parser.MemberAccessContext ctx) { // TODO: definir type
-      return visitChildren(ctx);
-   }
-
-   @Override public Boolean visitMember(mus2Parser.MemberContext ctx) { // TODO: definir type
-      return visitChildren(ctx);
-   }
+   
 
    @Override public Boolean visitAliasDef(mus2Parser.AliasDefContext ctx) {
       return visitChildren(ctx);
