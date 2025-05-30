@@ -1,3 +1,6 @@
+package symbol;
+import type.Type;
+
 public abstract class Symbol<T> {
     private String name;
     private Type type;

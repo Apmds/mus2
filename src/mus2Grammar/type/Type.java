@@ -1,3 +1,4 @@
+package type;
 public abstract class Type {
     protected final String name;
 

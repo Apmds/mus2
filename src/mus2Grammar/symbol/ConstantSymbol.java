@@ -1,3 +1,7 @@
+package symbol;
+
+import type.Type;
+
 public class ConstantSymbol<T> extends Symbol<T> {
     private boolean valueSet;     // Valor concreto já definido
     

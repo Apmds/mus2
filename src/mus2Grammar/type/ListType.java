@@ -1,3 +1,4 @@
+package type;
 public class ListType extends Type {
     private Type of;
 
@@ -8,6 +9,11 @@ public class ListType extends Type {
 
     public Type getOfType() {
         return of;
+    }
+
+    @Override
+    public String toString() {
+        return super.toString() + " of " + of.toString();
     }
 
     @Override
