@@ -580,23 +580,56 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
 	@Override public Boolean visitPointDistance(mus2Parser.PointDistanceContext ctx) {
-      boolean res = true;
-      // Visitar ambos os points
-      for (mus2Parser.PointContext point : ctx.point()) {
-         res = res && visit(point);
+      boolean ok = true;
+      for (mus2Parser.PointContext p : ctx.point()) {
+         ok &= visit(p);
       }
-      type.put(ctx, pointType);
+      if (!ok) return false;          // já houve erro nalgum literal/expr-point
 
-      return res;
+      // 2. Verificar tipos
+      Type t1 = type.get(ctx.point(0));
+      Type t2 = type.get(ctx.point(1));
+
+      if (!t1.equals(pointType) || !t2.equals(pointType)) {
+         ErrorHandling.printError(ctx,
+               "<-> expects two points, got " + t1.name() + " and " + t2.name());
+         return false;
+      }
+
+      // 3. Resultado é um número real (distância)
+      type.put(ctx, realType);
+      return true;
    }
 
+   // Set dos Tipos ISOLADOS.
+   private final Set<Type> isolated = Set.of(
+        sceneType,
+        wallType, beaconType, targetType,
+        pointType, poseType,
+        stringType, booleanType
+        /* listType: tratado separadamente por ser parametrizado */
+   );
+
 	@Override public Boolean visitNumExprCast(mus2Parser.NumExprCastContext ctx) {
-      if (!visit(ctx.dataType())) {
-         return false;
-      }
-      if (!visit(ctx.expr())) {
-         return false;
-      }
+      /* // Tipos que print permite
+      final Set<Type> isolatedTypes = new HashSet<>();
+      isolatedTypes.add(sceneType);    isolatedTypes.add(new ListType());
+      isolatedTypes.add(pointType);    isolatedTypes.add(poseType);
+
+
+      private Type booleanType = new BooleanType();
+      private Type pointType = new PointType();
+      private Type poseType = new PoseType();
+      private Type targetType = new TargetType();
+      private Type beaconType = new BeaconType();
+      private Type wallType = new WallType();
+      private Type listType = new ListType();
+
+
+      
+      if (!visit(ctx.dataType())) { return false; }
+      if (!visit(ctx.expr())) { return false; }
+      
       Type castType = type.get(ctx.dataType());
       Type valueType = type.get(ctx.expr());
    
@@ -610,10 +643,60 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       if (valueType.name().equals("scene")) {
          ErrorHandling.printError(ctx, "scene is an isolated type, it can't be cast to anything!");
          return false;
+      } */
+
+      if (!visit(ctx.dataType()) || !visit(ctx.expr()))
+        return false;
+
+      Type castType  = type.get(ctx.dataType());   // tipo para onde queremos converter
+      Type valueType = type.get(ctx.expr());       // tipo actual da expressão
+
+      /*
+         2. Proibir “tipos isolados”                                       *
+      *    (scene, listas, point/pose, … — dependem dos requisitos)  */
+
+      // cenas não se podem converter de/para nada
+      if (castType.equals(sceneType) || valueType.equals(sceneType)) {
+         ErrorHandling.printError(ctx, "scene is an isolated type, so nothing can be cast to it!");
+         return false;
       }
 
-      // TODO: #####################| AQUI: Limitar conjuntos de tipos válidos para casting caso necessário |##############################
-      
+      // listas só são convertíveis se se mantiver exactamente o mesmo tipo-elemento
+      if (castType instanceof ListType || valueType instanceof ListType) {
+         if (!castType.equals(valueType)) {
+               ErrorHandling.printError(ctx, "lists só podem ser convertidas entre o mesmo tipo de lista");
+               return false;
+         }
+         type.put(ctx, castType);
+         return true;
+      }
+      /* 
+         #####3####### ADICIONAR AQUI TIPOS QUE NÃO SUPORTAM CAST ###############################################   
+
+         if (castType.equals(pointType) || valueType.equals(pointType) ||
+            castType.equals(poseType)  || valueType.equals(poseType)) {
+            ErrorHandling.printError(ctx, "point/pose não podem participar em casts");
+            return false;
+         }
+          */
+
+      if (isolated.contains(castType) || isolated.contains(valueType)) {
+         ErrorHandling.printError(ctx,
+            String.format("cast entre %s e %s não permitido", valueType.name(), castType.name()));
+         return false;
+    }
+
+
+      boolean numeric = isNumeric(valueType) && isNumeric(castType);
+    if (!numeric) {
+        ErrorHandling.printError(ctx,
+          String.format("cast entre %s e %s não definido", valueType.name(), castType.name()));
+        return false;
+    }
+
+      // TODone I guess: #####################| AQUI: Limitar conjuntos de tipos válidos para casting caso necessário |##############################
+      // TODO: Verificar esta cena... bem.
+
       // Definir tipo da expressão
       type.put(ctx, castType);
       return true;
@@ -727,68 +810,105 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
    
-   // TODO: operações com pontos
+   // TODOne: operações com pontos
    @Override public Boolean visitMultDivMod(mus2Parser.MultDivModContext ctx) {
-      // Visitar os operandos
-      if (!visit(ctx.op1)) { return false; }
-      if (!visit(ctx.op2)) { return false; }
+      
+      // 1. Visitar operandos e recolher tipos  
+      if (!visit(ctx.op1) || !visit(ctx.op2)) return false;
 
-      Type op1Type = type.get(ctx.op1);
-      Type op2Type = type.get(ctx.op2);
-      String operation = ctx.op.getText();
+      Type t1 = type.get(ctx.op1);
+      Type t2 = type.get(ctx.op2);
+      String op = ctx.op.getText();          // "*", "/", "%"
 
-      if (!op1Type.subtype(realType) || !op2Type.subtype(realType)) {
-         ErrorHandling.printError(ctx, String.format("Operation \'%s\' not permitted between types \"%s\" and \"%s\".", operation, op1Type, op2Type));
+      
+      // 2. CASOS ESPECÍFICOS ENVOLVENDO POINT                        
+      
+      boolean t1Point = t1.equals(pointType);
+      boolean t2Point = t2.equals(pointType);
+
+      if (t1Point || t2Point) {
+
+         switch (op) {
+               case "*":
+                  // point*escalar   OU   escalar*point   (escalar = int | real)
+                  if ((t1Point && isScalarForPoint(t2)) ||
+                     (t2Point && isScalarForPoint(t1))) {
+                     type.put(ctx, pointType);
+                     return true;
+                  }
+                  break;    // tudo o resto é erro
+
+               case "/":
+                  // point / escalar   (esc / point NÃO permitido)
+                  if (t1Point && isScalarForPoint(t2)) {
+                     type.put(ctx, pointType);
+                     return true;
+                  }
+                  break;    // ponto-ponto ou / angle : erro
+
+               default:      // "%" ou outra combinação
+                  break;
+         }
+
+         ErrorHandling.printError(ctx,
+               String.format("Operação '%s' não permitida entre tipos \"%s\" e \"%s\".",
+                           op, t1, t2));
          return false;
       }
 
-      // Não dá para multiplicar/dividir/obter o resto de ângulos
-      if (op1Type == angleType && op2Type == angleType) {
-         ErrorHandling.printError(ctx, String.format("Operation \'%s\' not permitted between types \"%s\" and \"%s\".", operation, op1Type, op2Type));
+      
+      // 3. CASOS COM ÂNGULO (mantém a tua lógica original)           *
+      
+      // Dois ângulos em *, /, %  => proibido
+      if (t1.equals(angleType) && t2.equals(angleType)) {
+         ErrorHandling.printError(ctx,
+               String.format("Operação '%s' não permitida entre dois ângulos.", op));
+         return false;
+      }
+      // Divisor ângulo proibido
+      if (op.equals("/") && t2.equals(angleType)) {
+         ErrorHandling.printError(ctx,
+               String.format("Não se pode dividir por um ângulo."));
          return false;
       }
 
+      
+      // 4. OPERADOR % (apenas inteiros)                              
+      
+      if (op.equals("%")) {
+         if (!(t1.equals(integerType) && t2.equals(integerType))) {
+               ErrorHandling.printError(ctx,
+                  String.format("Operador '%%' apenas permitido entre inteiros."));
+               return false;
+         }
+         type.put(ctx, integerType);
+         return true;
+      }
+
+      
+      // 5. OPERADORES * e / ENTRE ESCALARES                         
+      
+      if (!t1.subtype(realType) || !t2.subtype(realType)) {
+         ErrorHandling.printError(ctx,
+               String.format("Operação '%s' não permitida entre tipos \"%s\" e \"%s\".",
+                           op, t1, t2));
+         return false;
+      }
+
+      // Resultado: angle se multiplicar/dividir ângulo por número,
+      // caso contrário real se algum operando é real, senão integer.
       Type resType = integerType;
-      switch (operation) {
-         case "*":
-            // Com um real envolvido, resultado também o é
-            if (op1Type == realType || op2Type == realType) {
-               resType = realType;
-            }
 
-            // Com um ângulo envolvido, resultado também o é
-            if (op1Type == angleType || op2Type == angleType) {
-               resType = angleType;
-            }
-            break;
-         case "/":
-            // Não se dividem números por ângulos
-            if (op2Type == angleType) {
-               ErrorHandling.printError(ctx, String.format("Operation \'%s\' not permitted between types \"%s\" and \"%s\".", operation, op1Type, op2Type));
-               return false;
-            }
-
-            // Com um real envolvido, resultado também o é
-            if (op1Type == realType || op2Type == realType) {
-               resType = realType;
-            }
-
-            // Se o primeiro elemento é um ângulo, resultado também o é
-            if (op1Type == angleType) {
-               resType = angleType;
-            }
-            break;
-         case "%":
-            // Apenas inteiros permitidos aqui
-            if (op1Type != integerType || op2Type != integerType) {
-               ErrorHandling.printError(ctx, String.format("Operation \'%s\' not permitted between types \"%s\" and \"%s\".", operation, op1Type, op2Type));
-               return false;
-            }
-            break;
+      if (t1.equals(angleType) || t2.equals(angleType)) {
+         // ângulo */ número  => ângulo
+         resType = angleType;
+      } else if (t1.equals(realType) || t2.equals(realType)) {
+         resType = realType;
       }
 
       type.put(ctx, resType);
       return true;
+
    }
    
    @Override public Boolean visitLogicalAnd(mus2Parser.LogicalAndContext ctx) {
@@ -875,55 +995,83 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
    // TODO: operações com pontos
-   @Override public Boolean visitAddSub(mus2Parser.AddSubContext ctx) {
-      // Visitar os operandos
-      if (!visit(ctx.op1)) { return false; }
-      if (!visit(ctx.op2)) { return false; }  
-
-      // Obter tipos das expressões
-      String operation = ctx.op.getText();
-      Type op1Type = type.get(ctx.op1);
-      Type op2Type = type.get(ctx.op2);
-
-      // Permite duas strings, ou dois subtipos de real
-      if ((!op1Type.subtype(realType) || !op2Type.subtype(realType) && (op1Type != stringType && op2Type != stringType))) {
-         ErrorHandling.printError(ctx, String.format("Operation \'%s\' not permitted between types \"%s\" and \"%s\".", operation, op1Type, op2Type));
-         return false;
-      }
-
-      Type resType = integerType;
+   @Override
+   public Boolean visitAddSub(mus2Parser.AddSubContext ctx) {
       
-      // Concatenação de strings
-      if (op1Type == stringType && op2Type == stringType) {
-         if (operation.equals("+")) {
-            resType = stringType;
-         } else {
-            ErrorHandling.printError(ctx, String.format("Operation \'%s\' not permitted between types \"%s\" and \"%s\".", operation, op1Type, op2Type));
-            return false;
+      // 1. Visitar operandos e obter tipos                           *
+      
+      if (!visit(ctx.op1) || !visit(ctx.op2)) return false;
+
+      String operation = ctx.op.getText();   // "+" ou "-"
+      Type t1 = type.get(ctx.op1);
+      Type t2 = type.get(ctx.op2);
+
+
+      // 2. CASOS ENVOLVENDO POINT                                   *
+      
+      boolean t1Point = t1.equals(pointType);
+      boolean t2Point = t2.equals(pointType);
+
+      if (t1Point || t2Point) {
+         // 2.1 point ± point
+         if (t1Point && t2Point) {
+               type.put(ctx, pointType);
+               return true;
          }
-      }
-      
-      // Tirando concatenação, '+' e '-' seguem as mesmas regras
-
-      // Soma/subtração de um número a um ângulo não faz sentido
-      if ((op1Type == angleType && op2Type != angleType) || (op1Type != angleType && op2Type == angleType)) {
-         ErrorHandling.printError(ctx, String.format("Operation \'%s\' not permitted between types \"%s\" and \"%s\".", operation, op1Type, op2Type));
+         // 2.2 point ± num  OU  num ± point      ---------- Descomentar se for aceite!
+         /* if ((t1Point && isScalarForPoint(t2)) ||
+            (t2Point && isScalarForPoint(t1))) {
+            type.put(ctx, pointType);
+            return true;
+         } */
+         // 2.3 Qualquer outro é erro
+         ErrorHandling.printError(ctx,
+               String.format("Operação '%s' não permitida entre tipos \"%s\" e \"%s\".",
+                           operation, t1, t2));
          return false;
       }
+
       
-      // Se ambos ângulos, resultado é um ângulo
-      if (op1Type == angleType && op2Type == angleType) {
-         resType = angleType;
+      //* 3. CASO ESPECÍFICO: Concatenação de strings                  *
+      
+      if (t1.equals(stringType) && t2.equals(stringType)) {
+         if (operation.equals("+")) {
+               type.put(ctx, stringType);
+               return true;
+         }
+         ErrorHandling.printError(ctx,
+               String.format("Operação '%s' não permitida entre strings.", operation));
+         return false;
       }
 
-      // Com um real envolvido, resultado também o é
-      if (op1Type == realType || op2Type == realType) {
-         resType = realType;
+      
+      //* 4. ÂNGULOS: só faz sentido somar/subtrair dois ângulos       *
+      
+      if (t1.equals(angleType) ^ t2.equals(angleType)) {           // XOR
+         ErrorHandling.printError(ctx,
+               String.format("Operação '%s' não permitida entre \"%s\" e \"%s\".",
+                           operation, t1, t2));
+         return false;
+      }
+      if (t1.equals(angleType) && t2.equals(angleType)) {
+         type.put(ctx, angleType);
+         return true;
+      }
+      
+      //* 5. RESTO: Números (integer / real)                          *
+      
+      if (!t1.subtype(realType) || !t2.subtype(realType)) {
+         ErrorHandling.printError(ctx,
+               String.format("Operação '%s' não permitida entre \"%s\" e \"%s\".",
+                           operation, t1, t2));
+         return false;
       }
 
-      type.put(ctx, resType);
+      // Se algum operando é real, resultado é real; caso contrário integer
+      type.put(ctx, (t1.equals(realType) || t2.equals(realType)) ? realType : integerType);
       return true;
    }
+
 
    @Override public Boolean visitBitShift(mus2Parser.BitShiftContext ctx) {
       // Visitar os operandos
@@ -1088,7 +1236,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
-   @Override public Boolean visitMemberAccess(mus2Parser.MemberAccessContext ctx) { // TODO: definir type
+   @Override public Boolean visitMemberAccess(mus2Parser.MemberAccessContext ctx) {
       if (!visit(ctx.member())) { return false; }
 
       String id = ctx.NAME().getText();
@@ -1453,7 +1601,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
+   
    // Cria uma nova tabela de símbolos que é 'filha' da atual
    private void symbolTableDown() {
       symbolTable = new SymbolTable(symbolTable);
@@ -1501,8 +1649,17 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
       return true;
    }
+   private boolean isNumeric(Type t) {
+    return t.equals(integerType) || t.equals(realType) || t.equals(angleType);
+   }
 
+   private boolean isPoint(Type t) {
+    return t.equals(pointType);
+   }
 
+   private boolean isScalarForPoint(Type t) {
+      return t.equals(integerType) || t.equals(realType);   // ***sem angle***
+   }
 
 
 

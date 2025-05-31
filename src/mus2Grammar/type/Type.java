@@ -1,9 +1,15 @@
 package type;
+
+import java.util.HashSet;
+import java.util.Set;
+
 public abstract class Type {
     protected final String name;
+    protected Set<Type> castableTypes;
 
-    protected Type(String name) {
+    protected Type(String name, Type... castableTypes) {
         this.name = name;
+        this.castableToTypes = new HashSet<>(castableTypes);
     }
     
     public String name()  {
