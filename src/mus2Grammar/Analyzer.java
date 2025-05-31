@@ -591,12 +591,21 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
 	@Override public Boolean visitNumExprCast(mus2Parser.NumExprCastContext ctx) {
-      if (!visit(ctx.dataType())) {
-         return false;
-      }
-      if (!visit(ctx.expr())) {
-         return false;
-      }
+      // Tipos que print permite
+      final Set<Type> isolatedTypes = new HashSet<>();
+      isolatedTypes.add(sceneType);    isolatedTypes.add(new ListType());
+      isolatedTypes.add(pointType);    isolatedTypes.add(poseType);
+   private Type booleanType = new BooleanType();
+   private Type pointType = new PointType();
+   private Type poseType = new PoseType();
+   private Type targetType = new TargetType();
+   private Type beaconType = new BeaconType();
+   private Type wallType = new WallType();
+   private Type listType = new ListType();
+      
+      if (!visit(ctx.dataType())) { return false; }
+      if (!visit(ctx.expr())) { return false; }
+      
       Type castType = type.get(ctx.dataType());
       Type valueType = type.get(ctx.expr());
    
@@ -1088,7 +1097,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
-   @Override public Boolean visitMemberAccess(mus2Parser.MemberAccessContext ctx) { // TODO: definir type
+   @Override public Boolean visitMemberAccess(mus2Parser.MemberAccessContext ctx) {
       if (!visit(ctx.member())) { return false; }
 
       String id = ctx.NAME().getText();
