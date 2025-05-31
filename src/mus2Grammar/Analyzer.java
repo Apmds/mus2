@@ -1018,12 +1018,12 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
                type.put(ctx, pointType);
                return true;
          }
-         // 2.2 point ± num  OU  num ± point  
-         if ((t1Point && isScalarForPoint(t2)) ||
+         // 2.2 point ± num  OU  num ± point      ---------- Descomentar se for aceite!
+         /* if ((t1Point && isScalarForPoint(t2)) ||
             (t2Point && isScalarForPoint(t1))) {
             type.put(ctx, pointType);
             return true;
-         }
+         } */
          // 2.3 Qualquer outro é erro
          ErrorHandling.printError(ctx,
                String.format("Operação '%s' não permitida entre tipos \"%s\" e \"%s\".",
