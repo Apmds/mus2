@@ -44,6 +44,7 @@ fi
 #--------------------------
 # Save current directory
 ORIGINAL_DIR="$(pwd)"
+OUTPUT_FILE="${ORIGINAL_DIR}/${SOURCE_FILE%.*}.cpp"
 
 # Move to required subdirectory (replace 'compiler' with your actual subfolder)
 cd "mus2Grammar" || {
@@ -52,17 +53,19 @@ cd "mus2Grammar" || {
 }
 
 # Run the ANTLR4 compiler from within the required subfolder
-java "mus2Main.java" "$ORIGINAL_DIR/$SOURCE_FILE"
+java "mus2Main.java" "$ORIGINAL_DIR/$SOURCE_FILE" > "$OUTPUT_FILE"
 STATUS=$?
 
 # Return to the original directory
 cd "$ORIGINAL_DIR" || exit 1STATUS=$?
 
 if [[ $STATUS -eq 0 ]]; then
-    GENERATED_FILE="${SOURCE_FILE%.*}.cpp"  # Assumes output file ends with .out
-    echo "Compilation successful: $GENERATED_FILE"
+    echo "Compilation successful: $OUTPUT_FILE"
     exit 0
 else
     echo "Compilation failed with status $STATUS."
+    # Optionally remove incomplete output
+    rm -f "$OUTPUT_FILE"
     exit $STATUS
 fi
+
