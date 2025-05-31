@@ -580,14 +580,25 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
 	@Override public Boolean visitPointDistance(mus2Parser.PointDistanceContext ctx) {
-      boolean res = true;
-      // Visitar ambos os points
-      for (mus2Parser.PointContext point : ctx.point()) {
-         res = res && visit(point);
+      boolean ok = true;
+      for (mus2Parser.PointContext p : ctx.point()) {
+         ok &= visit(p);
       }
-      type.put(ctx, pointType);
+      if (!ok) return false;          // já houve erro nalgum literal/expr-point
 
-      return res;
+      // 2. Verificar tipos
+      Type t1 = type.get(ctx.point(0));
+      Type t2 = type.get(ctx.point(1));
+
+      if (!t1.equals(pointType) || !t2.equals(pointType)) {
+         ErrorHandling.printError(ctx,
+               "<-> expects two points, got " + t1.name() + " and " + t2.name());
+         return false;
+      }
+
+      // 3. Resultado é um número real (distância)
+      type.put(ctx, realType);
+      return true;
    }
 
 	@Override public Boolean visitNumExprCast(mus2Parser.NumExprCastContext ctx) {
@@ -1462,7 +1473,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
    ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
+   
    // Cria uma nova tabela de símbolos que é 'filha' da atual
    private void symbolTableDown() {
       symbolTable = new SymbolTable(symbolTable);
