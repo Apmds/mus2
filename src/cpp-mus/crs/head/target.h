@@ -20,10 +20,10 @@ public:
 
     // getters
     int getId() const;
-    point getPosition();
+    point getPosition() const;
     float getX() const;
     float getY() const;
-    [[nodiscard]] float getRadius();
+    [[nodiscard]] float getRadius() const;
     [[nodiscard]] std::string toString() const;
 
     // destructor

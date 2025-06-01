@@ -44,6 +44,7 @@ bodyContent:
 bodyLine:
 	   connectCall
 	|  printCall
+	|  export
     |  waitCall
     |  ledCall
     |  varDec
@@ -286,3 +287,10 @@ infraredCall:
 
 bumperCall:
     BUMPER SENSE;
+    
+export:
+    EXPORT NAME TO filetype;
+    
+filetype:
+  XML #XMLFileType
+  ;

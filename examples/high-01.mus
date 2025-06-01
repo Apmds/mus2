@@ -1,0 +1,27 @@
+/****************************************************************/
+
+// definition of a new behavior, with 1 input parameter
+behavior gotoBeacon:
+   	input integer bn ; // default value for beacon number
+	output real res;
+
+	res := real (bn) + real(bn);
+
+    var string fname = read "Insert scene file path";
+    var scene theScene = load fname;
+
+    export theScene to xml;
+
+end
+
+/****************************************************************/
+
+agent :
+
+    connect;
+
+    run gotoBeacon with bn = 12 to xpto;
+    turn visiting led on;
+    turn visiting led off;
+    turn finish led on;
+end

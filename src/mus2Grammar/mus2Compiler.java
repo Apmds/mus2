@@ -670,6 +670,25 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       return module;
    }
 
+   @Override public ST visitExport(mus2Parser.ExportContext ctx){
+      ST ftype = visit(ctx.filetype());
+
+      String name = ctx.NAME().getText();
+      // check if it is a alais
+      if ( alias.contains(name) ){
+         name = name + "()";
+      }
+
+      ST module = stg.getInstanceOf("export");
+      module.add("name",name);
+      module.add("ftype",ftype);
+      return module;
+   }
+
+   @Override public ST visitXMLFileType(mus2Parser.XMLFileTypeContext ctx ){
+      return new ST (ctx.getText().toUpperCase());
+   }
+
    @Override public ST visitNumExprOpPoint(mus2Parser.NumExprOpPointContext ctx) {
       lastValCall_type = tys.OBJ;
 

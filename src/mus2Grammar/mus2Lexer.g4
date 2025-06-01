@@ -1,6 +1,8 @@
 lexer grammar mus2Lexer;
 
 // KEYWORDS
+XML: 'xml';
+EXPORT: 'export';
 LOAD: 'load' ;
 READ: 'read' ;
 OUTPUT: 'output';

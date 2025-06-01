@@ -4,10 +4,10 @@
 
 #include "../head/target.h"
 
-point target::getPosition(){
+point target::getPosition() const{
     return this->p;
 }
-float target::getRadius(){
+float target::getRadius() const{
     return this->radius;
 }
 int target::getId() const {

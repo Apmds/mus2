@@ -7,6 +7,7 @@ import type.BehaviorType;
 
 public class BehaviorSymbol<T extends Type> extends Symbol<String> {
     private List<InputSymbol<?>> inputs;
+    private OutputSymbol<?> output = null;
     private T returnType;
 
     public BehaviorSymbol(String name) { // Como BehaviorSymbol não tem tipo de retorno por enquanto, assume-se que tem tipo String (devia ser tipo void)
@@ -18,6 +19,9 @@ public class BehaviorSymbol<T extends Type> extends Symbol<String> {
     public void addInput(InputSymbol<?> input) {
         inputs.add(input);
     }
+    public void setOutput(OutputSymbol<?> output){ this.output = output;}
+
+    public OutputSymbol<?> output(){ return this.output;};
 
     public List<InputSymbol<?>> inputs() {
         return inputs;

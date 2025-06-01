@@ -112,6 +112,10 @@ varArg(dtype,name,content) ::=<<
 <typeValue(dtype)> <name> <if(content)> =  <content><endif>
 >>
 
+export(name, ftype) ::= <<
+<name>.export2(scene::ftypes::<ftype>, "<name>");
+>>
+
 varDec(type, dtype, name, content) ::= <<
 <type> <typeValue(dtype)> <name><if(content)>= <content><endif>;
 >>

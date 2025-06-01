@@ -9,6 +9,7 @@ import org.antlr.v4.runtime.tree.TerminalNode;
 
 import error.ErrorHandling;
 import member.*;
+import org.stringtemplate.v4.ST;
 import symbol.*;
 import type.*;
 
@@ -135,6 +136,9 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       for (mus2Parser.InputDefContext inputDef : ctx.inputDef()) {
          res = res && visit(inputDef);
       }
+      if ( ctx.outputDef() != null ){
+         res = res && visit(ctx.outputDef());
+      }
       
       res = res && visit(ctx.body());
       // Sair do contexto do comportamento
@@ -197,7 +201,12 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    @Override public Boolean visitConnectCall(mus2Parser.ConnectCallContext ctx) {
       // Comportamento atual hardcoded
       currentCalledBehavior = (BehaviorSymbol<?>) symbolTable.getSymbol("connect");
-      return visit(ctx.withCall());
+
+      if (ctx.withCall() != null ) {
+         return visit(ctx.withCall());
+      }
+
+      return true;
    }
 
 	@Override public Boolean visitDec(mus2Parser.DecContext ctx) {
@@ -424,6 +433,40 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
+   @Override public Boolean visitOutputDef(mus2Parser.OutputDefContext ctx) {
+      if (currentCreatedBehavior.name().equals("agent")) {
+         ErrorHandling.printError(ctx, "Outputs cannot be defined in the \"agent\" behavior!");
+         return false;
+      }
+
+      visit(ctx.dataType());
+      Type dataType = type.get(ctx.dataType());
+
+      // Se há valor definido, testar se há compatibilidade
+      if (ctx.expr() != null) {
+         if (!visit(ctx.expr())) { return false; }
+
+         if (type.get(ctx.expr()).subtype(dataType)) {
+            ErrorHandling.printError(ctx, String.format("Incompatible types \"%s\" and \"%s\".", type.get(ctx.expr()), dataType));
+            return false;
+         }
+      }
+
+      // Criar e adicionar symbol à tabela e à definição do comportamento atual
+      String name = ctx.NAME().getText();
+      OutputSymbol<?> symbol = new OutputSymbol<>(name, dataType);
+      symbolTable.put(name, symbol);
+      currentCreatedBehavior.setOutput(symbol);
+
+      // Input já tem valor pré-definido
+      if (ctx.expr() != null) {
+         symbol.setValueDefined(true);
+      }
+
+      return true;
+
+   }
+
    @Override public Boolean visitInputDef(mus2Parser.InputDefContext ctx) {
       // Verificar se input está a ser definido no agent
       if (currentCreatedBehavior.name().equals("agent")) {
@@ -437,7 +480,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          ErrorHandling.printError(ctx, "\"" + name + "\" was already defined!");
          return false;
       }
-
 
       visit(ctx.dataType());
       Type dataType = type.get(ctx.dataType());
@@ -1098,6 +1140,8 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
    */
+   
+   
 
    @Override public Boolean visitExprPose(mus2Parser.ExprPoseContext ctx) {
       if (!visit(ctx.pose())) { return false; }
@@ -1429,8 +1473,10 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       }
       
       if (ctx.TO() != null){
-          // TODO: if there is a TO then the behavior must return something
-          int i = 0;
+          if ( currentCalledBehavior.output() == null ){
+             ErrorHandling.printError(ctx, String.format("Behavior \"%s\" has is of type void and cannot be assigned to a variable", currentCreatedBehavior.name()));
+             return false;
+          }
       }
       
       return visit(ctx.withCall());
@@ -1633,6 +1679,25 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
    @Override public Boolean visitBumperCall(mus2Parser.BumperCallContext ctx) {
       type.put(ctx, booleanType);
+      return true;
+   }
+   
+   @Override public Boolean visitExport(mus2Parser.ExportContext ctx){
+      // just need to verify that the var is defined and it is a  scene
+
+      String id = ctx.NAME().getText();
+
+      if (!idDefined(ctx, id, true)) {
+         return false;
+      }
+
+      // veridy var tupe
+      Symbol<?> symbol = symbolTable.getSymbol(id);
+      if (symbolTable.getSymbol(id).type() != sceneType) {
+         ErrorHandling.printError(ctx, String.format("Identifier \"%s\" should have \"scene\" type here, got %s", id, symbol.type()));
+         return false;
+      }
+
       return true;
    }
    

@@ -4,10 +4,10 @@
 
 #include "../head/beacon.h"
 
-float beacon::getHeight() {
+float beacon::getHeight() const{
     return this->height;
 }
-point beacon::getPosition(){ return this->p; }
+point beacon::getPosition() const { return this->p; }
 int beacon::getId() const {
     return this->id;
 }

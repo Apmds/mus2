@@ -5,6 +5,8 @@
 #include "../head/scene.h"
 #include <stdexcept>
 #include <iostream>
+#include <fstream>
+#include <filesystem>
 
 // Builder Class Implementation
 /*
@@ -33,6 +35,17 @@ void scene::builder::addBeacon(beacon& t) {
  */
 void scene::builder::addWall(wall w) {
     walls_.push_back(w);
+}
+
+wall scene::getWall(const int i) const {
+    if (i < 0 || i >= ws.size()) {
+        throw std::out_of_range("Index out of range");
+    }
+    return ws[i];
+}
+
+std::vector<wall> scene::getWalls() const {
+    return ws;
 }
 
 /*
@@ -75,7 +88,6 @@ pose scene::getSpot(const int i) const {
     }
     return ss[i];
 }
-
 std::string scene::toString() const {
 
     std::string result = "Scene:\n";
@@ -102,3 +114,51 @@ std::string scene::toString() const {
 }
 
 
+
+void scene::export2(scene::ftypes ft, std::string sceneName) const {
+    if (ft == scene::ftypes::XML) {
+        std::string xmlOutput = "<scene Name=\"" + sceneName + ">\n";
+
+        // Export beacons
+        for (const auto& b : bs) {
+            xmlOutput += "\t<Beacon X=\"" + std::to_string(b.getPosition().getX()) +
+                         "\" Y=\"" + std::to_string(b.getPosition().getY()) +
+                         "\" Height=\"" + std::to_string(b.getHeight()) + "\"/>\n";
+        }
+
+        // Export targets
+        for (const auto& t : ts) {
+            xmlOutput += "\t<Target X=\"" + std::to_string(t.getPosition().getX()) +
+                         "\" Y=\"" + std::to_string(t.getPosition().getY()) +
+                         "\" Radius=\"" + std::to_string(t.getRadius()) + "\"/>\n";
+        }
+
+        // Export walls
+        for (const auto& w : ws) {
+            xmlOutput += "\t<Wall Height=\"" + std::to_string(w.getHeight()) + "\">\n";
+
+            // Export corners of the wall
+            for (const auto& corner : w.getCorners()) {
+                xmlOutput += "\t\t<Corner X=\"" + std::to_string(corner.getX()) +
+                             "\" Y=\"" + std::to_string(corner.getY()) + "\"/>\n";
+            }
+
+            xmlOutput += "\t</Wall>\n";
+        }
+
+        xmlOutput += "</scene>\n";
+        
+        std::string filename = sceneName + ".xml";
+        std::ofstream outFile(filename);
+        if (outFile.is_open()) {
+            outFile << xmlOutput;
+            outFile.close();
+            
+            // Get the absolute path and print it
+            std::filesystem::path absolutePath = std::filesystem::absolute(filename);
+            std::cout << "XML file saved at: " << absolutePath.string() << std::endl;
+        } else {
+            std::cerr << "Failed to create file: " << filename << std::endl;
+        }
+    }
+}

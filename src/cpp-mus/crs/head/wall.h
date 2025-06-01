@@ -19,7 +19,7 @@ public:
         : corners(std::move(c)), height(h) {}
 
     [[nodiscard]] float getHeight() const;
-    std::vector<point> getCorners();
+    std::vector<point> getCorners() const;
     [[nodiscard]] std::string toString() const;
 
     // destructor

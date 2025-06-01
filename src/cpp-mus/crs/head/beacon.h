@@ -22,8 +22,8 @@ public:
 
     // getters
     int getId() const;
-    float getHeight();
-    point getPosition();
+    float getHeight() const;
+    point getPosition() const;
     float getX() const;
     float getY() const;
     [[nodiscard]] std::string toString() const;

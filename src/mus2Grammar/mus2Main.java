@@ -42,11 +42,11 @@ public class mus2Main {
 
          // analize
          Analyzer visitor0 = new Analyzer();
-         if (visitor0.visit(tree)) {
-            //System.out.println("Não houve erros!");
-         } else {
-            System.exit(1);
+         if (!visitor0.visit(tree)) {
+             System.out.println("Error encontrados no analisador!!");
+             System.exit(1);
          }
+
 
          // compile
          mus2Compiler compiler = new mus2Compiler();
@@ -56,9 +56,6 @@ public class mus2Main {
          java.io.FileWriter fileWriter = new java.io.FileWriter(outputFileName);
          fileWriter.write(code.render());
          fileWriter.close();
-
-         //System.out.println("Compilation successful! Output written to " + outputFileName);
-
 
 	   //System.out.println(code.render());
 	}

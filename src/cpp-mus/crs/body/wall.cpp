@@ -5,7 +5,7 @@
 #include "../head/wall.h"
 
 float wall::getHeight() const{ return this->height;}
-std::vector<point> wall::getCorners(){ return this->corners;}
+std::vector<point> wall::getCorners() const { return this->corners;}
 
 std::string wall::toString() const {
     std::string result = "height: " + std::to_string(this->height) + "\n";
