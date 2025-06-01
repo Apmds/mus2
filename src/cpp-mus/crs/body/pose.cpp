@@ -13,6 +13,13 @@ point pose::getPosition() const {
     return this->p;
 }
 
+float pose::getX() const {
+    return this->p.getX();
+}
+float pose::getY() const {
+    return this->p.getY();
+}
+
 angle pose::getheading() const {
     return this->heading;
 }

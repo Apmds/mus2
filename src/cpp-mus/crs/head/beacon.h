@@ -23,6 +23,8 @@ public:
     int getId() const;
     float getHeight();
     point getPosition();
+    float getX() const;
+    float getY() const;
     [[nodiscard]] std::string toString() const;
     // destructor
     virtual ~beacon() = default;

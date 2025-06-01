@@ -20,6 +20,8 @@ public:
     : p(p_), heading(angle(f_)){}
 
     // getters
+    float getX() const;
+    float getY() const;
     [[nodiscard]] point getPosition()const ;
     [[nodiscard]] angle getheading()const;
 

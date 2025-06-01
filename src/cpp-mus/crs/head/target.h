@@ -20,6 +20,8 @@ public:
     // getters
     int getId() const;
     point getPosition();
+    float getX() const;
+    float getY() const;
     [[nodiscard]] float getRadius();
     [[nodiscard]] std::string toString() const;
 
