@@ -1700,7 +1700,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          return false;
       }
       
-      return castingTable.get(t1).contains(t2);
+      return t1.equals(t2) || castingTable.get(t1).contains(t2);
    }
 
 
