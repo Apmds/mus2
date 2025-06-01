@@ -1536,9 +1536,13 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return res;
    }
 
-   // TODO: provavelmente reescrever
-   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
    @Override public Boolean visitTargetSense(mus2Parser.TargetSenseContext ctx) {
+      if (!visit(ctx.expr())) { return false; }
+      if (integerType.subtype(type.get(ctx.expr()))) {
+         ErrorHandling.printError(ctx, String.format("Type \"%s\" is incompatible with \"%s\".", integerType, type.get(ctx.expr())));
+         return false;
+      }
+      
       type.put(ctx, booleanType);
       return true;
    }
@@ -1559,7 +1563,13 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
    @Override public Boolean visitInfraredCall(mus2Parser.InfraredCallContext ctx) {
-      type.put(ctx, integerType);
+      if (!visit(ctx.expr())) { return false; }
+      if (integerType.subtype(type.get(ctx.expr()))) {
+         ErrorHandling.printError(ctx, String.format("Type \"%s\" is incompatible with \"%s\".", integerType, type.get(ctx.expr())));
+         return false;
+      }
+
+      type.put(ctx, realType);
       return true;
    }
 
@@ -1567,7 +1577,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       type.put(ctx, booleanType);
       return true;
    }
-   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
    
    // Cria uma nova tabela de símbolos que é 'filha' da atual
    private void symbolTableDown() {

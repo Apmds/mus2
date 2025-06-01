@@ -267,7 +267,7 @@ foreachCall:
 ;
 
 targetCall:
-    TARGET INTEGERV SENSE      #TargetSense
+    TARGET expr SENSE      #TargetSense
   | TARGET COUNT                #TargetCount
     ;
 
