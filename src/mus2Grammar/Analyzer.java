@@ -1,4 +1,7 @@
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import org.antlr.v4.runtime.ParserRuleContext;
@@ -26,6 +29,24 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    private Type beaconType = new BeaconType();
    private Type wallType = new WallType();
    private Type listType = new ListType();
+
+   // Tabela com o casting correto
+   private Map<Type, Set<Type>> castingTable = new HashMap<>();
+   public Analyzer() {
+      super();
+      castingTable.put(stringType, Set.of(integerType, realType, angleType, pointType, poseType));
+      castingTable.put(sceneType, Set.of(stringType));
+      castingTable.put(integerType, Set.of(realType, angleType, stringType));
+      castingTable.put(realType, Set.of(angleType, integerType, stringType));
+      castingTable.put(angleType, Set.of(realType, integerType, stringType));
+      castingTable.put(booleanType, Set.of(stringType));
+      castingTable.put(pointType, Set.of(stringType));
+      castingTable.put(poseType, Set.of(stringType));
+      castingTable.put(targetType, Set.of(stringType));
+      castingTable.put(beaconType, Set.of(stringType));
+      castingTable.put(wallType, Set.of(stringType));
+      castingTable.put(listType, Set.of(stringType));
+   }
 
    // Members
    private Member xMember = new XMember();
@@ -419,6 +440,11 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       visit(ctx.dataType());
       Type dataType = type.get(ctx.dataType());
 
+      // Input já tem valor pré-definido
+      if (ctx.expr() != null) {
+
+      }
+
       // Criar e adicionar symbol à tabela e à definição do comportamento atual
       InputSymbol<?> symbol = new InputSymbol<>(name, dataType);
       symbolTable.put(name, symbol);
@@ -616,7 +642,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       Type castType  = type.get(ctx.dataType());   // tipo para onde queremos converter
       Type valueType = type.get(ctx.expr());       // tipo actual da expressão
       
-      if (!valueType.castableTo(castType)) {
+      if (!isCastableTo(valueType, castType)) {
          ErrorHandling.printError(ctx, String.format("Cannot cast from \"%s\" to \"%s\".", valueType, castType));
          return false;
       }
@@ -1650,7 +1676,19 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return t.equals(integerType) || t.equals(realType);   // ***sem angle***
    }
 
-
+   // True se t2(t1) é possível
+   private boolean isCastableTo(Type t1, Type t2) {
+      // Listas são castable se os 'of' são castable
+      if ((t1 instanceof ListType) && (t2 instanceof ListType)) {
+         return isCastableTo(((ListType)t1).getOfType(), ((ListType)t2).getOfType());
+      }
+      
+      if (castingTable.get(t1) == null || castingTable.get(t2) == null) {
+         return false;
+      }
+      
+      return castingTable.get(t1).contains(t2);
+   }
 
 
 

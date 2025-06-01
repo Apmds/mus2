@@ -23,6 +23,20 @@ public class BehaviorSymbol<T extends Type> extends Symbol<String> {
         return inputs;
     }
 
+    public int numberOfInputs() {
+        return inputs.size();
+    }
+
+    public int numberOfPredefinedInputs() {
+        int res = 0;
+        for (InputSymbol<?> inputSymbol : inputs) {
+            if (inputSymbol.valueDefined()) {
+                res++;
+            }
+        }
+        return res;
+    }
+
     public T returnType() {
         return returnType;
     }
