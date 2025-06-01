@@ -517,7 +517,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       }
       */
       
-      type.put(ctx, pointType);
+      type.put(ctx, symbolTable.getSymbol(id).type());
       return true;
    }
 	
@@ -526,7 +526,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          return false;
       }
       
-      type.put(ctx, pointType);
+      type.put(ctx, type.get(ctx.memberAccess()));
       return true;
    }
 	
@@ -578,6 +578,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          return false;
       }
 
+      type.put(ctx, symbolTable.getSymbol(id).type());
       return true;
    }
 	
@@ -586,7 +587,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          return false;
       }
       
-      type.put(ctx, poseType);
+      type.put(ctx, type.get(ctx.memberAccess()));
       return true;
    }
    
@@ -682,6 +683,8 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       if (!visit(listExpr)) {return false;}
       if (!visit(accessExpr)) {return false;}
 
+      System.out.println(type.get(listExpr));
+      System.out.println(listExpr.getText());
       if (!(type.get(listExpr).equals(listType))) {
          ErrorHandling.printError(ctx, String.format("Can only access elements of list type, got %s.", type.get(listExpr)));
          return false;
@@ -1230,6 +1233,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          lastType = memberMember.type();
       }
 
+      System.out.println("LAST TPYE: " + lastType);
       type.put(ctx, lastType);
       return true;
    }

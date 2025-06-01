@@ -35,6 +35,14 @@ public class ListType extends Type {
     }
 
     @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = super.hashCode();
+        result = prime * result + ((of == null) ? 0 : of.hashCode());
+        return result;
+    }
+    
+    @Override
     public boolean equals(Object obj) {         // Compara também o 'of'
         if (this == obj)
             return true;
