@@ -39,6 +39,8 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    private Member beaconsMember = new BeaconsMember();
    private Member targetsMember = new TargetsMember();
    private Member spotsMember = new SpotsMember();
+   private Member radiusMember = new RadiusMember();
+   private Member heightMember = new HeightMember();
 
    private SymbolTable symbolTable = new SymbolTable();
    private ParseTreeProperty<Type> type = new ParseTreeProperty<>();
@@ -1221,6 +1223,16 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
             break;
          case "spots":
             member.put(ctx, spotsMember);
+            break;
+         case "radius":
+            member.put(ctx, radiusMember);
+            break;
+         case "height":
+            member.put(ctx, heightMember);
+            break;
+         default:
+            System.err.println("[\033[0;31m ERROR \033[0m]: " + ctx.getChild(0).getText() + " member unknown, defaulting to \"x\"...");
+            member.put(ctx, xMember);
             break;
       }
       

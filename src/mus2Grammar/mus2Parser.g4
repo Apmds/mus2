@@ -204,6 +204,8 @@ member:
   | BEACONS
   | TARGETS
   | SPOTS
+  | RADIUS
+  | HEIGHT
   ;
 
 dataType:

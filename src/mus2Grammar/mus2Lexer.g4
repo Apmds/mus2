@@ -110,6 +110,8 @@ CORNERS: 'corners';
 BEACONS: 'beacons';
 TARGETS: 'targets';
 SPOTS: 'spots';
+RADIUS: 'radius';
+HEIGHT: 'height';
 
 
 // data types - format
