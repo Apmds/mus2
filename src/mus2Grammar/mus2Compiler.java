@@ -481,7 +481,6 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       ST st = new ST("<sg><val>");
       st.add("sg", ctx.op.getText());
       st.add("val", val);
-
       return st;
    }
 
@@ -679,10 +678,10 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitAtan(mus2Parser.AtanContext ctx) {
-      ST val = visit(ctx.expr());
+      ST name = visit(ctx.expr());
       ST module = stg.getInstanceOf("pointAtan");
       lastValCall_type = tys.NUM;
-      module.add("val",val);
+      module.add("name",name);
       return module;
    }
 
