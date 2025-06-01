@@ -51,18 +51,11 @@ public class ListType extends Type {
         if (getClass() != obj.getClass())
             return false;
 
-        if (this.of instanceof AnyType) {       // Quando 'of' é anytype, não contar na comparação
+        ListType other = (ListType) obj;
+        if (this.of instanceof AnyType || other.of instanceof AnyType) {       // Quando 'of' é anytype, não contar na comparação
             return true;
         }
 
-        ListType other = (ListType) obj;
-        if (of == null) {
-            if (other.of != null)
-                return false;
-        } else if (of instanceof AnyType) {     // Quando 'of' é anytype, não contar na comparação
-            return true;
-        } else if (!of.equals(other.of))
-            return false;
-        return true;
+        return of.equals(other.of);
     }
 }

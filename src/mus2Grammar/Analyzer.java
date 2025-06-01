@@ -683,8 +683,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       if (!visit(listExpr)) {return false;}
       if (!visit(accessExpr)) {return false;}
 
-      System.out.println(type.get(listExpr));
-      System.out.println(listExpr.getText());
       if (!(type.get(listExpr).equals(listType))) {
          ErrorHandling.printError(ctx, String.format("Can only access elements of list type, got %s.", type.get(listExpr)));
          return false;
@@ -990,9 +988,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
             return true;
          } */
          // 2.3 Qualquer outro é erro
-         ErrorHandling.printError(ctx,
-               String.format("Operação '%s' não permitida entre tipos \"%s\" e \"%s\".",
-                           operation, t1, t2));
+         ErrorHandling.printError(ctx, String.format("Operação '%s' não permitida entre tipos \"%s\" e \"%s\".", operation, t1, t2));
          return false;
       }
 
@@ -1001,21 +997,24 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       
       if (t1.equals(stringType) && t2.equals(stringType)) {
          if (operation.equals("+")) {
-               type.put(ctx, stringType);
-               return true;
+            type.put(ctx, stringType);
+            return true;
          }
-         ErrorHandling.printError(ctx,
-               String.format("Operação '%s' não permitida entre strings.", operation));
+         ErrorHandling.printError(ctx, String.format("Operação '%s' não permitida entre strings.", operation));
          return false;
       }
 
+      // 3.1 Cast implicito para string
+      if (t1.equals(stringType) && isCastableTo(t2, t1)) {
+         type.put(ctx, stringType);
+         return true;
+      }
       
       //* 4. ÂNGULOS: só faz sentido somar/subtrair dois ângulos       *
       
       if (t1.equals(angleType) ^ t2.equals(angleType)) {           // XOR
          ErrorHandling.printError(ctx,
-               String.format("Operação '%s' não permitida entre \"%s\" e \"%s\".",
-                           operation, t1, t2));
+               String.format("Operação '%s' não permitida entre \"%s\" e \"%s\".", operation, t1, t2));
          return false;
       }
       if (t1.equals(angleType) && t2.equals(angleType)) {
@@ -1027,8 +1026,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       
       if (!t1.subtype(realType) || !t2.subtype(realType)) {
          ErrorHandling.printError(ctx,
-               String.format("Operação '%s' não permitida entre \"%s\" e \"%s\".",
-                           operation, t1, t2));
+               String.format("Operação '%s' não permitida entre \"%s\" e \"%s\".", operation, t1, t2));
          return false;
       }
 
@@ -1233,7 +1231,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          lastType = memberMember.type();
       }
 
-      System.out.println("LAST TPYE: " + lastType);
       type.put(ctx, lastType);
       return true;
    }
@@ -1520,8 +1517,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
    @Override public Boolean visitIfCall(mus2Parser.IfCallContext ctx) {
-      // TODO: Reescrever (descer e suber a tabela)
-
       // Visit the condition expression
       if (!visit(ctx.expr(0))) {
          return false;
@@ -1533,12 +1528,16 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       }
 
       // Visit the body and else ifs
+      symbolTableDown();
       boolean res = visit(ctx.body(0));
-      
+      symbolTableUp();
+
       for (int i = 1; i < ctx.expr().size() - 1; i++) {
          if (!visit(ctx.expr(i))) { return false; }
+         symbolTableDown();
          res = res && visit(ctx.body(i));
-      
+         symbolTableUp();
+
          condType = type.get(ctx.expr(i));
          if (!condType.equals(booleanType)) {
             ErrorHandling.printError(ctx, "else if condition must be a boolean expression, got " + condType.name());
@@ -1568,7 +1567,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       ListType exprListType = (ListType) exprType;
 
       String id = ctx.NAME().getText();
-      boolean definedInForeach = !idDefined(ctx, id, true); // True se a variável foi definida só neste loop
+      boolean definedInForeach = !symbolTable.containsIdFull(id); // True se a variável foi definida só neste loop
 
       if (!definedInForeach && !symbolTable.getSymbol(id).type().subtype(exprListType.getOfType())) {
          ErrorHandling.printError(ctx, String.format("Type \"%s\" (from \"%s\") is incompatible with \"%s\".", symbolTable.getSymbol(id).type(), id, exprListType.getOfType()));
