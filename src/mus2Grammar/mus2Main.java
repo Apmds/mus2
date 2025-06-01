@@ -41,10 +41,10 @@ public class mus2Main {
          }
 
          // analize
-         // Analyzer visitor0 = new Analyzer();
-         // if (visitor0.visit(tree)) {
-         //   System.out.println("Não houve erros!");
-         //}
+         Analyzer visitor0 = new Analyzer();
+         if (visitor0.visit(tree)) {
+            System.out.println("Não houve erros!");
+         }
 
          // compile
          mus2Compiler compiler = new mus2Compiler();

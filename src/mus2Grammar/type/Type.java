@@ -1,15 +1,10 @@
 package type;
 
-import java.util.HashSet;
-import java.util.Set;
-
 public abstract class Type {
     protected final String name;
-    protected Set<Type> castableToTypes;
 
-    protected Type(String name, Type... castableTypes) {
+    protected Type(String name) {
         this.name = name;
-        this.castableToTypes = new HashSet<>(Set.of(castableTypes));
     }
     
     public String name()  {
@@ -19,11 +14,6 @@ public abstract class Type {
     // Retorna true se este tipo é subtipo de outro
     public boolean subtype(Type other) {
         return name.equals(other.name());
-    }
-
-    // Retorna true se este tipo pode fazer cast para outro
-    public boolean castableTo(Type other) {
-        return other.equals(this) || castableToTypes.contains(other);
     }
 
     @Override
