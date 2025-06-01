@@ -8,11 +8,23 @@ import java.util.*;
 
 @SuppressWarnings("CheckReturnValue")
 public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
+
+   private enum tys{
+      NUM, OBJ, STR, NONE
+   }
+
    protected STGroup stg = null;
-   private String lastValCall_type = "";
+   private tys lastValCall_type = tys.NONE;
 
    private HashSet<String> alias = new HashSet<>();
    private HashMap<String, Vector<String>> beh_signatures = new HashMap<>();
+   private HashMap<String,tys> vars_types = new HashMap<>();
+
+   private ST getProperStringCast(tys t){
+      if ( t.equals(tys.NUM) ) return stg.getInstanceOf("num2string");
+      if ( t.equals(tys.OBJ) ) return stg.getInstanceOf("obj2string");
+      return new ST("<val>");
+   }
 
    @Override public ST visitMain(mus2Parser.MainContext ctx) {
       stg = new STGroupFile("./agent.stg");
@@ -188,6 +200,8 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       String name = ctx.NAME().getText();
       module.add("name",name);
 
+      vars_types.put(name,lastValCall_type);
+
       return module;
    }
 
@@ -221,6 +235,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitExprPoint(mus2Parser.ExprPointContext ctx) {
+      lastValCall_type = tys.OBJ;
       return visitChildren(ctx);
    }
 
@@ -247,14 +262,17 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitExprText(mus2Parser.ExprTextContext ctx) {
+      lastValCall_type = tys.STR;
       return visitChildren(ctx);
    }
 
    @Override public ST visitExprLoadScene(mus2Parser.ExprLoadSceneContext ctx) {
+      lastValCall_type = tys.OBJ;
       return visitChildren(ctx);
    }
 
    @Override public ST visitExprList(mus2Parser.ExprListContext ctx) {
+      lastValCall_type = tys.OBJ;
       ArrayList<ST>content = new ArrayList<>();
       for ( mus2Parser.ExprContext c : ctx.expr()){
          content.add(visit(c));
@@ -268,6 +286,16 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitExprCast(mus2Parser.ExprCastContext ctx) {
+
+      String s = ((mus2Parser.NumExprCastContext) ctx.cast()).dataType().getText();
+
+      if ( s.equals("string")) lastValCall_type = tys.STR;
+      else if ( s.equals("angle") || s.equals("beacon")
+              || s.equals("target") || s.equals("pose")
+              || s.equals("point") || s.equals("wall")
+              || s.equals("scene")) lastValCall_type = tys.OBJ;
+      else lastValCall_type = tys.NUM;
+
       return visitChildren(ctx);
    }
 
@@ -301,9 +329,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitWithCall(mus2Parser.WithCallContext ctx) {
-      ST module = new ST("");
-
-      return module;
+       return new ST("");
    }
 
    @Override public ST visitRotateCall(mus2Parser.RotateCallContext ctx) {
@@ -375,11 +401,13 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitPointVar(mus2Parser.PointVarContext ctx) {
+         lastValCall_type = tys.OBJ;
         return new ST(ctx.NAME().getText());
     }
 
     @Override public ST visitPointFromMemberAccess(mus2Parser.PointFromMemberAccessContext ctx) {
-    return visit(ctx.memberAccess());
+       lastValCall_type = tys.OBJ;
+      return visit(ctx.memberAccess());
     }
 
    @Override public ST visitPointDistance(mus2Parser.PointDistanceContext ctx) {
@@ -387,6 +415,8 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       // process values
       ST p1 = visit(ctx.point(0));
       ST p2 = visit(ctx.point(1));
+
+      lastValCall_type = tys.NUM;
 
       ST module = stg.getInstanceOf("distance");
       module.add("op1",p1);
@@ -403,7 +433,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
          module = stg.getInstanceOf("cast2String");
          module.add("content", value);
       }
-      else if ( (dtype.equals("real") || dtype.equals("angle") || dtype.equals("integer")) && lastValCall_type.equals("text") ){
+      else if ( (dtype.equals("real") || dtype.equals("angle") || dtype.equals("integer")) && lastValCall_type.equals(tys.STR) ){
          module = stg.getInstanceOf("castString");
          module.add("content", value);
          module.add("dtype", dtype);
@@ -414,16 +444,18 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
          module.add("content", value);
          module.add("dtype", dtype);
       }
-      lastValCall_type = "";
       return module;
    }
 
    @Override public ST visitNumExprBool(mus2Parser.NumExprBoolContext ctx) {
+      lastValCall_type = tys.NUM;
       return new ST(ctx.BOOLEANV().getText());
    }
 
    @Override public ST visitUnarySign(mus2Parser.UnarySignContext ctx) {
       ST val = visit(ctx.expr());
+
+      lastValCall_type = tys.NUM;
 
       ST st = new ST("<sg><val>");
       st.add("sg", ctx.op.getText());
@@ -434,6 +466,9 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitBitOr(mus2Parser.BitOrContext ctx) {
       ST module = stg.getInstanceOf("bitOr");
+
+      lastValCall_type = tys.NUM;
+
       module.add("op1",visit(ctx.op1));
       module.add("op2",visit(ctx.op2));
       return module;
@@ -441,22 +476,56 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitNumExprParenthesis(mus2Parser.NumExprParenthesisContext ctx) {
       ST module = new ST("(<val>)");
+      lastValCall_type = tys.NUM;
       module.add("val",visit(ctx.expr()) );
       return module;
    }
 
    @Override public ST visitAddSub(mus2Parser.AddSubContext ctx) {
       ST module = stg.getInstanceOf("expression");
-      if (lastValCall_type.equals("expr")) {
-         lastValCall_type = "num";
+      tys s1;
+      tys s2;
+
+      ST e1 = visit(ctx.op1);
+      s1 = lastValCall_type;
+
+      ST e2 = visit(ctx.op2);
+      s2 = lastValCall_type;
+
+      ST to_add1;
+      ST to_add2;
+
+      if ( s1.equals(tys.STR) && !s2.equals(tys.STR) ){
+         // e1 is string and s2 is not
+         to_add1 = e1;
+         to_add2 = getProperStringCast(s2);
+         to_add2.add("val",e2);
+         lastValCall_type = tys.STR;
       }
-      module.add("op1", visit(ctx.op1));
+      else if ( !s1.equals(tys.STR) && s2.equals(tys.STR) ){
+         to_add2 = e2;
+         to_add1 = getProperStringCast(s1);
+         to_add1.add("val",e1);
+         lastValCall_type = tys.STR;
+
+      }
+      else {
+         to_add1 = e1;
+         to_add2 = e2;
+         // lastCallType keeps the same as it was in expression2
+      }
+
+      module.add("op1", to_add1);
       module.add("op", ctx.op.getText());
-      module.add("op2", visit(ctx.op2));
+      module.add("op2", to_add2);
+
       return module;
    }
 
    @Override public ST visitBitShift(mus2Parser.BitShiftContext ctx) {
+
+      lastValCall_type = tys.NUM;
+
       boolean left = ctx.op.getText().equals("<<");
       String module_name = left? "bitShiftL" : "bitShiftR";
       ST module = stg.getInstanceOf(module_name);
@@ -470,6 +539,8 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       module.add("op1", visit(ctx.op1));
       module.add("op2", visit(ctx.op2));
 
+      lastValCall_type = tys.NUM;
+
       // map operators
       String op = ctx.op.getText();
       if ( op.equals("=")) op = "==";
@@ -482,16 +553,20 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitNumExprToDegrees(mus2Parser.NumExprToDegreesContext ctx) {
       ST module = stg.getInstanceOf("degrees");
       module.add("val", visit(ctx.expr()));
+      lastValCall_type = tys.NUM;
 
       return module;
    }
 
    @Override public ST visitNumFromMus(mus2Parser.NumFromMusContext ctx) {
+      lastValCall_type = tys.NUM;
       return visitChildren(ctx);
    }
 
    @Override public ST visitPrefix(mus2Parser.PrefixContext ctx) {
       String op = ctx.op.getText();
+
+      lastValCall_type = tys.NUM;
 
       ST module = stg.getInstanceOf("prefix");
       ST val = visit(ctx.expr());
@@ -501,16 +576,17 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       return module;
    }
 
-   @Override public ST visitNumFromMemberAccess(mus2Parser.NumFromMemberAccessContext ctx) {
-      return visitChildren(ctx);
-   }
-
    @Override public ST visitNumExprInt(mus2Parser.NumExprIntContext ctx) {
+
+      lastValCall_type = tys.NUM;
       return new ST(ctx.INTEGERV().getText());
    }
 
    @Override public ST visitLogicalOr(mus2Parser.LogicalOrContext ctx) {
       ST module = stg.getInstanceOf("logicalOr");
+
+      lastValCall_type = tys.NUM;
+
       module.add("op1",visit(ctx.op1));
       module.add("op2",visit(ctx.op2));
       return module;
@@ -521,15 +597,19 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       if (alias.contains(v)){
          v += "()";
       }
+      lastValCall_type = vars_types.get(v);
       return new ST(v);
    }
 
    @Override public ST visitNumExprReal(mus2Parser.NumExprRealContext ctx) {
+      lastValCall_type = tys.NUM;
       return new ST(ctx.REALV().getText());
    }
 
    @Override public ST visitPostfix(mus2Parser.PostfixContext ctx) {
       String op = ctx.op.getText();
+
+      lastValCall_type = tys.NUM;
 
       ST module = stg.getInstanceOf("postfix");
       ST val = visit(ctx.expr());
@@ -540,6 +620,8 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitNumExprOpPoint(mus2Parser.NumExprOpPointContext ctx) {
+      lastValCall_type = tys.OBJ;
+
       return visitChildren(ctx);
    }
 
@@ -552,9 +634,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitMultDivMod(mus2Parser.MultDivModContext ctx) {
       ST module = stg.getInstanceOf("expression");
-      if (lastValCall_type.equals("expr")) {
-         lastValCall_type = "num";
-      }
+      lastValCall_type = tys.NUM;
       module.add("op1", visit(ctx.op1));
       module.add("op2", visit(ctx.op2));
       module.add("op", ctx.op.getText());
@@ -563,6 +643,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitLogicalAnd(mus2Parser.LogicalAndContext ctx) {
       ST module = stg.getInstanceOf("logicalAnd");
+      lastValCall_type = tys.NUM;
       module.add("op1",visit(ctx.op1));
       module.add("op2",visit(ctx.op2));
       return module;
@@ -570,6 +651,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitBitAnd(mus2Parser.BitAndContext ctx) {
       ST module = stg.getInstanceOf("bitAnd");
+      lastValCall_type = tys.NUM;
       module.add("op1",visit(ctx.op1));
       module.add("op2",visit(ctx.op2));
       return module;
@@ -578,6 +660,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitAtan(mus2Parser.AtanContext ctx) {
       ST val = visit(ctx.expr());
       ST module = stg.getInstanceOf("pointAtan");
+      lastValCall_type = tys.NUM;
       module.add("val",val);
       return module;
    }
@@ -589,62 +672,78 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       List<String> to_add = new ArrayList<>();
 
       for (mus2Parser.MemberContext m : ctx.member() ) {
-         String temp = m.getText();
+         String temp = visit(m).render();
          temp = Character.toUpperCase(temp.charAt(0)) + temp.substring(1);
          String call = String.format("get%s()",temp);
          to_add.add(call);
-      }
 
+      }
 
       module.add("access",to_add);
       return module;
    }
 
    @Override public ST visitMember(mus2Parser.MemberContext ctx) {
-      return new ST(ctx.getText());
+      String temp = ctx.getText();
+      if ( temp.equals("x") || temp.equals("y")
+              || temp.equals("id") || temp.equals("H")) lastValCall_type = tys.NUM;
+      else lastValCall_type= tys.OBJ;
+
+      return new ST (temp);
    }
 
    @Override public ST visitAngleType(mus2Parser.AngleTypeContext ctx) {
+      lastValCall_type = tys.OBJ;
       return new ST(ctx.getText());
    }
 
    @Override public ST visitWallType(mus2Parser.WallTypeContext ctx) {
+      lastValCall_type = tys.OBJ;
       return new ST(ctx.getText());
    }
 
    @Override public ST visitTargetType(mus2Parser.TargetTypeContext ctx) {
+      lastValCall_type = tys.OBJ;
       return new ST(ctx.getText());
    }
 
    @Override public ST visitBeaconType(mus2Parser.BeaconTypeContext ctx) {
+      lastValCall_type = tys.OBJ;
       return new ST(ctx.getText());
    }
 
    @Override public ST visitRealType(mus2Parser.RealTypeContext ctx) {
+      lastValCall_type = tys.NUM;
       return new ST(ctx.getText());
    }
 
    @Override public ST visitIntegerType(mus2Parser.IntegerTypeContext ctx) {
+      lastValCall_type = tys.NUM;
       return new ST(ctx.getText());
    }
 
    @Override public ST visitStringType(mus2Parser.StringTypeContext ctx) {
+      lastValCall_type = tys.STR;
       return new ST(ctx.getText());
    }
 
    @Override public ST visitSceneType(mus2Parser.SceneTypeContext ctx) {
+      lastValCall_type = tys.OBJ;
       return new ST(ctx.getText());
    }
 
    @Override public ST visitBooleanType(mus2Parser.BooleanTypeContext ctx) {
+      lastValCall_type = tys.NUM;
       return new ST(ctx.getText());
    }
 
    @Override public ST visitPointType(mus2Parser.PointTypeContext ctx) {
+      lastValCall_type = tys.OBJ;
       return new ST(ctx.getText());
    }
 
    @Override public ST visitListType(mus2Parser.ListTypeContext ctx) {
+      lastValCall_type = tys.OBJ;
       ST module = stg.getInstanceOf("vector");
       module.add("of",visit(ctx.dataType()));
       return module;
@@ -675,8 +774,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitReadCall(mus2Parser.ReadCallContext ctx) {
       ST module = stg.getInstanceOf("readVar");
-      lastValCall_type = "text";
-      String text = ctx.TEXT().getText();
+      ST text = visit(ctx.textExpr());
       module.add("text",text);
       return module;
    }
@@ -728,6 +826,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       String name = ctx.NAME().getText();
       ST function = visit(ctx.expr());
       alias.add(name);
+      vars_types.put(name,tys.OBJ);
 
       // add to module
       module.add("name",name);
@@ -841,18 +940,9 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
         return module;
    }
 
-   @Override public ST visitStringConcat(mus2Parser.StringConcatContext ctx) {
-        ST s1 = visit(ctx.textExpr(0));
-        ST s2 = visit(ctx.textExpr(1));
-
-        ST module = stg.getInstanceOf("expression");
-        module.add("op1", s1);
-        module.add("op", "+");
-        module.add("op2", s2);
-        return module;
-   }
-
    @Override public ST visitPoseFromExpr(mus2Parser.PoseFromExprContext ctx) {
+
+      lastValCall_type = tys.OBJ;
 
        // find x and y
        ST x = visit(ctx.expr(0));
@@ -869,11 +959,13 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitPoseType(mus2Parser.PoseTypeContext ctx) {
-       return new ST(ctx.getText());
+      lastValCall_type = tys.OBJ;
+      return new ST(ctx.getText());
    }
 
    @Override public ST visitPoseVar(mus2Parser.PoseVarContext ctx) {
-       return new ST(ctx.NAME().getText());
+      lastValCall_type = tys.OBJ;
+      return new ST(ctx.NAME().getText());
    }
    @Override public ST visitPoseFromMemberAccess(mus2Parser.PoseFromMemberAccessContext ctx) {
        return visit(ctx.memberAccess());

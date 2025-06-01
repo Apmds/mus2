@@ -270,6 +270,13 @@ vector(of) ::= <<
 vector\<<typeValue(of)>\>
 >>
 
+obj2string(val) ::= <<
+<val>.to_string()
+>>
+
+num2string(val) ::= <<
+to_string(<val>)
+>>
 
 
 while(cond,body) ::= <<

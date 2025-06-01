@@ -172,7 +172,6 @@ expr
     | INTEGERV                                              #NumExprInt
     | op1=expr op=('/'|'*'|'%') op2=expr                    #MultDivMod
     | op1=expr op=('+'|'-') op2=expr                        #AddSub
-    | textExpr op='+' textExpr                              #StringConcat
     | op1=expr op=('<<'|'>>') op2=expr                      #BitShift
     | op1=expr op='&' op2=expr                              #BitAnd
     | op1=expr op='^' op2=expr                              #BitXor

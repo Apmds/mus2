@@ -1,3 +1,8 @@
+cd cpp-mus/crs
+antlr4 -cpp crsLexer.g4 crsParser.g4
+antlr4 -cpp -visitor crsParser.g4  
+cd ../..
+
 # compile cpp code
 make -C cpp-mus lib
 
