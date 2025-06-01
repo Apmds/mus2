@@ -18,7 +18,8 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    private HashSet<String> alias = new HashSet<>();
    private HashMap<String, Vector<String>> beh_signatures = new HashMap<>();
-   private HashMap<String,tys> vars_types = new HashMap<>();
+   private HashMap<String,HashMap<String,tys>> vars_types = new HashMap<>();
+   String context = null;
 
    private ST getProperStringCast(tys t){
       if ( t.equals(tys.NUM) ) return stg.getInstanceOf("num2string");
@@ -61,7 +62,14 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitAgentBlock(mus2Parser.AgentBlockContext ctx) {
       ST module = stg.getInstanceOf("abody");
+
+      // create context for this block
+      context = "main";
+      vars_types.put(context,new HashMap<>());
+
       module.add("commands",visit(ctx.body()));
+
+
       return module;
    }
 
@@ -69,6 +77,10 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       String name = ctx.NAME().getText();
       ST module = stg.getInstanceOf("behavior");
       module.add("name", name);
+
+      // create context for this block
+      context = name;
+      vars_types.put(context,new HashMap<>());
 
       Vector<String> signature = new Vector<>();
       beh_signatures.put(name,signature);
@@ -200,7 +212,10 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       String name = ctx.NAME().getText();
       module.add("name",name);
 
-      vars_types.put(name,lastValCall_type);
+
+      HashMap<String,tys> cntx_vars = vars_types.get(context);
+      cntx_vars.put(name,lastValCall_type);
+
 
       return module;
    }
@@ -358,7 +373,13 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitInputDef(mus2Parser.InputDefContext ctx) {
       ST module = stg.getInstanceOf("varArg");
       module.add("dtype", visit(ctx.dataType()));
-      module.add("name", ctx.NAME().getText());
+      String name = ctx.NAME().getText();
+
+      HashMap<String,tys> cntx_vars = vars_types.get(context);
+      cntx_vars.put(name,lastValCall_type);
+
+
+      module.add("name", name);
       if (ctx.EQUALS() != null) {
          // if there is a default value, add it
          ST content = visit(ctx.expr());
@@ -597,7 +618,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       if (alias.contains(v)){
          v += "()";
       }
-      lastValCall_type = vars_types.get(v);
+      lastValCall_type = vars_types.get(context).get(v);
       return new ST(v);
    }
 
@@ -826,7 +847,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       String name = ctx.NAME().getText();
       ST function = visit(ctx.expr());
       alias.add(name);
-      vars_types.put(name,tys.OBJ);
+      vars_types.get(context).put(name,lastValCall_type);
 
       // add to module
       module.add("name",name);
