@@ -53,7 +53,7 @@ cd "mus2Grammar" || {
 }
 
 # Run the ANTLR4 compiler from within the required subfolder
-java "mus2Main.java" "$ORIGINAL_DIR/$SOURCE_FILE" > "$OUTPUT_FILE"
+java "mus2Main.java" "$ORIGINAL_DIR/$SOURCE_FILE"
 STATUS=$?
 
 # Return to the original directory
