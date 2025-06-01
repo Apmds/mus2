@@ -50,6 +50,10 @@ fi
 # Save current directory
 ORIGINAL_DIR="$(pwd)"
 BASENAME="$(basename "$ABS_SOURCE_FILE" .mus)"
+
+# Ensure output directory exists
+mkdir -p "$ORIGINAL_DIR/cagent"
+
 OUTPUT_FILE="${ORIGINAL_DIR}/cagent/${BASENAME}.cpp"
 
 # Move to required subdirectory
@@ -74,5 +78,4 @@ else
     rm -f "$OUTPUT_FILE"
     exit $STATUS
 fi
-
 
