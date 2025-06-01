@@ -1475,7 +1475,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       String id = ctx.NAME().getText();
 
       // Verificar se não está a ser definido duas vezes no mesmo contexto
-      if (idDefined(ctx, id, false)) {
+      if (symbolTable.containsIdHere(id)) {
          ErrorHandling.printError(ctx, String.format("Identifier \"%s\" was already defined in this context!", id));
          return false;
       }
