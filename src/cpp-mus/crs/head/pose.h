@@ -22,6 +22,7 @@ public:
     // getters
     float getX() const;
     float getY() const;
+    angle getH() const;
     [[nodiscard]] point getPosition()const ;
     [[nodiscard]] angle getheading()const;
 

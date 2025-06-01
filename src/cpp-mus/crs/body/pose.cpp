@@ -19,6 +19,9 @@ float pose::getX() const {
 float pose::getY() const {
     return this->p.getY();
 }
+angle pose::getH() const {
+    return this->heading;
+}
 
 angle pose::getheading() const {
     return this->heading;
