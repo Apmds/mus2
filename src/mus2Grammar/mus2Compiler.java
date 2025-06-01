@@ -79,6 +79,10 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       return module;
    }
 
+   @Override public ST visitOutputDef(mus2Parser.OutputDefContext ctx) {
+       return null; // never reaches this point
+   }
+
    @Override public ST visitBehaviorBlock(mus2Parser.BehaviorBlockContext ctx) {
       String name = ctx.NAME().getText();
       ST module = stg.getInstanceOf("behavior");
@@ -113,6 +117,14 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       body.add("varArg",vars);
       body.add("varArg", vars_with_vals);
       body.add("command",visit(ctx.body()));
+
+      if ( ctx.outputDef() != null){
+        String outputName = ctx.outputDef().NAME().getText();
+        ST dtype = visit(ctx.outputDef().dataType());
+        body.add("outputName", outputName);
+        body.add("outputType", dtype);
+        module.add("outputType", dtype);
+      }
 
       // mix everything
       module.add("behbody",body);
@@ -822,7 +834,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitRunCall(mus2Parser.RunCallContext ctx) {
       ST module = stg.getInstanceOf("behRun");
 
-      String name =ctx.NAME().getText();
+      String name =ctx.NAME(0).getText();
       module.add("behavior", name);
 
       Vector<String> signature = beh_signatures.get(name);
@@ -841,6 +853,10 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
           if ( processedArgs.containsKey(s)){
               module.add("args",processedArgs.get(s));
           }
+      }
+
+      if ( ctx.TO() != null ){
+          module.add("to",ctx.NAME(1).getText());
       }
 
       return module;

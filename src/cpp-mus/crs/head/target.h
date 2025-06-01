@@ -13,7 +13,8 @@ private:
     point p;
     int id;
 public:
-    //constructor
+    //constructors
+    target() : radius(0.0f), p(), id(0) {}
     target(point p_, float r_, int _i)
         : p(p_), radius(r_), id(_i){}
 

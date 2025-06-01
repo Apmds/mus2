@@ -14,6 +14,7 @@ private:
     float height;
     std::vector<point> corners;
 public:
+    wall() : height(0.0f), corners() {}
     wall(std::vector<point> c, float h)
         : corners(std::move(c)), height(h) {}
 

@@ -21,7 +21,11 @@ agentBlock:
 ;
 
 behaviorBlock: // behavior has params and then the body
-	BEHAVIOR NAME COLON (inputDef SEMICOLON)* body END
+	BEHAVIOR NAME COLON (inputDef SEMICOLON)* (outputDef SEMICOLON)? body END
+;
+
+outputDef:
+    OUTPUT dataType NAME (EQUALS expr)?
 ;
 
 // every body is the same can be empty
@@ -237,7 +241,7 @@ readCall:
 	;
 
 runCall:
-	RUN NAME (withCall)?
+	RUN NAME (withCall)? (TO NAME)?
 ;
 
 argument:

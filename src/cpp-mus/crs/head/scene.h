@@ -13,14 +13,19 @@
 
 class scene final {
 private:
-    std::vector<pose>& ss;
-    std::vector<target>& ts;
-    std::vector<beacon>& bs;
-    std::vector<wall>& ws;
-    scene(std::vector<pose>& s, std::vector<target>& t, std::vector<beacon>& b, std::vector<wall>& w)
-        : ss(s), ts(t), bs(b), ws(w){}
+    std::vector<pose> ss;
+    std::vector<target> ts;
+    std::vector<beacon> bs;
+    std::vector<wall> ws;
 
 public:
+    // Default constructor creates an empty scene
+    scene() = default;
+    
+    // Constructor that takes vectors directly
+    scene(std::vector<pose> s, std::vector<target> t, std::vector<beacon> b, std::vector<wall> w)
+        : ss(std::move(s)), ts(std::move(t)), bs(std::move(b)), ws(std::move(w)) {}
+    
     class builder final {
         /*
          * inner builder for scene

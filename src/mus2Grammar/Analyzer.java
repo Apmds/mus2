@@ -1408,7 +1408,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
    @Override public Boolean visitRunCall(mus2Parser.RunCallContext ctx) {
       // Verificar se name está definido e é um behavior
-      String id = ctx.NAME().getText();
+      String id = ctx.NAME(0).getText();
       if (!idDefined(ctx, id, true)) {
          return false;
       }
@@ -1427,6 +1427,12 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          }
          return true;
       }
+      
+      if (ctx.TO() != null){
+          // TODO: if there is a TO then the behavior must return something
+          int i = 0;
+      }
+      
       return visit(ctx.withCall());
    }
 

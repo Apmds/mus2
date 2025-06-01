@@ -13,10 +13,12 @@ class point {
 private:
     std::pair<float,float> position = {0.0f, 0.0f};
 public:
-    // constructor
+    // constructors
     point() = default;
     point(std::pair<float,float> p)
         : position(p){}
+    point(float x, float y)
+        : position({x, y}){}
 
     point operator+(const point& other) const;
     point operator-(const point& other) const;

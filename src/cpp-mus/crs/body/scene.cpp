@@ -39,8 +39,7 @@ void scene::builder::addWall(wall w) {
  * build a valid scene object
  */
 scene scene::builder::build() {
-
-    return {spots_, targets_, beacons_,walls_};
+    return {spots_, targets_, beacons_, walls_};
 }
 
 // Scene class implementation

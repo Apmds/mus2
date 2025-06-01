@@ -3,7 +3,9 @@ lexer grammar mus2Lexer;
 // KEYWORDS
 LOAD: 'load' ;
 READ: 'read' ;
+OUTPUT: 'output';
 AGENT: 'agent';
+TO: 'to';
 END: 'end';
 COLON: ':';
 SEMICOLON: ';';

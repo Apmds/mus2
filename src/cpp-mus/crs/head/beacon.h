@@ -15,7 +15,8 @@ private:
     int id;
 
 public:
-    // constructor
+    // constructors
+    beacon() : height(0.0f), p(), id(0) {}
     beacon(const point p_, float h, int id_)
         : height(h), p(p_) , id(id_){}
 

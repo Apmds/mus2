@@ -13,7 +13,8 @@ private:
     angle heading;
     point p;
 public:
-    //constructor
+    //constructors
+    pose() : p(), heading() {}
     pose(point p_, angle f_)
     : p(p_), heading(f_){}
     pose(point p_, float f_)
