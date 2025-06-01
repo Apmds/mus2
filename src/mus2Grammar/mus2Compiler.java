@@ -904,7 +904,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       ST module = stg.getInstanceOf("targetSense");
 
       // gte id
-      String id = ctx.INTEGERV().getText();
+      ST id = visit(ctx.expr());
       module.add("id",id);
 
       return module;
