@@ -6,6 +6,8 @@ import java.time.Instant;
 
 import java.util.*;
 
+import javax.swing.text.html.HTMLDocument.HTMLReader.IsindexAction;
+
 @SuppressWarnings("CheckReturnValue")
 public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
@@ -19,7 +21,10 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    private HashSet<String> alias = new HashSet<>();
    private HashMap<String, Vector<String>> beh_signatures = new HashMap<>();
    private HashMap<String,HashMap<String,tys>> vars_types = new HashMap<>();
-   String context = null;
+   private String context = null;
+
+   private boolean isInsideAlias = false;
+   private HashSet<String> alias_capture = new HashSet<>();
 
    private ST getProperStringCast(tys t){
       if ( t.equals(tys.NUM) ) return stg.getInstanceOf("num2string");
@@ -62,6 +67,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitAgentBlock(mus2Parser.AgentBlockContext ctx) {
       ST module = stg.getInstanceOf("abody");
+      alias = new HashSet<>();
 
       // create context for this block
       context = "main";
@@ -77,6 +83,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       String name = ctx.NAME().getText();
       ST module = stg.getInstanceOf("behavior");
       module.add("name", name);
+      alias = new HashSet<>();
 
       // create context for this block
       context = name;
@@ -116,8 +123,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitBody(mus2Parser.BodyContext ctx) {
       // body is equal for all
       ArrayList<ST> lines = new ArrayList<>();
-      HashSet<String> pre = alias;
-      alias = new HashSet<>();
+
 
       for (mus2Parser.BodyContentContext child : ctx.bodyContent()){
 
@@ -127,7 +133,6 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
       ST module = stg.getInstanceOf("body");
       module.add("lines",lines);
-      alias = pre;
 
       return module;
    }
@@ -422,8 +427,15 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    }
 
    @Override public ST visitPointVar(mus2Parser.PointVarContext ctx) {
-         lastValCall_type = tys.OBJ;
-        return new ST(ctx.NAME().getText());
+        lastValCall_type = tys.OBJ;
+        String to_add = ctx.NAME().getText();
+        if ( isInsideAlias ){
+            alias_capture.add(to_add);
+        }
+        if (alias.contains(to_add)){
+            to_add = to_add + "()";
+        }
+        return new ST(to_add);
     }
 
     @Override public ST visitPointFromMemberAccess(mus2Parser.PointFromMemberAccessContext ctx) {
@@ -615,6 +627,9 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
    @Override public ST visitNumExprName(mus2Parser.NumExprNameContext ctx) {
       String v = ctx.NAME().getText();
       String to_add;
+      if ( isInsideAlias ){
+          alias_capture.add(v);
+      }
       if (alias.contains(v)){
          to_add = v + "()";
       }
@@ -622,8 +637,6 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
          to_add = v;
       }
       lastValCall_type = vars_types.get(context).get(v);
-      System.out.println(v);
-      System.out.println(lastValCall_type);
       return new ST(to_add);
    }
 
@@ -850,13 +863,21 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
       // get parameters
       String name = ctx.NAME().getText();
+
+      isInsideAlias = true;
       ST function = visit(ctx.expr());
+      isInsideAlias = false;
+
       alias.add(name);
       vars_types.get(context).put(name,lastValCall_type);
 
       // add to module
       module.add("name",name);
       module.add("function",function);
+
+      for ( String s : this.alias_capture ) {
+        module.add("capture",s);
+      }
 
       return module;
    }
@@ -991,7 +1012,15 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitPoseVar(mus2Parser.PoseVarContext ctx) {
       lastValCall_type = tys.OBJ;
-      return new ST(ctx.NAME().getText());
+      String to_add = ctx.NAME().getText();
+      if ( isInsideAlias ){
+          alias_capture.add(to_add);
+      }
+        if (alias.contains(to_add)){
+                to_add = to_add + "()";
+        }
+
+      return new ST(to_add);
    }
    @Override public ST visitPoseFromMemberAccess(mus2Parser.PoseFromMemberAccessContext ctx) {
        return visit(ctx.memberAccess());

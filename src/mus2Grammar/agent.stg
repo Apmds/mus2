@@ -1,7 +1,7 @@
 typeValue_helper ::= [
    "integer":"int",
    "angle":"angle",
-   "real":"double",
+   "real":"float",
    "boolean":"boolean",
    "string":"string",
    "scene":"scene",
@@ -48,8 +48,8 @@ using namespace std;
 >>
 
 
-alias(name,function) ::= <<
-auto <name> = [](){
+alias(name, capture,function) ::= <<
+auto <name> = [=](){
 return <function>;
 };
 >>
@@ -67,7 +67,7 @@ GetNumberOfBeacons()
 >>
 
 infraredCall(dir) ::= <<
-// TODO: infraredCall
+GetObstacleSensor(<dir>)
 >>
 
 commands(command) ::= <<
@@ -146,7 +146,7 @@ GetCompassSensor()
 >>
 
 beaconSense(id) ::= <<
-GetBeaconSensor(<id>).beaconDir
+angle(GetBeaconSensor(<id>).beaconDir)
 >>
 
 wait(duration) ::= <<
@@ -259,7 +259,7 @@ objMemberAccess(obj_name,access) ::= <<
 <obj_name>.<access; separator = ".">
 >>
 degrees(val) ::= <<
-angle::normalize(<val>)
+angle(<val>)
 >>
 
 list(vals) ::= <<

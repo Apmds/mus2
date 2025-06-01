@@ -7,5 +7,5 @@ cd ../..
 cd mus2Grammar
 antlr4-clean
 cd ..
-
+rm cagent/*
 rm ./*.o

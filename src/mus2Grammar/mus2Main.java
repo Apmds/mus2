@@ -52,7 +52,7 @@ public class mus2Main {
          mus2Compiler compiler = new mus2Compiler();
          ST code = compiler.visit(tree);
          // write to file
-	      String outputFileName = "../examplesOutput/"+fileName + ".cpp";
+	      String outputFileName = "../cagent/"+fileName + ".cpp";
          java.io.FileWriter fileWriter = new java.io.FileWriter(outputFileName);
          fileWriter.write(code.render());
          fileWriter.close();
@@ -60,7 +60,7 @@ public class mus2Main {
          //System.out.println("Compilation successful! Output written to " + outputFileName);
 
 
-		System.out.println(code.render());
+	   //System.out.println(code.render());
 	}
       catch(IOException e) {
          e.printStackTrace();

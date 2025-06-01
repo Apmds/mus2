@@ -10,6 +10,25 @@ angle angle::operator+(const angle &other) const {
     return angle(normalize(v));
 }
 
+bool angle::operator==(const angle &other) const {
+    return this->val == other.val;
+}
+bool angle::operator!=(const angle &other) const {
+    return this->val != other.val;
+}
+bool angle::operator<(const angle &other) const {
+    return this->val < other.val;
+}
+bool angle::operator>(const angle &other) const {
+    return this->val > other.val;
+}
+bool angle::operator<=(const angle &other) const {
+    return this->val <= other.val;
+}
+bool angle::operator>=(const angle &other) const {
+    return this->val >= other.val;
+}
+
 angle angle::operator-(const angle &other) const {
     const float v = this->val - other.val;
     return angle(normalize(v));

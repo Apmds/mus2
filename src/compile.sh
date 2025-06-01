@@ -50,7 +50,7 @@ fi
 # Save current directory
 ORIGINAL_DIR="$(pwd)"
 BASENAME="$(basename "$ABS_SOURCE_FILE" .mus)"
-OUTPUT_FILE="${ORIGINAL_DIR}/examplesOutput/${BASENAME}.cpp"
+OUTPUT_FILE="${ORIGINAL_DIR}/cagent/${BASENAME}.cpp"
 
 # Move to required subdirectory
 cd "mus2Grammar" || {
