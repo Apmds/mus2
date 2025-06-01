@@ -1,11 +1,9 @@
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
 
 import org.antlr.v4.runtime.ParserRuleContext;
 import org.antlr.v4.runtime.tree.ParseTreeProperty;
 import org.antlr.v4.runtime.tree.TerminalNode;
-import org.stringtemplate.v4.compiler.STParser.exprNoComma_return;
 
 import error.ErrorHandling;
 import member.*;
@@ -1493,11 +1491,26 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          ErrorHandling.printError(ctx, "if condition must be a boolean expression, got " + condType.name());
          return false;
       }
-      // Visit the body
+
+      // Visit the body and else ifs
       boolean res = visit(ctx.body(0));
+      
+      for (int i = 1; i < ctx.expr().size() - 1; i++) {
+         if (!visit(ctx.expr(i))) { return false; }
+         res = res && visit(ctx.body(i));
+      
+         condType = type.get(ctx.expr(i));
+         if (!condType.equals(booleanType)) {
+            ErrorHandling.printError(ctx, "else if condition must be a boolean expression, got " + condType.name());
+            return false;
+         }
+      }
+      
       // Visit else body if it exists
-      if (ctx.elseBody != null) {
-         res = res && visit(ctx.elseBody);
+      boolean hasElseBody = ctx.body().size() != ctx.expr().size();
+      mus2Parser.BodyContext elseBody = ctx.body().get(ctx.body().size()-1);
+      if (hasElseBody) {
+         res = res && visit(elseBody);
       }
       return res;
    }
@@ -1625,13 +1638,13 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
       return true;
    }
-   private boolean isNumeric(Type t) {
-    return t.equals(integerType) || t.equals(realType) || t.equals(angleType);
-   }
-
-   private boolean isPoint(Type t) {
-    return t.equals(pointType);
-   }
+   //private boolean isNumeric(Type t) {
+   // return t.equals(integerType) || t.equals(realType) || t.equals(angleType);
+   //}
+   //
+   //private boolean isPoint(Type t) {
+   // return t.equals(pointType);
+   //}
 
    private boolean isScalarForPoint(Type t) {
       return t.equals(integerType) || t.equals(realType);   // ***sem angle***
