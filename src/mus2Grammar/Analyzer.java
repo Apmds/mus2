@@ -1,4 +1,5 @@
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import org.antlr.v4.runtime.ParserRuleContext;
@@ -56,6 +57,10 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       BehaviorSymbol<?> connectSymbol = new BehaviorSymbol<>("connect");
       connectSymbol.addInput(new InputSymbol<>("name", stringType));
       connectSymbol.addInput(new InputSymbol<>("host", stringType));
+      
+      InputSymbol<?> portSymbol = new InputSymbol<>("port", integerType);
+      portSymbol.setValueDefined(true);
+      connectSymbol.addInput(portSymbol);
       symbolTable.put("connect", connectSymbol);
 
       boolean res = true;
@@ -420,6 +425,9 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       InputSymbol<?> symbol = new InputSymbol<>(name, dataType);
       symbolTable.put(name, symbol);
       currentCreatedBehavior.addInput(symbol);
+
+
+      // TODO: equals expr
 
       return true;
    }
@@ -1455,19 +1463,22 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
    @Override public Boolean visitWhileCall(mus2Parser.WhileCallContext ctx) {
-      // TODO: Reescrever (descer e suber a tabela)
-
       // Visit the condition expression
       if (!visit(ctx.expr())) {
          return false;
       }
+
       Type condType = type.get(ctx.expr());
       if (!condType.equals(booleanType)) {
          ErrorHandling.printError(ctx, "while condition must be a boolean expression, got " + condType.name());
          return false;
       }
-      // Visit the body
-      return visit(ctx.body());
+
+      // Visit the body in a new context
+      symbolTableDown();
+      boolean res = visit(ctx.body());
+      symbolTableUp();
+      return res;
    }
 
    @Override public Boolean visitIfCall(mus2Parser.IfCallContext ctx) {
@@ -1492,8 +1503,6 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
    @Override public Boolean visitForeachCall(mus2Parser.ForeachCallContext ctx) {
-      // TODO: Reescrever (descer e suber a tabela)
-
       // Visit the list expression
       if (!visit(ctx.expr())) {
          return false;
@@ -1503,8 +1512,28 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          ErrorHandling.printError(ctx, "'for each' expects a list expression, got " + exprType.name());
          return false;
       }
-      // Visit the body
-      return visit(ctx.body());
+      ListType exprListType = (ListType) exprType;
+
+      String id = ctx.NAME().getText();
+      boolean definedInForeach = !idDefined(ctx, id, true); // True se a variável foi definida só neste loop
+
+      if (!definedInForeach && !symbolTable.getSymbol(id).type().subtype(exprListType.getOfType())) {
+         ErrorHandling.printError(ctx, String.format("Type \"%s\" (from \"%s\") is incompatible with \"%s\".", symbolTable.getSymbol(id).type(), id, exprListType.getOfType()));
+         return false;
+      }
+
+      // Visit the body in a new context (also with the variable symbol)
+      symbolTableDown();
+      if (definedInForeach) { // Add symbol if it didn't exist before
+         VariableSymbol<?> variableSymbol = new VariableSymbol<>(id, exprListType.getOfType());
+         variableSymbol.setValueDefined(true);
+         symbolTable.put(id, variableSymbol);
+      } else {
+         symbolTable.getSymbol(id).setValueDefined(true);
+      }
+      boolean res = visit(ctx.body());
+      symbolTableUp();
+      return res;
    }
 
    // TODO: provavelmente reescrever
