@@ -2,6 +2,9 @@ package type;
 public class IntegerType extends Type {
     public IntegerType() {
         super("integer");
+        castableToTypes.add(new RealType());
+        castableToTypes.add(new AngleType());
+        castableToTypes.add(new StringType());
     }
     
     @Override

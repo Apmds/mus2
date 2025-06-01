@@ -2,6 +2,9 @@ package type;
 public class AngleType extends Type {
     public AngleType() {
         super("angle");
+        castableToTypes.add(new RealType());
+        castableToTypes.add(new IntegerType());
+        castableToTypes.add(new StringType());
     }
     
     @Override

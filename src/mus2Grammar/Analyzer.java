@@ -601,101 +601,17 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
-   // Set dos Tipos ISOLADOS.
-   private final Set<Type> isolated = Set.of(
-        sceneType,
-        wallType, beaconType, targetType,
-        pointType, poseType,
-        stringType, booleanType
-        /* listType: tratado separadamente por ser parametrizado */
-   );
-
 	@Override public Boolean visitNumExprCast(mus2Parser.NumExprCastContext ctx) {
-      /* // Tipos que print permite
-      final Set<Type> isolatedTypes = new HashSet<>();
-      isolatedTypes.add(sceneType);    isolatedTypes.add(new ListType());
-      isolatedTypes.add(pointType);    isolatedTypes.add(poseType);
-
-
-      private Type booleanType = new BooleanType();
-      private Type pointType = new PointType();
-      private Type poseType = new PoseType();
-      private Type targetType = new TargetType();
-      private Type beaconType = new BeaconType();
-      private Type wallType = new WallType();
-      private Type listType = new ListType();
-
-
-      
-      if (!visit(ctx.dataType())) { return false; }
-      if (!visit(ctx.expr())) { return false; }
-      
-      Type castType = type.get(ctx.dataType());
-      Type valueType = type.get(ctx.expr());
-   
-      // Scenes não podem ser convertidas em nada
-      if (castType.name().equals("scene")) {
-         ErrorHandling.printError(ctx, "scene is an isolated type, so nothing can be cast to it!");
-         return false;
-      }
-   
-      // Nada pode ser convertido em scene
-      if (valueType.name().equals("scene")) {
-         ErrorHandling.printError(ctx, "scene is an isolated type, it can't be cast to anything!");
-         return false;
-      } */
-
       if (!visit(ctx.dataType()) || !visit(ctx.expr()))
         return false;
 
       Type castType  = type.get(ctx.dataType());   // tipo para onde queremos converter
       Type valueType = type.get(ctx.expr());       // tipo actual da expressão
-
-      /*
-         2. Proibir “tipos isolados”                                       *
-      *    (scene, listas, point/pose, … — dependem dos requisitos)  */
-
-      // cenas não se podem converter de/para nada
-      if (castType.equals(sceneType) || valueType.equals(sceneType)) {
-         ErrorHandling.printError(ctx, "scene is an isolated type, so nothing can be cast to it!");
+      
+      if (!valueType.castableTo(castType)) {
+         ErrorHandling.printError(ctx, String.format("Cannot cast from \"%s\" to \"%s\".", valueType, castType));
          return false;
       }
-
-      // listas só são convertíveis se se mantiver exactamente o mesmo tipo-elemento
-      if (castType instanceof ListType || valueType instanceof ListType) {
-         if (!castType.equals(valueType)) {
-               ErrorHandling.printError(ctx, "lists só podem ser convertidas entre o mesmo tipo de lista");
-               return false;
-         }
-         type.put(ctx, castType);
-         return true;
-      }
-      /* 
-         #####3####### ADICIONAR AQUI TIPOS QUE NÃO SUPORTAM CAST ###############################################   
-
-         if (castType.equals(pointType) || valueType.equals(pointType) ||
-            castType.equals(poseType)  || valueType.equals(poseType)) {
-            ErrorHandling.printError(ctx, "point/pose não podem participar em casts");
-            return false;
-         }
-          */
-
-      if (isolated.contains(castType) || isolated.contains(valueType)) {
-         ErrorHandling.printError(ctx,
-            String.format("cast entre %s e %s não permitido", valueType.name(), castType.name()));
-         return false;
-    }
-
-
-      boolean numeric = isNumeric(valueType) && isNumeric(castType);
-    if (!numeric) {
-        ErrorHandling.printError(ctx,
-          String.format("cast entre %s e %s não definido", valueType.name(), castType.name()));
-        return false;
-    }
-
-      // TODone I guess: #####################| AQUI: Limitar conjuntos de tipos válidos para casting caso necessário |##############################
-      // TODO: Verificar esta cena... bem.
 
       // Definir tipo da expressão
       type.put(ctx, castType);

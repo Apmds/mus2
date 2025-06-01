@@ -1,7 +1,11 @@
 package type;
+
+import member.HeightMember;
+import member.IdMember;
+import member.PositionMember;
+
 public class BeaconType extends MemberType {
-    // Que membros é que isto tem???
     public BeaconType() {
-        super("beacon");
+        super("beacon", new IdMember(), new PositionMember(), new HeightMember());
     }
 }

@@ -5,6 +5,12 @@ public class ListType extends Type {
     public ListType(Type of) {
         super("list");
         this.of = of;
+        castableToTypes.add(new StringType());
+
+        // A lista permite casting para lista de tipos compatíveis
+        for (Type type : of.castableToTypes) {
+            castableToTypes.add(new ListType(type));
+        }
     }
 
     public ListType() {
