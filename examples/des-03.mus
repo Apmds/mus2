@@ -21,7 +21,7 @@ behavior avoidObstacles :
     var real fdist = 1.0 / infrared frontal sense;
     var real ldist = 1.0 / infrared onLeft sense;
     var real rdist = 1.0 / infrared onRight sense;
-    const real kp = 0.05;
+    const real kp = 10;
     while fdist < margin or ldist < margin or rdist < margin :
         if bumper sense or fdist < margin:
             if ldist < rdist :
@@ -29,10 +29,10 @@ behavior avoidObstacles :
             else
                 rotate left at vel;
             end
-        else if ldist < margim :
-            speed at vel + twist right kp * ldist;
+        else if ldist < margin :
+            speed at vel + twist right kp * (2* margin - ldist);
         else
-            speed at vel + twist left kp * rdist;
+            speed at vel + twist left kp * (2*margin - rdist);
         end
         fdist := 1.0 / infrared frontal sense;
         ldist := 1.0 / infrared onLeft sense;
@@ -43,7 +43,7 @@ end
 /****************************************************************/
 
 behavior gotoBeacon:
-	input integer bn;
+    input integer bn;
     input real vel;
 
     print "Going to beacon", bn, "at speed", vel, "\n";
@@ -79,7 +79,7 @@ behavior gotoPosition :
     print ".. Rotating to roughly face destination point\n";
 
     alias point cur = GPS sense;
-    alias angle delta = atan(dst - cur);
+    alias angle delta = atan(dst - cur) - compass sense;
     while delta < -10 degrees or delta > 10 degrees :
         rotate left at 0.2;
     end
@@ -115,6 +115,7 @@ agent :
         /* signal visit */
         turn visiting led on;
         turn visiting led off;
+        i := i + 1;
     end
 
     print "returning to the starting spot\n";

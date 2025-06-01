@@ -47,11 +47,11 @@ behavior gotoPosition :
     var point cur = GPS sense;
     /* 'atan' is a prefix operator that returns an angle;
      * the subtraction between 2 points is a point; */
-    var angle delta = atan(dst - cur);
+    var angle delta = atan(dst - cur) - compass sense;
     while delta < -10 degrees or delta > 10 degrees :
         rotate left at 0.2;
         cur := GPS sense;
-        delta := atan (dst - cur);
+        delta := atan (dst - cur) - compass sense;
     end
 
     print ".. Approach destination point until given margin is reached\n";
@@ -62,7 +62,9 @@ behavior gotoPosition :
     var real distance = cur <-> dst;
     while distance > margin :
         speed at vel + twist left kp * delta;
+        cur := GPS sense;
         distance := cur <-> dst;
+        delta := atan (dst - cur) - compass sense;
     end
 
 end

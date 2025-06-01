@@ -32,7 +32,7 @@ behavior gotoBeacon:
     end
 
     stop;       // another driving action, equivalent to speed at 0
-
+    
 end
 
 /****************************************************************/
@@ -41,7 +41,7 @@ agent :
 
     // A built-in behavior that establishes the connection with the simulator
     // parameters represent the agent's name and the simulator's IP address
-    connect with name = "Topo Gigio", host = "127.0.0.1";
+    connect with name = "Topo Gigio", host = "127.0.0.1", port = 6000;
 
     run gotoBeacon with vel = 0.1;      // execute behavior gotoBeacon
     turn visiting led on;               // self explanatory
@@ -50,3 +50,4 @@ agent :
 end
 
 /****************************************************************/
+

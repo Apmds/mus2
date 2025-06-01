@@ -37,16 +37,17 @@ end
 
 agent :
 
+    // ask user for number of units to move forward
+    // It is done here, because calling 'read' after being connected to simulator may produce weird robot behavior
+    var integer n = integer(read "Insert number of units to move forward: ");
+
     // A built-in behavior that establishes the connection with the simulator
     // parameters represent the agent's name and the simulator's IP address
-    connect with name = "Topo Gigio", host = "127.0.0.1";
+    connect with name = "Topo Gigio", host = "127.0.0.1", port = 6000;
 
     // determine angle to rotate
     var angle alpha;
     alpha := beacon 0 sense;
-
-    // ask user for number of units to move forward
-    var integer n = integer(read "Insert number of units to move forward: ");
 
     // 'run' allows to execute a behavior, being 'with' used to assign values to the inputs
     run gotoTarget with angularSpeed = alpha / 16.0, rotationTime = 16, linearSpeed = 0.1, aheadTime = n;
