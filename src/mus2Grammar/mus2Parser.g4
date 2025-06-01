@@ -165,7 +165,6 @@ expr
     | ATAN expr                                             #Atan
     | expr DEGREES                                          #NumExprToDegrees
     | pointOperation                                        #NumExprOpPoint
-    | memberAccess                                          #NumFromMemberAccess
     | musValue                                              #NumFromMus
     | NAME                                                  #NumExprName
     | BOOLEANV                                              #NumExprBool
@@ -192,7 +191,7 @@ expr
     ;
 
 memberAccess:
-    NAME DOT member
+    NAME (DOT member)+
 ;
 
 member:
