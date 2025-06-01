@@ -57,7 +57,7 @@ public class mus2Main {
          fileWriter.write(code.render());
          fileWriter.close();
 
-         System.out.println("Compilation successful! Output written to " + outputFileName);
+         //System.out.println("Compilation successful! Output written to " + outputFileName);
 
 
 		System.out.println(code.render());
