@@ -866,6 +866,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
+   /*
    @Override public Boolean visitStringConcat(mus2Parser.StringConcatContext ctx) {
       // Visitar os operandos
       if (!visit(ctx.textExpr(0))) { return false; }
@@ -874,6 +875,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       type.put(ctx, stringType);
       return true;
    }
+   */
 
    @Override public Boolean visitUnarySign(mus2Parser.UnarySignContext ctx) {
       if (!visit(ctx.expr())) { return false; }
@@ -1043,12 +1045,14 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       return true;
    }
 
+   /*
    @Override public Boolean visitNumFromMemberAccess(mus2Parser.NumFromMemberAccessContext ctx) {
       if (!visit(ctx.memberAccess())) { return false; }
 
       type.put(ctx, type.get(ctx.memberAccess()));
       return true;
    }
+   */
 
    @Override public Boolean visitExprPose(mus2Parser.ExprPoseContext ctx) {
       if (!visit(ctx.pose())) { return false; }
@@ -1153,30 +1157,36 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    }
 
    @Override public Boolean visitMemberAccess(mus2Parser.MemberAccessContext ctx) {
-      if (!visit(ctx.member())) { return false; }
-
       String id = ctx.NAME().getText();
       if (!idDefined(ctx, id, true)) {
          return false;
       }
 
-      // Símbolo tem que ter membros
       Symbol<?> nameSymbol = symbolTable.getSymbol(id);
-      if (!(nameSymbol.type() instanceof MemberType)) {
-         ErrorHandling.printError(ctx, String.format("Type \"%s\" of \"%s\" does not accept members!", nameSymbol.type(), nameSymbol));
-         return false;
-      }
+      Type lastType = nameSymbol.type();
       
-      MemberType nameSymbolType = (MemberType) nameSymbol.type();
-      Member memberMember = member.get(ctx.member());
+      for (mus2Parser.MemberContext memberContext : ctx.member()) {
+         if (!visit(memberContext)) { return false; }
+         
+         // Símbolo tem que ter membros
+         if (!(lastType instanceof MemberType)) {
+            ErrorHandling.printError(ctx, String.format("Type \"%s\" of \"%s\" does not accept members!", nameSymbol.type(), nameSymbol));
+            return false;
+         }
+         MemberType lastMemberType = (MemberType) lastType;
 
-      // Tipo do membro tem que ser válido
-      if (!nameSymbolType.isValidMember(memberMember)) {
-         ErrorHandling.printError(ctx, String.format("Type \"%s\" of \"%s\" does not have a \"%s\" member!", nameSymbol.type(), nameSymbol, memberMember.name()));
-         return false;
+         Member memberMember = member.get(memberContext);
+
+         // Tipo do membro tem que ser válido
+         if (!lastMemberType.isValidMember(memberMember)) {
+            ErrorHandling.printError(ctx, String.format("Type \"%s\" of \"%s\" does not have a \"%s\" member!", nameSymbol.type(), nameSymbol, memberMember.name()));
+            return false;
+         }
+
+         lastType = memberMember.type();
       }
 
-      type.put(ctx, memberMember.type());
+      type.put(ctx, lastType);
       return true;
    }
 

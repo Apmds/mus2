@@ -17,6 +17,7 @@ public abstract class MemberType extends Type {
         this(name, new Member[] {});
     }
     
+    // Returna true se member é membro deste Tipo
     public boolean isValidMember(Member member) {
         return members.contains(member);
     }
