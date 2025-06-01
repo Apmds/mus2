@@ -55,4 +55,9 @@ public class SymbolTable {
     public boolean isRoot() {
         return getAboveTable() == null;
     }
+
+    @Override
+    public String toString() {
+        return symbols.toString() + ((aboveTable != null) ? ("\n" + aboveTable.toString()):(""));
+    }
 }

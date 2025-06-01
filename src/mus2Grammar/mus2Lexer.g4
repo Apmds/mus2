@@ -118,10 +118,10 @@ HEIGHT: 'height';
 INTEGERV : [0-9]+ ;         // Faltam números negativos
 REALV : [0-9]+ '.' [0-9]+ ;
 TEXT: '"'(.|ESC)*?'"';
-NAME : [a-zA-Z_] [a-zA-Z_0-9]* ;
 BOOLEANV: 'true' | 'false';
 POINTV: LP REALV COMMA REALV RP;
 POSEV: LP REALV COMMA REALV COMMA REALV RP;
+NAME : [a-zA-Z_] [a-zA-Z_0-9]* ;
 
 
 // OTHERS

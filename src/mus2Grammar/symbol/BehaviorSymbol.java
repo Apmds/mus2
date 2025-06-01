@@ -27,10 +27,14 @@ public class BehaviorSymbol<T extends Type> extends Symbol<String> {
         return inputs.size();
     }
 
+    public int numberOfNecessaryInputs() {
+        return numberOfInputs() - numberOfPredefinedInputs();
+    }
+
     public int numberOfPredefinedInputs() {
         int res = 0;
         for (InputSymbol<?> inputSymbol : inputs) {
-            if (inputSymbol.valueDefined()) {
+            if (inputSymbol.predefined()) {
                 res++;
             }
         }

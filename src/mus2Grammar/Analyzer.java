@@ -1,6 +1,5 @@
 import java.util.HashMap;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
@@ -75,10 +74,13 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       // Criar comportamento "connect" predefinido
       BehaviorSymbol<?> connectSymbol = new BehaviorSymbol<>("connect");
       connectSymbol.addInput(new InputSymbol<>("name", stringType));
-      connectSymbol.addInput(new InputSymbol<>("host", stringType));
+      
+      InputSymbol<?> hostSymbol = new InputSymbol<>("host", stringType);
+      hostSymbol.setPredefined(true);
+      connectSymbol.addInput(hostSymbol);
       
       InputSymbol<?> portSymbol = new InputSymbol<>("port", integerType);
-      portSymbol.setValueDefined(true);
+      portSymbol.setPredefined(true);
       connectSymbol.addInput(portSymbol);
       symbolTable.put("connect", connectSymbol);
 
@@ -330,8 +332,8 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          symbol.setValueDefined(false);
       }
 
-      if (ctx.argument().size() != currentCalledBehavior.inputs().size()) {
-         ErrorHandling.printError(ctx, String.format("In \"%s\" call: %s arguments were given, when %s were expected!", currentCalledBehavior.name(), ctx.argument().size(), currentCalledBehavior.inputs().size()));
+      if (ctx.argument().size() < currentCalledBehavior.numberOfNecessaryInputs()) {
+         ErrorHandling.printError(ctx, String.format("In \"%s\" call: %s arguments were given, when at least %s were expected!", currentCalledBehavior.name(), ctx.argument().size(), currentCalledBehavior.numberOfNecessaryInputs()));
          res = false;
       }
 
@@ -363,7 +365,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       }
 
       for (InputSymbol<?> symbol : currentCalledBehavior.inputs()) {
-         if (!symbol.valueDefined()) {
+         if (!symbol.valueDefined() && !symbol.predefined()) {
             ErrorHandling.printError(ctx, String.format("In \"%s\" call: input \"%s\" was not defined!", currentCalledBehavior.name(), symbol.name()));
             res = false;
          }
@@ -440,19 +442,26 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       visit(ctx.dataType());
       Type dataType = type.get(ctx.dataType());
 
-      // Input já tem valor pré-definido
+      // Se há valor definido, testar se há compatibilidade
       if (ctx.expr() != null) {
+         if (!visit(ctx.expr())) { return false; }
 
+         if (type.get(ctx.expr()).subtype(dataType)) {
+            ErrorHandling.printError(ctx, String.format("Incompatible types \"%s\" and \"%s\".", type.get(ctx.expr()), dataType));
+            return false;
+         }
       }
 
       // Criar e adicionar symbol à tabela e à definição do comportamento atual
       InputSymbol<?> symbol = new InputSymbol<>(name, dataType);
       symbolTable.put(name, symbol);
       currentCreatedBehavior.addInput(symbol);
-
-
-      // TODO: equals expr
-
+      
+      // Input já tem valor pré-definido
+      if (ctx.expr() != null) {
+         symbol.setValueDefined(true);
+      }
+      
       return true;
    }
 
@@ -462,8 +471,8 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       }
       
       // expr tem que ser inteira
-      if (type.get(ctx) != integerType) {
-         ErrorHandling.printError(ctx, String.format("beacon <number> sense expects a value of %s type, instead got %s", integerType, type.get(ctx)));
+      if (type.get(ctx.expr()) != integerType) {
+         ErrorHandling.printError(ctx, String.format("beacon <number> sense expects a value of %s type, instead got %s", integerType, type.get(ctx.expr())));
          return false;
       }
 
@@ -489,8 +498,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 	@Override public Boolean visitPointVar(mus2Parser.PointVarContext ctx) {
       // Verificar se foi definido
       String id = ctx.NAME().getText();
-      if (!symbolTable.containsIdFull(id)) {
-         ErrorHandling.printInfo(ctx, String.format("Identifier \"%s\" was not defined!", id));
+      if (!idDefined(ctx, id, true)) {
          return false;
       }
       
@@ -501,11 +509,13 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          return false;
       }
       
+      /*
       // Verificar se tem valor definido
       if (!symbol.valueDefined()) {
          ErrorHandling.printError(ctx, String.format("Identifier \"%s\" has no value defined!", id));
          return false;
       }
+      */
       
       type.put(ctx, pointType);
       return true;
@@ -557,7 +567,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 	@Override public Boolean visitPoseVar(mus2Parser.PoseVarContext ctx) {
       // Verificar se foi definido
       String id = ctx.NAME().getText();
-      if (!idDefined(ctx, null, true)) {
+      if (!idDefined(ctx, id, true)) {
          return false;
       }
 
@@ -662,7 +672,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          return false;
       }
 
-      type.put(ctx, type.get(ctx));
+      type.put(ctx, type.get(ctx.expr()));
       return true;
    }
    
@@ -1063,7 +1073,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       Type op2Type = type.get(ctx.op2);
 
       // Permite apenas números e ângulos (mudar se for para permitir outros tipos)
-      if (!op1Type.subtype(realType) || !op2Type.subtype(realType)) {
+      if ((!op1Type.subtype(realType) || !op2Type.subtype(realType)) && ((!op1Type.subtype(booleanType) && !op2Type.subtype(booleanType)))) {
          ErrorHandling.printError(ctx, String.format("Operation \'%s\' not permitted between types \"%s\" and \"%s\".", operation, op1Type, op2Type));
          return false;
       }
@@ -1410,8 +1420,8 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       // Definir símbolo a ser chamado
       currentCalledBehavior = (BehaviorSymbol<?>) symbolTable.getSymbol(id);
       if (ctx.withCall() == null) {
-         if (currentCalledBehavior.inputs().size() > 0) {
-            ErrorHandling.printError(ctx, String.format("Identifier \"%s\" expected %d inputs, called with %d!", id, currentCalledBehavior.inputs().size(), 0));
+         if (currentCalledBehavior.numberOfNecessaryInputs() > 0) {
+            ErrorHandling.printError(ctx, String.format("Identifier \"%s\" expected at least %d inputs, called with %d!", id, currentCalledBehavior.inputs().size(), 0));
             return false;
          }
          return true;
@@ -1426,7 +1436,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
       // Criar simbolo do input
       type.put(ctx, type.get(ctx.expr()));
-      InputSymbol<?> symbol = new InputSymbol<>(ctx.NAME().getText(), type.get(ctx));
+      InputSymbol<?> symbol = new InputSymbol<>(ctx.NAME().getText(), type.get(ctx.expr()));
       inputSymbol.put(ctx, symbol);
       return true;
    }
@@ -1577,7 +1587,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
    @Override public Boolean visitTargetSense(mus2Parser.TargetSenseContext ctx) {
       if (!visit(ctx.expr())) { return false; }
-      if (integerType.subtype(type.get(ctx.expr()))) {
+      if (!integerType.subtype(type.get(ctx.expr()))) {
          ErrorHandling.printError(ctx, String.format("Type \"%s\" is incompatible with \"%s\".", integerType, type.get(ctx.expr())));
          return false;
       }
@@ -1603,7 +1613,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
    @Override public Boolean visitInfraredCall(mus2Parser.InfraredCallContext ctx) {
       if (!visit(ctx.expr())) { return false; }
-      if (integerType.subtype(type.get(ctx.expr()))) {
+      if (!integerType.subtype(type.get(ctx.expr()))) {
          ErrorHandling.printError(ctx, String.format("Type \"%s\" is incompatible with \"%s\".", integerType, type.get(ctx.expr())));
          return false;
       }
@@ -1636,12 +1646,12 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
    private boolean idExists(ParserRuleContext ctx, String id, boolean full) {
       if (full) {
          if (!symbolTable.containsIdFull(id)) {
-            ErrorHandling.printInfo(ctx, String.format("Identifier \"%s\" was not defined!", id));
+            ErrorHandling.printError(ctx, String.format("Identifier \"%s\" was not defined!", id));
             return false;
          }
       } else {
          if (!symbolTable.containsIdHere(id)) {
-            ErrorHandling.printInfo(ctx, String.format("Identifier \"%s\" was not defined!", id));
+            ErrorHandling.printError(ctx, String.format("Identifier \"%s\" was not defined!", id));
             return false;
          }
       }
@@ -1655,9 +1665,9 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          return false;
       }
       
-      // Verificar se tem valor definido (símbolos de input não precisam explicitamente de ter valor definido no comportamento)
+      // Verificar se tem valor definido (símbolos de input e behavior não precisam explicitamente de ter valor definido no comportamento)
       Symbol<?> symbol = symbolTable.getSymbol(id);
-      if (!symbol.valueDefined() && !(symbol instanceof InputSymbol)) {
+      if (!symbol.valueDefined() && !(symbol instanceof InputSymbol) && !(symbol instanceof BehaviorSymbol)) {
          ErrorHandling.printError(ctx, String.format("Identifier \"%s\" has no value defined!", id));
          return false;
       }
