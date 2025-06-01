@@ -614,11 +614,17 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
 
    @Override public ST visitNumExprName(mus2Parser.NumExprNameContext ctx) {
       String v = ctx.NAME().getText();
+      String to_add;
       if (alias.contains(v)){
-         v += "()";
+         to_add = v + "()";
+      }
+      else {
+         to_add = v;
       }
       lastValCall_type = vars_types.get(context).get(v);
-      return new ST(v);
+      System.out.println(v);
+      System.out.println(lastValCall_type);
+      return new ST(to_add);
    }
 
    @Override public ST visitNumExprReal(mus2Parser.NumExprRealContext ctx) {
