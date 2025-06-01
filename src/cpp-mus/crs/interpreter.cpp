@@ -1,4 +1,5 @@
 #include "interpreter.h"
+#include "head/beacon.h"
 #include <any>
 #include <iostream>
 #include <ostream>
@@ -193,7 +194,7 @@ any interpreter::visitInstanceBeacon(crsParser::InstanceBeaconContext *ctx) {
   auto args = any_cast<pair<float,point>>(argsAny);
 
   // create and add beacon
-  beacon b(args.second,args.first);
+  beacon b(args.second,args.first, beacon_id++);
   this->sb.addBeacon(b);
 
   return any(true); //no need to return nothing concrete
@@ -250,7 +251,7 @@ any interpreter::visitInstanceTarget(crsParser::InstanceTargetContext *ctx) {
     auto args = any_cast<pair<float,point>>(argsAny);
 
     // create and add target
-    target b(args.second,args.first);
+    target b(args.second,args.first, target_id++);
     this->sb.addTarget(b);
 
     return any(true); //no need to return nothing concrete

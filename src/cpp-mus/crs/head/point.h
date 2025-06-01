@@ -20,10 +20,10 @@ public:
 
     point operator+(const point& other) const;
     point operator-(const point& other) const;
-    
-    float x() const;
-    float y() const;
-    
+
+    float getX() const;
+    float getY() const;
+
     angle atan2() const;
 
     float distance(const point& other);

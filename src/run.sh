@@ -35,4 +35,4 @@ export LD_LIBRARY_PATH="$PWD/cpp-mus:$LD_LIBRARY_PATH"
 echo "Running with LD_LIBRARY_PATH=$LD_LIBRARY_PATH"
 
 # run the compiled file
-"./$OUTFILE"
+"$OUTFILE"

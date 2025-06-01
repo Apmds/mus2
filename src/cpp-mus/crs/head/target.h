@@ -11,12 +11,14 @@ class target {
 private:
     float radius;
     point p;
+    int id;
 public:
     //constructor
-    target(point p_, float r_)
-        : p(p_), radius(r_){}
+    target(point p_, float r_, int _i)
+        : p(p_), radius(r_), id(_i){}
 
     // getters
+    int getId() const;
     point getPosition();
     [[nodiscard]] float getRadius();
     [[nodiscard]] std::string toString() const;

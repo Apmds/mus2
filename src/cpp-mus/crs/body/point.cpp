@@ -14,10 +14,10 @@ std::string point::toString() const {
 }
 
 
-float point::x() const{
+float point::getX() const{
     return position.first;
 };
-float point::y() const{
+float point::getY() const{
     return position.second;
 };
 

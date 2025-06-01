@@ -19,6 +19,7 @@ set(SOURCES
         body/target.cpp
         body/scene.cpp
         body/wall.cpp
+        body/pose.cpp
         body/angle.cpp
 )
 
@@ -35,6 +36,7 @@ set(HEADERS
         head/wall.h
         head/types.h
         head/angle.h
+        head/pose.h
 )
 
 # Criar o executável

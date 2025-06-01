@@ -12,20 +12,22 @@ class beacon{
 private:
     float height;
     point p;
+    int id;
 
 public:
     // constructor
-    beacon(const point p_, float h)
-        : height(h), p(p_){}
+    beacon(const point p_, float h, int id_)
+        : height(h), p(p_) , id(id_){}
 
     // getters
+    int getId() const;
     float getHeight();
     point getPosition();
     [[nodiscard]] std::string toString() const;
     // destructor
     virtual ~beacon() = default;
 
-    
+
 };
 
 inline std::ostream& operator<<(std::ostream& os, const beacon& b) {

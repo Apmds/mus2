@@ -11,7 +11,8 @@ private:
     unordered_map<string,types> typeMap;
     unordered_map<types,unordered_map<string,any>> valueMap;
     unordered_map<string,pair<string,vector<crsParser::InstanceContext *>>> modelMap; // model name : { pair[varNames:types separed by ";" and list of instance ]
-
+    int beacon_id = 1;
+    int target_id = 1;
     unordered_map<string,any> local_context; // contexto local usado por uma função.
 
     // variables to help control the model orientation

@@ -20,8 +20,8 @@ public:
     : p(p_), heading(angle(f_)){}
 
     // getters
-    [[nodiscard]] point getPosition();
-    [[nodiscard]] angle getheading();
+    [[nodiscard]] point getPosition()const ;
+    [[nodiscard]] angle getheading()const;
 
     [[nodiscard]] std::string toString() const;
 
