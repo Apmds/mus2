@@ -1,0 +1,38 @@
+/*
+ * Agent: a1-1.mus
+ * Challenge solved by agent: visit beacon, signal the visiting and finish
+ * mus2 purpose: illustration of mus' level 1 features
+ */
+
+/****************************************************************/
+
+// definition of a new behavior, with 1 input parameter
+behavior gotoBeacon:
+    input real vel = 0.1;
+    input integer bn; // default value for beacon number
+
+	var scene theScene = load read"xpto";
+
+var	list of wall top_walls = theScene.walls;
+
+	for each w in top_walls:
+		print w;
+	end
+
+end
+
+/****************************************************************/
+
+agent :
+
+    // A built-in behavior that establishes the connection with the simulator
+    // parameters represent the agent's name and the simulator's IP address
+    connect;
+
+    run gotoBeacon with bn = 12;      // execute behavior gotoBeacon
+    turn visiting led on;               // self explanatory
+    turn visiting led off;              // turning on and off can not be done in the same simulation cycle
+    turn finish led on;                 // to end the challenge
+end
+
+/****************************************************************/

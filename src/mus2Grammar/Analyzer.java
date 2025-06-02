@@ -451,7 +451,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       if (ctx.expr() != null) {
          if (!visit(ctx.expr())) { return false; }
 
-         if (type.get(ctx.expr()).subtype(dataType)) {
+         if (!type.get(ctx.expr()).subtype(dataType)) {
             ErrorHandling.printError(ctx, String.format("Incompatible types \"%s\" and \"%s\".", type.get(ctx.expr()), dataType));
             return false;
          }
@@ -493,7 +493,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       if (ctx.expr() != null) {
          if (!visit(ctx.expr())) { return false; }
 
-         if (type.get(ctx.expr()).subtype(dataType)) {
+         if (!type.get(ctx.expr()).subtype(dataType)) {
             ErrorHandling.printError(ctx, String.format("Incompatible types \"%s\" and \"%s\".", type.get(ctx.expr()), dataType));
             return false;
          }
@@ -507,6 +507,7 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       // Input já tem valor pré-definido
       if (ctx.expr() != null) {
          symbol.setValueDefined(true);
+         symbol.setPredefined(true);
       }
       
       return true;
@@ -1501,11 +1502,11 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
 
    @Override public Boolean visitPrintCall(mus2Parser.PrintCallContext ctx) {
       // Tipos que print permite
-      final Set<Type> printTypes = new HashSet<>();
-      printTypes.add(stringType);   printTypes.add(angleType);
-      printTypes.add(integerType);  printTypes.add(realType);
-      printTypes.add(sceneType);    printTypes.add(new ListType());
-      printTypes.add(pointType);    printTypes.add(poseType);
+      //final Set<Type> printTypes = new HashSet<>();
+      //printTypes.add(stringType);   printTypes.add(angleType);
+      //printTypes.add(integerType);  printTypes.add(realType);
+      //printTypes.add(sceneType);    printTypes.add(new ListType());
+      //printTypes.add(pointType);    printTypes.add(poseType);
 
       for (mus2Parser.ExprContext expr : ctx.expr()) {
          if (!visit(expr)) {
@@ -1516,10 +1517,10 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
          Type valueType = type.get(expr);
          type.put(ctx, valueType); // Penso que isto é opcional por agora
 
-         if (!printTypes.contains(valueType)) {
-            ErrorHandling.printError(ctx, String.format("Type \"%s\" (from %s) not allowed in print statement.", valueType, expr.getText()));
-            return false;
-         }
+         //if (!printTypes.contains(valueType)) {
+         //   ErrorHandling.printError(ctx, String.format("Type \"%s\" (from %s) not allowed in print statement.", valueType, expr.getText()));
+         //   return false;
+         //}
       }
       
       return true;

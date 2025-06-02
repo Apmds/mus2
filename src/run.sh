@@ -73,7 +73,7 @@ fi
 sleep 1
 
 # === Launch viewer ===
-(cd ../ciber/bin; ./Viewer --autoconnect) &
+(cd ../ciber/bin; ./Viewer --autoconnect) 
 sleep 1
 
 # === Set LD_LIBRARY_PATH and run agent ===
