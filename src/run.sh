@@ -74,13 +74,10 @@ sleep 1
 
 # === Launch viewer ===
 (cd ../ciber/bin; ./Viewer --autoconnect) &
+sleep 2
 
 # === Set LD_LIBRARY_PATH and run agent ===
 export LD_LIBRARY_PATH="$PWD/cpp-mus:$LD_LIBRARY_PATH"
 echo "Running: $output"
 echo "---------------------------------------------------------------------------------\n\n"
 "$output"
-
-read -p "Press ENTER to terminate..."
-quit
-

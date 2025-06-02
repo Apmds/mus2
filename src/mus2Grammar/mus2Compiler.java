@@ -2,7 +2,6 @@ import org.antlr.v4.runtime.tree.ParseTree;
 import org.stringtemplate.v4.ST;
 import org.stringtemplate.v4.STGroup;
 import org.stringtemplate.v4.STGroupFile;
-import java.time.Instant;
 
 import java.util.*;
 
@@ -209,7 +208,7 @@ public class mus2Compiler extends mus2ParserBaseVisitor<ST> {
       }
 
       if ( !h ) module.add("host","\"127.0.0.1\"");
-      if ( !n ) module.add("name","\"little_mouse" + Instant.now()+"\"");
+      if ( !n ) module.add("name","\"mouse" + System.currentTimeMillis()%1000 + "\"");
 
       return module;
    }
