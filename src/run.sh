@@ -73,8 +73,7 @@ fi
 sleep 1
 
 # === Launch viewer ===
-(cd ../ciber/bin; ./Viewer --autoconnect) 
-sleep 1
+(cd ../ciber/bin; ./Viewer --autoconnect) &
 
 # === Set LD_LIBRARY_PATH and run agent ===
 export LD_LIBRARY_PATH="$PWD/cpp-mus:$LD_LIBRARY_PATH"
