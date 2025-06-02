@@ -141,6 +141,11 @@ public class Analyzer extends mus2ParserBaseVisitor<Boolean> {
       }
       
       res = res && visit(ctx.body());
+
+      if ( behaviorSymbol.output() != null ){
+         res = res && behaviorSymbol.output().valueDefined();
+      }
+
       // Sair do contexto do comportamento
       symbolTableUp();
 
