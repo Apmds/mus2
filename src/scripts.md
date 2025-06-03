@@ -4,3 +4,4 @@
 
 ## Nota: 
 Não esquecer de baixar o Runtime ANTLR4 para C++, ver ficheiro cpp-mus/crs/NOTAS.md
+Os scripts devem ser rodados **na pasta src**, p.ex *bash build.sh*. A execução dos scripts em qualquer outra pasta que não a pasta src pode levar a erros indesejáveis.
